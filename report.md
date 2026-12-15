@@ -768,6 +768,7 @@ Loss 曲線：`report_figs/loss_act_v1.png`、`loss_act_v2b.png`、`loss_act_v3.
 | 2026-12-15 17:58 | 依使用者要求 commit 並推送：主要改動為 `bbbb25f`（統一評估基準的報告、推論消融、失敗分析圖與截圖、trace 與消融 log 以 `git add -f` 加入），並把 `bbbb25f` 填回 report.tex 第 7 節 | 完成 |
 | 2026-12-15 18:30 | 依第三輪審閱（教授角度）小修 report.tex：討論的推論策略段改寫（時間集成不歸為長 chunk，平滑性改為待驗證機制）；「v8 沒有新增失敗」限定於種子 2026 診斷重跑並註明正式 300 組有 4 組 v4 成功 v8 失敗；失敗術語改為 unique to v4 / unique to v8 / shared；失敗資料蒐集段改寫（剩餘失敗多為放置不準，而非全部）；確認 `diag_rollout.py` 的 lift 以回合開始時記錄的藍杯高度為基準（比靜止杯子高 3.3 cm），寫進失敗分類定義；`plot_diag.py` 圖 8 每組標 n、說明只計入有觀察到夾爪動作的回合；loss 段改為不同資料集的 loss 不能直接比較；開環定義改為「執行完 100 個動作後才以新觀測重新推論」；Listing 1 改為不浮動、固定在 3.2；前期實驗措辭修正；涵蓋率討論段減少重複數字；表 2 註明四捨五入、表 6 統一 met/not met、表 7 改 N/A、Verification 改為 From v3 onward；夾爪指令改為以正負號判讀的純量；圖 9 說明成功為滿足位置判定；加完整 GitHub commit 網址；參考文獻字體縮小以維持 12 頁 | PDF 12 頁，無未定義參照 |
 | 2026-12-15 18:32 | 依使用者要求 commit 並推送第三輪審閱修改 `4d795a4`，並把 `4d795a4` 與完整 commit 網址填回 report.tex 第 7 節 | 完成 |
+| 2026-12-15 18:40 | 使用者已在 GitHub fork 最新 starter（`SoWiEee/physical-ai26-course-project`，含 upstream `60e3e6e`），clone 到與 `final/` 同層的 `physical-ai26-course-project/`，把 `final/` 追蹤的檔案（兩份課程 PDF 除外；`.gitignore` 不加忽略 IsaacLab submodule 那行）複製進去並 commit `02e283f`；報告第 7 節原始碼網址改指向 fork 的 `02e283f`，README 的執行目錄改為 repo 根目錄；上層 `.gitignore` 排除 `physical-ai26-course-project/` | 完成 |
 
 ### A.3 遇到的問題
 
