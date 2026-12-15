@@ -42,3 +42,7 @@ stores/*
 # Private external task files
 private_tasks/*
 !private_tasks/.gitkeep
+
+
+# Raw rollout frame dumps (screenshots used in the report live in report_figs/)
+logs/frames_*/

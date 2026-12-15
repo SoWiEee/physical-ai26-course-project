@@ -55,6 +55,200 @@ in [Getting Started §3](docs/getting_started.md#3-step-0-set-up-the-machine).
 | [Rollout](docs/rollout.md) | Rollout flags, eval files, policy input and output contract |
 | [Adding a New Task](docs/adding_new_task.md) | Writing and registering a self-defined task |
 
+## Cup stacking report and reproduction
+
+The [English PDF](report.pdf) uses the public cup-stacking task and ACT. For
+the full iteration history and historical commands, see the
+[experiment notes](report.md). Run the commands below from the repository root (`final/` in the physical-ai-labs mirror).
+
+### Assets and environment
+
+| Asset | Local status |
+|---|---|
+| Dataset versions v1, v2b, v3, v4, v8 | Retained under `datasets/local/` |
+| Dataset v5 | Reconstructed from the retained v2b and v4 in the recorded merge order. Matches the original totals (292 episodes, 190,740 frames). Original byte identity is unverified. |
+| Datasets v6 and v7 | The original recordings were removed after the experiments. See the experiment notes for collection seeds, merge sources and rollout logs. |
+| v8 ACT with temporal ensembling | Retained under `outputs/final/act_cup_v8_te/`; includes weights, processor configurations and statistics, inference config, and training config. |
+| v4 ACT with temporal ensembling (reference policy) | Retained under `outputs/final/act_cup_v4_te/` (40k steps, seed 1000, same inference settings as v8). |
+| Public release | Hugging Face (public, verified readable without a token on 2026-12-14). Datasets carry the tag `v3.0` that LeRobot reads. |
+
+| Hugging Face resource | Revision |
+|---|---|
+| [MintIce/cup_v1](https://huggingface.co/datasets/MintIce/cup_v1) | `6260bbc4af7ea0d4a3ebe53a144e66fc12d30678` |
+| [MintIce/cup_v2b](https://huggingface.co/datasets/MintIce/cup_v2b) | `5b03b24155bd976180228c5b414403ff299c34b1` |
+| [MintIce/cup_v3](https://huggingface.co/datasets/MintIce/cup_v3) | `5a85635e7582db805d2c70d1b95280912c573056` |
+| [MintIce/cup_v4](https://huggingface.co/datasets/MintIce/cup_v4) | `444a17c5e56127a15515b982f4a7f1604baf2058` |
+| [MintIce/cup_v8](https://huggingface.co/datasets/MintIce/cup_v8) (final dataset) | `948501bcb3998ffa82190eb558d56a343f9504c9` |
+| [MintIce/act_cup_v8_te](https://huggingface.co/MintIce/act_cup_v8_te) (final checkpoint) | `4563821f6c7d5b62bfafc7c8c8f99aaf29bdef31` |
+| [MintIce/act_cup_v4_te](https://huggingface.co/MintIce/act_cup_v4_te) (reference checkpoint) | `c0e76f7c5e5ae374b5e939489bba55a400d3f133` |
+
+The project implementation and [evaluation configuration](eval/cup_stacking_eval.py)
+are recorded in code commit `c7301ce3607e570e37c3ea8960e59389ee343006`.
+The evaluation file's SHA-256 is
+`5e9afa822474f600885af7c8a79fa6d0b5988bf34450e8aca6e582d06f6b83cf`.
+The local v8 `model.safetensors` SHA-256 is
+`0c9a599228e90209f3c1d236b040b4faf4eb125fd4521955849f26bd352e2482`
+and `config.json` SHA-256 is
+`f5f85aff9209276868bb1e9e3cf1e2f4ecd1bd8897b4d3eed6ba9a422e66c82a`.
+Record the Hub commit revision for each published dataset and model and
+verify anonymous access before submission.
+
+The workstation checked during this revision has an RTX 4070 (12 GB), an
+Intel i7-10700, about 62 GiB of OS-visible RAM and Ubuntu 24.04.5 LTS.
+The installed environments use Python 3.11.15 and LeRobot 0.4.4. Training
+uses PyTorch 2.7.0. Simulation uses PyTorch 2.7.0+cu128, Isaac Sim 5.1.0.0
+and Isaac Lab package version 0.54.3.
+
+### Record and verify v8
+
+With v4 already available, collect the additional data in the simulator
+environment. v4 was recorded in four batches with seeds 600, 601, 701 and
+702. The v8 recording uses seed 1300 and samples hover perturbations with
+probability 0.5. The 114 retained additional episodes include 51 with a
+logged perturbation marker. The [state machine](packages/simulator/src/simulator/datagen/state_machine/cup_stacking.py)
+defines the XY offset sampling, fade and action-label override.
+
+```bash
+source scripts/sim_env.sh
+CUP_XY_NOISE_PROB=0.5 python scripts/datagen/generate.py \
+  --task HCIS-CupStacking-SingleArm-v0 --num_demos 200 --device cuda \
+  --enable_cameras --headless --record --use_lerobot_recorder \
+  --lerobot_dataset_repo_id local/cup_v8n --seed 1300
+```
+
+From the general environment, create a new merged dataset directory (skip the
+merge if the original v8 directory is available) and run the three coverage
+specs, the terminal-state audit and the official LeRobot viewer.
+
+```bash
+uv run python scripts/merge_datasets.py local/cup_v8 datasets/local/cup_v4 datasets/local/cup_v8n
+uv run python scripts/store.py ingest --dataset datasets/local/cup_v8
+uv run python scripts/store.py verify --store stores/cup_v8 \
+  --spec my_specs/object_pose.ttl my_specs/image_augmentation.ttl my_specs/object_property.ttl
+uv run python scripts/audit_cup_stacking.py terminal datasets/local/cup_v8 --split-at 170
+uv run lerobot-dataset-viz --repo-id local/cup_v8 --root datasets/local/cup_v8 \
+  --episode-index 0 --num-workers 0
+```
+
+The audit checks every saved frame as well as the last frame per episode and
+checks the inclusive [evaluation predicate](eval/cup_stacking_eval.py).
+272/284 pass (163/170 from v4 and 109/114 from the additional recording).
+The maximum absolute offsets are 3.43 cm on X and 4.15 cm on Y, with maximum
+radial XY distance 5.39 cm. Height is 8.57–9.26 cm. All 12 violations are
+lateral. All 284 episodes pass at least once; all 12 terminal misses passed earlier. The existing dataset and model are kept for traceability. The
+[official visualizer screenshot](report_figs/lerobot_v8_episode0.png) shows
+v8 episode 0 and was captured in the local Rerun viewer.
+
+### Train and run the final ACT
+
+Training seed is 1000. The recorded 70,000-step run took 5 h 46 min 30 s.
+
+```bash
+uv run lerobot-train --dataset.repo_id=local/cup_v8 --dataset.root=datasets/local/cup_v8 \
+  --policy.type=act --policy.device=cuda --policy.chunk_size=100 --policy.n_action_steps=100 \
+  --policy.push_to_hub=false --wandb.enable=false --seed=1000 \
+  --batch_size=16 --steps=70000 --save_freq=10000 --num_workers=6 \
+  --output_dir=outputs/train/act_cup_v8
+```
+
+For a newly trained policy, copy
+`outputs/train/act_cup_v8/checkpoints/last/pretrained_model/` to a new inference
+checkpoint directory. In the copied `config.json`, set
+`temporal_ensemble_coeff` to `0.01` and `n_action_steps` to `1`, keeping
+`chunk_size` at `100`. Keep the copied processor files and weights together.
+The retained final checkpoint already has these settings.
+
+To reproduce the held-out result (seed 31, 97/100), download the final policy
+and evaluate it:
+
+```bash
+uv run hf download MintIce/act_cup_v8_te --revision 4563821f6c7d5b62bfafc7c8c8f99aaf29bdef31 \
+  --local-dir outputs/final/act_cup_v8_te
+source scripts/sim_env.sh
+python scripts/rollout.py --task=eval/cup_stacking_eval.py --policy_type=lerobot-act \
+  --policy_checkpoint_path=outputs/final/act_cup_v8_te --policy_action_horizon=1 \
+  --num_envs=1 --eval_rounds=100 --seed=31 --device=cuda --enable_cameras --headless
+```
+
+All reported results use one evaluation environment: the course starter with
+upstream commits `99327bf` (re-render after reset) and `60e3e6e` (joint
+damping 10 in rollout, matching the recordings, and scene factors keyed to the
+episode index). Preliminary runs on the earlier starter keep their logs but are
+not used in the report. `scripts/diag_rollout.py` is `scripts/rollout.py` plus
+per-trial lift/offset lines, optional gripper traces (`DIAG_TRACE=1`) and
+optional frames (`DIAG_FRAMES_DIR`).
+
+The reported results are reproduced by four scripts, run in this order:
+
+- [`logs/run_cup_retrain_20261214.sh`](logs/run_cup_retrain_20261214.sh)
+  trains v1, v2b and v4 (40k steps, seed 1000) and evaluates them.
+- [`logs/run_cup_eval_aligned_20261214.sh`](logs/run_cup_eval_aligned_20261214.sh)
+  evaluates v8 and v4 on seeds 42, 31, 7 and 2026.
+- [`logs/run_cup_eval_v4r_openloop_20261215.sh`](logs/run_cup_eval_v4r_openloop_20261215.sh)
+  evaluates v4 open loop on seeds 31, 7 and 2026.
+- [`logs/run_cup_trace_ablation_20261215.sh`](logs/run_cup_trace_ablation_20261215.sh)
+  reruns v4 and v8 on seed 2026 with gripper traces and frames (failure
+  analysis, screenshots), then evaluates the two remaining inference-ablation
+  cells on seed 42.
+
+Training needs about 8.5 GB of GPU memory and Isaac about 5 GB, so the
+scripts run one job at a time on a 12 GB GPU. The no-ensembling variant
+`outputs/variants/act_cup_v8_noTE` links the v8 weights and sets
+`temporal_ensemble_coeff: null`.
+
+| Policy | Inference | Seed 42 (50) | Seed 31 (100) | Seed 7 (100) | Seed 2026 (100) |
+|---|---|---|---|---|---|
+| v1 | open loop | 1/50 | | | |
+| v2b | open loop | 13/50 | | | |
+| v4 | open loop | 45/50 | 85/100 | 80/100 | 76/100 |
+| v4 | re-plan every 25 steps | 14/50 | | | |
+| v4 | re-plan every step | 1/50 | | | |
+| v4 | ensembling | 41/50 | 80/100 | 79/100 | 76/100 |
+| v8 (final) | open loop | 48/50 | | | |
+| v8 (final) | re-plan every 25 steps | 24/50 | | | |
+| v8 (final) | re-plan every step | 2/50 | | | |
+| v8 (final) | ensembling | 49/50 | 97/100 | 98/100 | 87/100 |
+
+Seed 31 is the held-out test, reserved until all decisions were final. The paired audit checks matching
+evaluator metadata, cup positions, lighting and instruction text before
+calculating exact McNemar results (pooled: 51 improvements, 4 regressions,
+p = 2.0e-11):
+
+```bash
+uv run python scripts/audit_cup_stacking.py paired \
+  logs/rollout_act_cup_v4r_te_seed31.jsonl logs/rollout_cup_v8_aligned_te_seed31.jsonl \
+  logs/rollout_act_cup_v4r_te_seed7.jsonl logs/rollout_cup_v8_aligned_te_seed7.jsonl \
+  logs/rollout_act_cup_v4r_te_seed2026.jsonl logs/rollout_cup_v8_aligned_te_seed2026.jsonl
+```
+
+To reproduce the combined marginal coverage check for the v8 seed-7 run:
+
+```bash
+uv run python scripts/store.py compare --store stores/cup_v8 \
+  --spec my_specs/object_pose.ttl my_specs/image_augmentation.ttl my_specs/object_property.ttl \
+  --rollout-log logs/rollout_cup_v8_aligned_te_seed7.jsonl --no-save --no-figures
+```
+
+The failure-analysis figure (outcomes, grasp and release offsets) comes from
+the seed-2026 trace reruns:
+
+```bash
+uv run python scripts/plot_diag.py report_figs/diag_seed2026.png \
+  v4=logs/rollout_act_cup_v4r_te_trace_seed2026.log v8=logs/rollout_cup_v8_te_trace_seed2026.log
+uv run python scripts/plot_loss.py report_figs/loss_act_eval.png "ACT training loss of the evaluated checkpoints" \
+  v1=logs/train_act_cup_v1r_loss.txt v2b=logs/train_act_cup_v2br_loss.txt v4=logs/train_act_cup_v4r_loss.txt v8=logs/train_act_cup_v8_loss.txt
+```
+
+The [preliminary v4 pose trace](logs/cup_v4_seed2026_gripper_trace.txt) (earlier
+starter, 30 trials) motivated the v8 corrective data.
+
+### Submission package
+
+Course specification Section 7 calls for `<group-id>_cp.zip` containing
+`report.pdf` at the ZIP root, plus `video.mp4` if the institution requires
+one. Deadlines, submission platform and the video requirement follow the
+institution's announcements.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).

@@ -1,0 +1,578 @@
+[INFO][AppLauncher]: Using device: cuda:0
+[INFO][AppLauncher]: Loading experience file: /home/acane/Desktop/physical-ai-labs/final/dependencies/IsaacLab/apps/isaaclab.python.headless.rendering.kit
+Loading user config located at: '/home/acane/Desktop/physical-ai-labs/final/.venv-sim/lib/python3.11/site-packages/isaacsim/kit/data/Kit/Isaac-Sim/5.1/user.config.json'
+[Info] [carb] Logging to file: /home/acane/Desktop/physical-ai-labs/final/.venv-sim/lib/python3.11/site-packages/isaacsim/kit/logs/Kit/Isaac-Sim/5.1/kit_20261215_155341.log
+2026-12-15T07:53:41Z [367ms] [Warning] [carb.windowing-glfw.gamepad] Joystick with unknown remapping detected (will be ignored):  SIGMACHIP USB Keyboard Consumer Control [030000004f1c00000200000010010000]
+
+|---------------------------------------------------------------------------------------------|
+| Driver Version: 580.196.11    | Graphics API: Vulkan
+|=============================================================================================|
+| GPU | Name                             | Active | LDA | GPU Memory | Vendor-ID | LUID       |
+|     |                                  |        |     |            | Device-ID | UUID       |
+|     |                                  |        |     |            | Bus-ID    |            |
+|---------------------------------------------------------------------------------------------|
+| 0   | NVIDIA GeForce RTX 4070          | Yes: 0 |     | 12528   MB | 10de      | 0          |
+|     |                                  |        |     |            | 2786      | 3fa46460.. |
+|     |                                  |        |     |            | 1         |            |
+|=============================================================================================|
+| OS: 24.04.5 LTS (Noble Numbat) ubuntu, Version: 24.04.5, Kernel: 7.0.0-44-generic
+| XServer Vendor: The X.Org Foundation, XServer Version: 12101011 (1.21.1.11)
+| Processor: Intel(R) Core(TM) i7-10700 CPU @ 2.90GHz
+| Cores: 8 | Logical Cores: 16
+|---------------------------------------------------------------------------------------------|
+| Total Memory (MB): 64134 | Free Memory: 44119
+| Total Page/Swap (MB): 8191 | Free Page/Swap: 8152
+|---------------------------------------------------------------------------------------------|
+2026-12-15T07:53:41Z [847ms] [Warning] [gpu.foundation.plugin] CPU performance profile is set to powersave. This profile sets the CPU to the lowest frequency reducing performance.
+2026-12-15T07:53:43Z [2,143ms] [Warning] [omni.log] Source: omni.hydra was already registered.
+2026-12-15T07:53:43Z [2,451ms] [Warning] [carb] Acquiring non optional plugin interface which is not listed as dependency: [omni::physx::IPhysxBenchmarks v1.0] (plugin: <default plugin>), by client: omni.physics.physx.plugin. Add it to CARB_PLUGIN_IMPL_DEPS() macro of a client.
+2026-12-15T07:53:43Z [2,461ms] [Warning] [omni.isaac.dynamic_control] omni.isaac.dynamic_control is deprecated as of Isaac Sim 4.5. No action is needed from end-users.
+2026-12-15T07:53:45Z [4,853ms] [Warning] [pxr.Semantics] pxr.Semantics is deprecated - please use Semantics instead
+2026-12-15T07:53:46Z [4,951ms] [Warning] [omni.graph.core.plugin] Found duplicate of category 'Replicator' - was 'Annotators', adding 'Fabric Reader'
+2026-12-15T07:53:46Z [4,951ms] [Warning] [omni.graph.core.plugin] Category 'Replicator' not accepted on node type 'omni.replicator.core.FabricReader' in extension 'omni.replicator.core'
+2026-12-15T07:53:46Z [4,952ms] [Warning] [omni.replicator.core.scripts.extension] No material configuration file, adding configuration to material settings directly.
+2026-12-15T07:53:49Z [8,859ms] [Warning] [omni.fabric.plugin] Warning: attribute viewportHandle not found for bucket id 7
+
+[INFO]: Parsing configuration from: _physicalai_external_task_50b5185ac79e46c5af16d8789626e409:CupStackingEvalEnvCfg
+[rollout] seed = 2026
+[rollout] episode_length_s = 20
+
+[36m======================================================================================[0m
+[36m[1m[INFO][IsaacLab]: Logging to file: /tmp/isaaclab/logs/isaaclab_2026-12-15_15-53-54.log[0m
+[36m======================================================================================[0m
+
+[33m15:53:54 [simulation_context.py] WARNING: The `enable_external_forces_every_iteration` parameter in the PhysxCfg is set to False. If you are experiencing noisy velocities, consider enabling this flag. You may need to slightly increase the number of velocity iterations (setting it to 1 or 2 rather than 0), together with this flag, to improve the accuracy of velocity updates.[0m
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : 2026
+	Physics step-size     : 0.016666666666666666
+	Rendering step-size   : 0.016666666666666666
+	Environment step-size : 0.016666666666666666
+[33m15:53:56 [prims.py] WARNING: Could not perform 'modify_mass_properties' on any prims under: '/World/envs/env_0/Scene/pink_cup'. This might be because of the following reasons:
+	(1) The desired attribute does not exist on any of the prims.
+	(2) The desired attribute exists on an instanced prim.
+		Discovered list of instanced prim paths: [][0m
+[INFO]: Time taken for scene creation : 1.658818 seconds
+[INFO]: Scene manager:  <class InteractiveScene>
+	Number of environments: 1
+	Environment spacing   : 15.0
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : []
+	Replicate physics     : True
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...
+2026-12-15T07:53:59Z [18,605ms] [Warning] [rtx.postprocessing.plugin] DLSS increasing input dimensions: Render resolution of (371, 278) is below minimal input resolution of 300.
+[INFO]: Time taken for simulation start : 3.947528 seconds
+[INFO] Command Manager:  <CommandManager> contains 0 active terms.
++------------------------+
+|  Active Command Terms  |
++--------+-------+-------+
+| Index  | Name  |  Type |
++--------+-------+-------+
++--------+-------+-------+
+
+[INFO] Event Manager:  <EventManager> contains 1 active terms.
++-------------------------------------+
+| Active Event Terms in Mode: 'reset' |
++---------+---------------------------+
+|  Index  | Name                      |
++---------+---------------------------+
+|    0    | reset_all                 |
+|    1    | domain_randomize_0        |
+|    2    | domain_randomize_1        |
+|    3    | domain_randomize_2        |
++---------+---------------------------+
+
+[INFO] Recorder Manager:  <RecorderManager> contains 0 active terms.
++---------------------+
+| Active Recorder Terms |
++-----------+---------+
+|   Index   | Name    |
++-----------+---------+
++-----------+---------+
+
+[INFO] Action Manager:  <ActionManager> contains 2 active terms.
++------------------------------------+
+|   Active Action Terms (shape: 8)   |
++-------+----------------+-----------+
+| Index | Name           | Dimension |
++-------+----------------+-----------+
+|   0   | arm_action     |         7 |
+|   1   | gripper_action |         1 |
++-------+----------------+-----------+
+
+[INFO] Observation Manager: <ObservationManager> contains 1 groups.
++-----------------------------------------------+
+|  Active Observation Terms in Group: 'policy'  |
++--------+--------------------+-----------------+
+| Index  | Name               |      Shape      |
++--------+--------------------+-----------------+
+|   0    | joint_pos          |       (9,)      |
+|   1    | joint_vel          |       (9,)      |
+|   2    | joint_pos_rel      |       (9,)      |
+|   3    | joint_vel_rel      |       (9,)      |
+|   4    | actions            |       (8,)      |
+|   5    | wrist              |  (480, 640, 3)  |
+|   6    | front              |  (480, 640, 3)  |
+|   7    | joint_pos_target   |       (9,)      |
++--------+--------------------+-----------------+
+
+[INFO] Termination Manager:  <TerminationManager> contains 2 active terms.
++-----------------------------+
+|   Active Termination Terms  |
++-------+----------+----------+
+| Index | Name     | Time Out |
++-------+----------+----------+
+|   0   | time_out |   True   |
+|   1   | success  |  False   |
++-------+----------+----------+
+
+[INFO] Reward Manager:  <RewardManager> contains 0 active terms.
++-----------------------+
+|  Active Reward Terms  |
++-------+------+--------+
+| Index | Name | Weight |
++-------+------+--------+
++-------+------+--------+
+
+[INFO] Curriculum Manager:  <CurriculumManager> contains 0 active terms.
++----------------------+
+| Active Curriculum Terms |
++-----------+----------+
+|   Index   | Name     |
++-----------+----------+
++-----------+----------+
+
+[INFO]: Completed setting up the environment...
+[rollout] warming up renderer (20 app updates)...
+[rollout] resetting environment...
+[rollout] per-episode log: outputs/rollout/20261215-155400.jsonl
+[rollout] env.reset() returned
+[rollout] camera_infos = {'wrist': (480, 640), 'front': (480, 640)}; loading policy...
+Loading local LeRobot policy 'act' from outputs/final/act_cup_v8_te...
+Loading weights from local directory
+[SyncPolicy] n_action_steps: checkpoint 1 -> override 1
+[SyncPolicy] chunk_size=100, n_action_steps=1
+Local LeRobot policy is ready.
+Viewports docked: [Viewport (Persp)] | [Viewport 2 (Camera)]
+[Evaluation] Evaluating episodes 1-1 across 1 parallel env(s)...
+2026-12-15T07:54:02Z [21,648ms] [Warning] [carb] Client gpu.foundation.plugin has acquired [gpu::unstable::IMemoryBudgetManagerFactory v0.1] 100 times. Consider accessing this interface with carb::getCachedInterface() (Performance warning)
+TRACE ep=0 step=337 grip=close lift=-0.033 off=(-0.342,+0.009,+0.003) hand-blue=(-0.008,-0.006,+0.081) hand-pink=(-0.350,+0.002,+0.083)
+TRACE ep=0 step=632 grip=open lift=0.056 off=(-0.033,-0.005,+0.092) hand-blue=(-0.001,-0.004,+0.081) hand-pink=(-0.034,-0.010,+0.173)
+DIAG ep=0 status=failed steps=1200 max_lift=0.143 off=(-0.129,-0.033,-0.060)
+[Evaluation] round done: 0/1 succeeded; cumulative success rate: 0.000 [0/1]
+[Evaluation] Evaluating episodes 2-2 across 1 parallel env(s)...
+2026-12-15T07:54:57Z [76,274ms] [Error] [omni.syntheticdata.plugin] OgnSdOnNewFrame : frames [1406|30, 1406|30] discarded
+TRACE ep=1 step=336 grip=close lift=-0.033 off=(-0.181,+0.168,+0.003) hand-blue=(+0.005,+0.002,+0.070) hand-pink=(-0.176,+0.170,+0.072)
+DIAG ep=1 status=succeeded steps=626 max_lift=0.146 off=(+0.002,-0.007,+0.101)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.500 [1/2]
+[Evaluation] Evaluating episodes 3-3 across 1 parallel env(s)...
+TRACE ep=2 step=355 grip=close lift=-0.033 off=(-0.219,+0.000,+0.003) hand-blue=(-0.009,-0.017,+0.075) hand-pink=(-0.228,-0.017,+0.077)
+TRACE ep=2 step=466 grip=open lift=-0.033 off=(-0.238,+0.074,+0.003) hand-blue=(-0.009,-0.076,+0.204) hand-pink=(-0.247,-0.002,+0.206)
+TRACE ep=2 step=605 grip=close lift=-0.033 off=(-0.238,+0.074,+0.003) hand-blue=(-0.006,-0.003,+0.070) hand-pink=(-0.244,+0.071,+0.073)
+DIAG ep=2 status=succeeded steps=887 max_lift=0.142 off=(-0.001,-0.005,+0.101)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.667 [2/3]
+[Evaluation] Evaluating episodes 4-4 across 1 parallel env(s)...
+TRACE ep=3 step=347 grip=close lift=-0.033 off=(-0.300,-0.041,+0.003) hand-blue=(-0.003,-0.004,+0.082) hand-pink=(-0.303,-0.045,+0.085)
+DIAG ep=3 status=succeeded steps=614 max_lift=0.143 off=(-0.016,-0.012,+0.102)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.750 [3/4]
+[Evaluation] Evaluating episodes 5-5 across 1 parallel env(s)...
+TRACE ep=4 step=349 grip=close lift=-0.033 off=(-0.209,-0.053,+0.003) hand-blue=(-0.003,-0.001,+0.081) hand-pink=(-0.212,-0.054,+0.084)
+DIAG ep=4 status=succeeded steps=617 max_lift=0.150 off=(+0.002,-0.004,+0.101)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.800 [4/5]
+[Evaluation] Evaluating episodes 6-6 across 1 parallel env(s)...
+TRACE ep=5 step=341 grip=close lift=-0.033 off=(-0.189,+0.098,+0.003) hand-blue=(+0.003,-0.002,+0.077) hand-pink=(-0.186,+0.096,+0.080)
+DIAG ep=5 status=succeeded steps=624 max_lift=0.139 off=(+0.001,-0.001,+0.102)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.833 [5/6]
+[Evaluation] Evaluating episodes 7-7 across 1 parallel env(s)...
+TRACE ep=6 step=339 grip=close lift=-0.033 off=(-0.320,+0.189,+0.003) hand-blue=(+0.006,+0.002,+0.069) hand-pink=(-0.314,+0.191,+0.071)
+TRACE ep=6 step=657 grip=open lift=0.065 off=(-0.013,-0.008,+0.101) hand-blue=(+0.002,+0.007,+0.069) hand-pink=(-0.011,-0.001,+0.170)
+DIAG ep=6 status=succeeded steps=659 max_lift=0.132 off=(-0.012,-0.007,+0.101)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.857 [6/7]
+[Evaluation] Evaluating episodes 8-8 across 1 parallel env(s)...
+TRACE ep=7 step=343 grip=close lift=-0.033 off=(-0.176,+0.059,+0.003) hand-blue=(-0.001,-0.002,+0.082) hand-pink=(-0.177,+0.057,+0.084)
+DIAG ep=7 status=succeeded steps=602 max_lift=0.138 off=(+0.005,-0.002,+0.101)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.875 [7/8]
+[Evaluation] Evaluating episodes 9-9 across 1 parallel env(s)...
+TRACE ep=8 step=338 grip=close lift=-0.033 off=(-0.100,+0.071,+0.003) hand-blue=(-0.002,-0.004,+0.069) hand-pink=(-0.102,+0.067,+0.071)
+TRACE ep=8 step=610 grip=open lift=0.065 off=(-0.002,+0.001,+0.101) hand-blue=(+0.000,-0.003,+0.069) hand-pink=(-0.002,-0.002,+0.170)
+DIAG ep=8 status=succeeded steps=610 max_lift=0.142 off=(-0.002,+0.001,+0.101)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.889 [8/9]
+[Evaluation] Evaluating episodes 10-10 across 1 parallel env(s)...
+TRACE ep=9 step=354 grip=close lift=-0.033 off=(-0.187,-0.117,+0.003) hand-blue=(-0.008,-0.005,+0.078) hand-pink=(-0.195,-0.121,+0.080)
+DIAG ep=9 status=succeeded steps=618 max_lift=0.150 off=(+0.009,-0.003,+0.102)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.900 [9/10]
+[Evaluation] Evaluating episodes 11-11 across 1 parallel env(s)...
+TRACE ep=10 step=356 grip=close lift=-0.033 off=(-0.133,-0.153,+0.003) hand-blue=(-0.001,-0.003,+0.079) hand-pink=(-0.133,-0.156,+0.082)
+DIAG ep=10 status=succeeded steps=646 max_lift=0.152 off=(+0.002,+0.002,+0.101)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.909 [10/11]
+[Evaluation] Evaluating episodes 12-12 across 1 parallel env(s)...
+TRACE ep=11 step=340 grip=close lift=-0.033 off=(-0.321,-0.003,+0.003) hand-blue=(+0.002,-0.001,+0.075) hand-pink=(-0.319,-0.004,+0.077)
+DIAG ep=11 status=succeeded steps=617 max_lift=0.127 off=(-0.015,-0.019,+0.102)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.917 [11/12]
+[Evaluation] Evaluating episodes 13-13 across 1 parallel env(s)...
+TRACE ep=12 step=340 grip=close lift=-0.033 off=(-0.319,+0.117,+0.003) hand-blue=(+0.003,+0.001,+0.073) hand-pink=(-0.316,+0.118,+0.076)
+DIAG ep=12 status=succeeded steps=620 max_lift=0.126 off=(-0.014,-0.007,+0.102)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.923 [12/13]
+[Evaluation] Evaluating episodes 14-14 across 1 parallel env(s)...
+TRACE ep=13 step=341 grip=close lift=-0.033 off=(-0.291,+0.016,+0.003) hand-blue=(+0.004,-0.003,+0.077) hand-pink=(-0.287,+0.012,+0.080)
+DIAG ep=13 status=succeeded steps=621 max_lift=0.136 off=(-0.001,-0.008,+0.101)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.929 [13/14]
+[Evaluation] Evaluating episodes 15-15 across 1 parallel env(s)...
+TRACE ep=14 step=342 grip=close lift=-0.033 off=(-0.215,+0.012,+0.003) hand-blue=(+0.004,+0.001,+0.073) hand-pink=(-0.211,+0.012,+0.076)
+DIAG ep=14 status=succeeded steps=629 max_lift=0.136 off=(+0.008,-0.006,+0.102)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.933 [14/15]
+[Evaluation] Evaluating episodes 16-16 across 1 parallel env(s)...
+TRACE ep=15 step=339 grip=close lift=-0.033 off=(-0.151,+0.108,+0.003) hand-blue=(+0.004,+0.001,+0.068) hand-pink=(-0.147,+0.110,+0.071)
+DIAG ep=15 status=succeeded steps=620 max_lift=0.147 off=(-0.001,-0.006,+0.102)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.938 [15/16]
+[Evaluation] Evaluating episodes 17-17 across 1 parallel env(s)...
+TRACE ep=16 step=340 grip=close lift=-0.033 off=(-0.153,+0.013,+0.003) hand-blue=(+0.003,-0.001,+0.079) hand-pink=(-0.151,+0.012,+0.082)
+DIAG ep=16 status=succeeded steps=615 max_lift=0.133 off=(-0.004,-0.001,+0.102)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.941 [16/17]
+[Evaluation] Evaluating episodes 18-18 across 1 parallel env(s)...
+TRACE ep=17 step=348 grip=close lift=-0.033 off=(-0.378,-0.039,+0.003) hand-blue=(-0.002,-0.008,+0.081) hand-pink=(-0.380,-0.047,+0.084)
+TRACE ep=17 step=650 grip=open lift=0.033 off=(-0.061,-0.016,+0.069) hand-blue=(+0.001,-0.005,+0.081) hand-pink=(-0.060,-0.020,+0.150)
+DIAG ep=17 status=failed steps=1200 max_lift=0.141 off=(-0.064,-0.041,+0.003)
+[Evaluation] round done: 0/1 succeeded; cumulative success rate: 0.889 [16/18]
+[Evaluation] Evaluating episodes 19-19 across 1 parallel env(s)...
+TRACE ep=18 step=332 grip=close lift=-0.033 off=(-0.187,+0.050,+0.003) hand-blue=(+0.001,+0.002,+0.067) hand-pink=(-0.186,+0.052,+0.070)
+TRACE ep=18 step=610 grip=open lift=0.067 off=(+0.001,-0.004,+0.103) hand-blue=(-0.000,+0.003,+0.068) hand-pink=(+0.000,-0.001,+0.171)
+DIAG ep=18 status=succeeded steps=611 max_lift=0.148 off=(-0.000,-0.005,+0.101)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.895 [17/19]
+[Evaluation] Evaluating episodes 20-20 across 1 parallel env(s)...
+TRACE ep=19 step=347 grip=close lift=-0.033 off=(-0.206,+0.115,+0.003) hand-blue=(+0.005,-0.004,+0.078) hand-pink=(-0.201,+0.110,+0.081)
+DIAG ep=19 status=succeeded steps=633 max_lift=0.137 off=(-0.002,-0.002,+0.100)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.900 [18/20]
+[Evaluation] Evaluating episodes 21-21 across 1 parallel env(s)...
+TRACE ep=20 step=339 grip=close lift=-0.033 off=(-0.279,-0.012,+0.003) hand-blue=(+0.000,-0.001,+0.074) hand-pink=(-0.279,-0.013,+0.076)
+DIAG ep=20 status=succeeded steps=613 max_lift=0.128 off=(-0.001,-0.011,+0.101)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.905 [19/21]
+[Evaluation] Evaluating episodes 22-22 across 1 parallel env(s)...
+TRACE ep=21 step=330 grip=close lift=-0.033 off=(-0.139,-0.048,+0.003) hand-blue=(-0.004,+0.002,+0.069) hand-pink=(-0.142,-0.045,+0.072)
+DIAG ep=21 status=succeeded steps=603 max_lift=0.140 off=(+0.001,-0.006,+0.100)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.909 [20/22]
+[Evaluation] Evaluating episodes 23-23 across 1 parallel env(s)...
+TRACE ep=22 step=324 grip=close lift=-0.033 off=(-0.280,-0.172,+0.003) hand-blue=(+0.000,+0.003,+0.072) hand-pink=(-0.280,-0.169,+0.074)
+TRACE ep=22 step=619 grip=open lift=0.065 off=(-0.009,-0.019,+0.101) hand-blue=(+0.002,+0.001,+0.071) hand-pink=(-0.007,-0.018,+0.172)
+DIAG ep=22 status=succeeded steps=621 max_lift=0.155 off=(-0.007,-0.018,+0.101)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.913 [21/23]
+[Evaluation] Evaluating episodes 24-24 across 1 parallel env(s)...
+TRACE ep=23 step=347 grip=close lift=-0.033 off=(-0.199,-0.081,+0.003) hand-blue=(-0.001,-0.002,+0.082) hand-pink=(-0.200,-0.083,+0.084)
+DIAG ep=23 status=succeeded steps=616 max_lift=0.144 off=(+0.011,-0.002,+0.100)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.917 [22/24]
+[Evaluation] Evaluating episodes 25-25 across 1 parallel env(s)...
+TRACE ep=24 step=339 grip=close lift=-0.033 off=(-0.356,+0.047,+0.003) hand-blue=(-0.001,-0.003,+0.080) hand-pink=(-0.358,+0.043,+0.083)
+TRACE ep=24 step=628 grip=open lift=0.059 off=(-0.044,+0.005,+0.095) hand-blue=(-0.001,-0.003,+0.080) hand-pink=(-0.045,+0.002,+0.175)
+DIAG ep=24 status=failed steps=1200 max_lift=0.137 off=(-0.135,+0.002,-0.060)
+[Evaluation] round done: 0/1 succeeded; cumulative success rate: 0.880 [22/25]
+[Evaluation] Evaluating episodes 26-26 across 1 parallel env(s)...
+TRACE ep=25 step=345 grip=close lift=-0.033 off=(-0.357,-0.024,+0.003) hand-blue=(-0.008,-0.011,+0.076) hand-pink=(-0.365,-0.035,+0.079)
+TRACE ep=25 step=645 grip=open lift=0.034 off=(-0.063,-0.015,+0.070) hand-blue=(+0.001,-0.009,+0.076) hand-pink=(-0.062,-0.024,+0.146)
+DIAG ep=25 status=failed steps=1200 max_lift=0.135 off=(-0.067,-0.048,+0.003)
+[Evaluation] round done: 0/1 succeeded; cumulative success rate: 0.846 [22/26]
+[Evaluation] Evaluating episodes 27-27 across 1 parallel env(s)...
+TRACE ep=26 step=339 grip=close lift=-0.033 off=(-0.287,-0.033,+0.003) hand-blue=(-0.001,-0.003,+0.080) hand-pink=(-0.288,-0.036,+0.082)
+DIAG ep=26 status=succeeded steps=606 max_lift=0.135 off=(-0.002,-0.011,+0.100)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.852 [23/27]
+[Evaluation] Evaluating episodes 28-28 across 1 parallel env(s)...
+TRACE ep=27 step=339 grip=close lift=-0.033 off=(-0.236,+0.088,+0.003) hand-blue=(-0.000,-0.004,+0.077) hand-pink=(-0.237,+0.084,+0.080)
+DIAG ep=27 status=succeeded steps=622 max_lift=0.135 off=(-0.001,-0.001,+0.101)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.857 [24/28]
+[Evaluation] Evaluating episodes 29-29 across 1 parallel env(s)...
+TRACE ep=28 step=348 grip=close lift=-0.033 off=(-0.324,-0.026,+0.003) hand-blue=(-0.003,-0.005,+0.082) hand-pink=(-0.328,-0.031,+0.084)
+TRACE ep=28 step=635 grip=open lift=0.056 off=(-0.028,-0.001,+0.092) hand-blue=(-0.001,-0.006,+0.081) hand-pink=(-0.029,-0.007,+0.173)
+DIAG ep=28 status=failed steps=1200 max_lift=0.145 off=(-0.131,-0.014,-0.060)
+[Evaluation] round done: 0/1 succeeded; cumulative success rate: 0.828 [24/29]
+[Evaluation] Evaluating episodes 30-30 across 1 parallel env(s)...
+DIAG ep=29 status=failed steps=1200 max_lift=0.000 off=(-0.010,-0.179,+0.003)
+[Evaluation] round done: 0/1 succeeded; cumulative success rate: 0.800 [24/30]
+[Evaluation] Evaluating episodes 31-31 across 1 parallel env(s)...
+TRACE ep=30 step=337 grip=close lift=-0.033 off=(-0.372,+0.136,+0.003) hand-blue=(+0.002,+0.000,+0.072) hand-pink=(-0.370,+0.136,+0.074)
+TRACE ep=30 step=634 grip=open lift=0.056 off=(-0.035,+0.000,+0.092) hand-blue=(+0.002,+0.001,+0.072) hand-pink=(-0.033,+0.002,+0.164)
+DIAG ep=30 status=failed steps=1200 max_lift=0.127 off=(-0.133,-0.014,-0.060)
+[Evaluation] round done: 0/1 succeeded; cumulative success rate: 0.774 [24/31]
+[Evaluation] Evaluating episodes 32-32 across 1 parallel env(s)...
+TRACE ep=31 step=336 grip=close lift=-0.033 off=(-0.160,+0.113,+0.003) hand-blue=(-0.001,-0.001,+0.073) hand-pink=(-0.162,+0.112,+0.075)
+DIAG ep=31 status=succeeded steps=610 max_lift=0.141 off=(+0.002,-0.004,+0.102)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.781 [25/32]
+[Evaluation] Evaluating episodes 33-33 across 1 parallel env(s)...
+TRACE ep=32 step=336 grip=close lift=-0.033 off=(-0.216,-0.039,+0.003) hand-blue=(+0.000,-0.001,+0.071) hand-pink=(-0.216,-0.040,+0.074)
+DIAG ep=32 status=succeeded steps=620 max_lift=0.133 off=(+0.007,-0.001,+0.102)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.788 [26/33]
+[Evaluation] Evaluating episodes 34-34 across 1 parallel env(s)...
+TRACE ep=33 step=340 grip=close lift=-0.033 off=(-0.340,-0.040,+0.003) hand-blue=(+0.001,-0.004,+0.079) hand-pink=(-0.339,-0.044,+0.082)
+TRACE ep=33 step=629 grip=open lift=-0.025 off=(-0.037,+0.002,+0.070) hand-blue=(+0.016,+0.013,+0.140) hand-pink=(-0.022,+0.015,+0.210)
+DIAG ep=33 status=failed steps=1200 max_lift=0.138 off=(-0.215,-0.076,+0.000)
+[Evaluation] round done: 0/1 succeeded; cumulative success rate: 0.765 [26/34]
+[Evaluation] Evaluating episodes 35-35 across 1 parallel env(s)...
+TRACE ep=34 step=340 grip=close lift=-0.033 off=(-0.257,-0.016,+0.003) hand-blue=(+0.005,-0.001,+0.075) hand-pink=(-0.252,-0.016,+0.077)
+DIAG ep=34 status=succeeded steps=614 max_lift=0.129 off=(-0.000,-0.009,+0.100)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.771 [27/35]
+[Evaluation] Evaluating episodes 36-36 across 1 parallel env(s)...
+TRACE ep=35 step=335 grip=close lift=-0.033 off=(-0.195,-0.046,+0.003) hand-blue=(+0.002,+0.002,+0.074) hand-pink=(-0.193,-0.044,+0.076)
+DIAG ep=35 status=succeeded steps=611 max_lift=0.144 off=(+0.003,-0.007,+0.100)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.778 [28/36]
+[Evaluation] Evaluating episodes 37-37 across 1 parallel env(s)...
+TRACE ep=36 step=361 grip=close lift=-0.033 off=(-0.225,-0.029,+0.003) hand-blue=(-0.001,-0.005,+0.079) hand-pink=(-0.226,-0.034,+0.082)
+DIAG ep=36 status=succeeded steps=632 max_lift=0.151 off=(+0.002,-0.003,+0.102)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.784 [29/37]
+[Evaluation] Evaluating episodes 38-38 across 1 parallel env(s)...
+TRACE ep=37 step=351 grip=close lift=-0.033 off=(-0.167,-0.096,+0.003) hand-blue=(-0.003,-0.004,+0.081) hand-pink=(-0.170,-0.100,+0.084)
+DIAG ep=37 status=succeeded steps=619 max_lift=0.144 off=(+0.007,+0.001,+0.101)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.789 [30/38]
+[Evaluation] Evaluating episodes 39-39 across 1 parallel env(s)...
+TRACE ep=38 step=341 grip=close lift=-0.033 off=(-0.162,-0.053,+0.003) hand-blue=(+0.001,-0.001,+0.077) hand-pink=(-0.161,-0.054,+0.079)
+DIAG ep=38 status=succeeded steps=627 max_lift=0.137 off=(+0.000,-0.003,+0.101)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.795 [31/39]
+[Evaluation] Evaluating episodes 40-40 across 1 parallel env(s)...
+TRACE ep=39 step=346 grip=close lift=-0.033 off=(-0.232,-0.048,+0.003) hand-blue=(-0.004,-0.005,+0.082) hand-pink=(-0.236,-0.054,+0.084)
+DIAG ep=39 status=succeeded steps=614 max_lift=0.145 off=(+0.006,-0.001,+0.101)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.800 [32/40]
+[Evaluation] Evaluating episodes 41-41 across 1 parallel env(s)...
+TRACE ep=40 step=334 grip=close lift=-0.033 off=(-0.205,+0.117,+0.003) hand-blue=(+0.006,+0.003,+0.069) hand-pink=(-0.199,+0.121,+0.072)
+DIAG ep=40 status=succeeded steps=630 max_lift=0.148 off=(+0.001,-0.008,+0.100)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.805 [33/41]
+[Evaluation] Evaluating episodes 42-42 across 1 parallel env(s)...
+TRACE ep=41 step=339 grip=close lift=-0.033 off=(-0.090,+0.085,+0.003) hand-blue=(+0.000,-0.002,+0.079) hand-pink=(-0.089,+0.082,+0.081)
+DIAG ep=41 status=succeeded steps=605 max_lift=0.133 off=(+0.005,-0.003,+0.101)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.810 [34/42]
+[Evaluation] Evaluating episodes 43-43 across 1 parallel env(s)...
+TRACE ep=42 step=339 grip=close lift=-0.033 off=(-0.333,-0.090,+0.003) hand-blue=(-0.005,-0.002,+0.080) hand-pink=(-0.337,-0.092,+0.083)
+DIAG ep=42 status=succeeded steps=616 max_lift=0.144 off=(-0.022,-0.016,+0.094)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.814 [35/43]
+[Evaluation] Evaluating episodes 44-44 across 1 parallel env(s)...
+TRACE ep=43 step=339 grip=close lift=-0.033 off=(-0.185,+0.022,+0.003) hand-blue=(+0.003,+0.000,+0.077) hand-pink=(-0.181,+0.022,+0.079)
+DIAG ep=43 status=succeeded steps=620 max_lift=0.138 off=(-0.002,-0.005,+0.100)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.818 [36/44]
+[Evaluation] Evaluating episodes 45-45 across 1 parallel env(s)...
+TRACE ep=44 step=336 grip=close lift=-0.033 off=(-0.214,+0.104,+0.003) hand-blue=(+0.000,-0.000,+0.071) hand-pink=(-0.214,+0.103,+0.073)
+DIAG ep=44 status=succeeded steps=617 max_lift=0.143 off=(-0.000,-0.004,+0.100)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.822 [37/45]
+[Evaluation] Evaluating episodes 46-46 across 1 parallel env(s)...
+TRACE ep=45 step=361 grip=close lift=-0.033 off=(-0.170,-0.045,+0.003) hand-blue=(-0.002,-0.002,+0.079) hand-pink=(-0.172,-0.047,+0.082)
+DIAG ep=45 status=succeeded steps=630 max_lift=0.152 off=(+0.003,-0.004,+0.100)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.826 [38/46]
+[Evaluation] Evaluating episodes 47-47 across 1 parallel env(s)...
+TRACE ep=46 step=337 grip=close lift=-0.033 off=(-0.285,-0.062,+0.003) hand-blue=(+0.003,+0.001,+0.078) hand-pink=(-0.282,-0.061,+0.081)
+DIAG ep=46 status=succeeded steps=609 max_lift=0.139 off=(-0.020,-0.020,+0.096)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.830 [39/47]
+[Evaluation] Evaluating episodes 48-48 across 1 parallel env(s)...
+TRACE ep=47 step=354 grip=close lift=-0.033 off=(-0.110,-0.082,+0.003) hand-blue=(-0.002,-0.004,+0.080) hand-pink=(-0.113,-0.086,+0.083)
+DIAG ep=47 status=succeeded steps=628 max_lift=0.148 off=(-0.001,-0.000,+0.102)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.833 [40/48]
+[Evaluation] Evaluating episodes 49-49 across 1 parallel env(s)...
+TRACE ep=48 step=357 grip=close lift=-0.033 off=(-0.221,-0.033,+0.003) hand-blue=(-0.008,-0.016,+0.075) hand-pink=(-0.229,-0.048,+0.078)
+TRACE ep=48 step=469 grip=open lift=-0.033 off=(-0.244,+0.050,+0.003) hand-blue=(+0.000,-0.091,+0.208) hand-pink=(-0.243,-0.041,+0.211)
+TRACE ep=48 step=627 grip=close lift=-0.033 off=(-0.238,+0.052,+0.003) hand-blue=(+0.007,-0.007,+0.077) hand-pink=(-0.231,+0.045,+0.080)
+DIAG ep=48 status=succeeded steps=911 max_lift=0.134 off=(+0.002,+0.001,+0.102)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.837 [41/49]
+[Evaluation] Evaluating episodes 50-50 across 1 parallel env(s)...
+TRACE ep=49 step=357 grip=close lift=-0.033 off=(-0.119,+0.030,+0.003) hand-blue=(-0.003,-0.004,+0.079) hand-pink=(-0.122,+0.026,+0.082)
+DIAG ep=49 status=succeeded steps=609 max_lift=0.144 off=(+0.006,+0.001,+0.103)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.840 [42/50]
+[Evaluation] Evaluating episodes 51-51 across 1 parallel env(s)...
+TRACE ep=50 step=344 grip=close lift=-0.033 off=(-0.216,-0.078,+0.003) hand-blue=(-0.004,-0.005,+0.081) hand-pink=(-0.220,-0.083,+0.083)
+DIAG ep=50 status=succeeded steps=610 max_lift=0.140 off=(+0.009,-0.002,+0.101)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.843 [43/51]
+[Evaluation] Evaluating episodes 52-52 across 1 parallel env(s)...
+TRACE ep=51 step=357 grip=close lift=-0.033 off=(-0.155,-0.120,+0.003) hand-blue=(-0.001,-0.006,+0.081) hand-pink=(-0.155,-0.126,+0.084)
+DIAG ep=51 status=succeeded steps=634 max_lift=0.147 off=(+0.002,+0.005,+0.102)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.846 [44/52]
+[Evaluation] Evaluating episodes 53-53 across 1 parallel env(s)...
+TRACE ep=52 step=336 grip=close lift=-0.033 off=(-0.362,+0.105,+0.003) hand-blue=(+0.006,+0.002,+0.073) hand-pink=(-0.355,+0.107,+0.076)
+DIAG ep=52 status=succeeded steps=633 max_lift=0.124 off=(-0.021,-0.007,+0.092)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.849 [45/53]
+[Evaluation] Evaluating episodes 54-54 across 1 parallel env(s)...
+TRACE ep=53 step=343 grip=close lift=-0.033 off=(-0.098,+0.179,+0.003) hand-blue=(+0.001,-0.002,+0.073) hand-pink=(-0.097,+0.176,+0.075)
+DIAG ep=53 status=succeeded steps=626 max_lift=0.143 off=(+0.007,-0.009,+0.101)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.852 [46/54]
+[Evaluation] Evaluating episodes 55-55 across 1 parallel env(s)...
+TRACE ep=54 step=348 grip=close lift=-0.033 off=(-0.205,-0.006,+0.003) hand-blue=(-0.001,-0.000,+0.078) hand-pink=(-0.206,-0.006,+0.081)
+DIAG ep=54 status=succeeded steps=619 max_lift=0.149 off=(-0.005,-0.003,+0.101)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.855 [47/55]
+[Evaluation] Evaluating episodes 56-56 across 1 parallel env(s)...
+TRACE ep=55 step=344 grip=close lift=-0.033 off=(-0.216,+0.002,+0.003) hand-blue=(+0.003,-0.000,+0.080) hand-pink=(-0.213,+0.002,+0.083)
+DIAG ep=55 status=succeeded steps=621 max_lift=0.140 off=(+0.000,-0.004,+0.102)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.857 [48/56]
+[Evaluation] Evaluating episodes 57-57 across 1 parallel env(s)...
+TRACE ep=56 step=362 grip=close lift=-0.033 off=(-0.150,-0.118,+0.003) hand-blue=(-0.001,-0.004,+0.078) hand-pink=(-0.151,-0.122,+0.081)
+DIAG ep=56 status=succeeded steps=646 max_lift=0.150 off=(+0.005,+0.000,+0.101)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.860 [49/57]
+[Evaluation] Evaluating episodes 58-58 across 1 parallel env(s)...
+TRACE ep=57 step=337 grip=close lift=-0.033 off=(-0.362,+0.029,+0.003) hand-blue=(-0.005,-0.003,+0.080) hand-pink=(-0.367,+0.026,+0.082)
+TRACE ep=57 step=624 grip=open lift=0.043 off=(-0.065,-0.005,+0.079) hand-blue=(+0.001,-0.001,+0.080) hand-pink=(-0.064,-0.006,+0.158)
+DIAG ep=57 status=failed steps=1200 max_lift=0.138 off=(-0.099,-0.009,+0.003)
+[Evaluation] round done: 0/1 succeeded; cumulative success rate: 0.845 [49/58]
+[Evaluation] Evaluating episodes 59-59 across 1 parallel env(s)...
+TRACE ep=58 step=343 grip=close lift=-0.033 off=(-0.169,+0.157,+0.003) hand-blue=(+0.005,-0.003,+0.076) hand-pink=(-0.164,+0.154,+0.079)
+DIAG ep=58 status=succeeded steps=622 max_lift=0.140 off=(+0.003,-0.002,+0.102)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.847 [50/59]
+[Evaluation] Evaluating episodes 60-60 across 1 parallel env(s)...
+TRACE ep=59 step=339 grip=close lift=-0.033 off=(-0.135,+0.101,+0.003) hand-blue=(+0.003,+0.001,+0.068) hand-pink=(-0.132,+0.103,+0.070)
+DIAG ep=59 status=succeeded steps=621 max_lift=0.147 off=(-0.006,-0.006,+0.101)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.850 [51/60]
+[Evaluation] Evaluating episodes 61-61 across 1 parallel env(s)...
+TRACE ep=60 step=338 grip=close lift=-0.033 off=(-0.326,+0.105,+0.003) hand-blue=(+0.000,-0.001,+0.076) hand-pink=(-0.326,+0.103,+0.079)
+DIAG ep=60 status=succeeded steps=617 max_lift=0.127 off=(-0.021,-0.006,+0.092)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.852 [52/61]
+[Evaluation] Evaluating episodes 62-62 across 1 parallel env(s)...
+TRACE ep=61 step=340 grip=close lift=-0.033 off=(-0.118,+0.144,+0.003) hand-blue=(+0.004,+0.000,+0.070) hand-pink=(-0.113,+0.144,+0.072)
+TRACE ep=61 step=627 grip=open lift=0.067 off=(+0.002,-0.009,+0.103) hand-blue=(+0.003,+0.004,+0.070) hand-pink=(+0.005,-0.005,+0.173)
+DIAG ep=61 status=succeeded steps=629 max_lift=0.145 off=(+0.004,-0.010,+0.100)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.855 [53/62]
+[Evaluation] Evaluating episodes 63-63 across 1 parallel env(s)...
+TRACE ep=62 step=341 grip=close lift=-0.033 off=(-0.234,-0.051,+0.003) hand-blue=(-0.001,-0.004,+0.078) hand-pink=(-0.236,-0.054,+0.080)
+DIAG ep=62 status=succeeded steps=609 max_lift=0.130 off=(+0.013,-0.002,+0.101)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.857 [54/63]
+[Evaluation] Evaluating episodes 64-64 across 1 parallel env(s)...
+TRACE ep=63 step=342 grip=close lift=-0.033 off=(-0.148,+0.052,+0.003) hand-blue=(+0.001,-0.000,+0.080) hand-pink=(-0.147,+0.052,+0.082)
+DIAG ep=63 status=succeeded steps=611 max_lift=0.136 off=(+0.002,-0.002,+0.102)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.859 [55/64]
+[Evaluation] Evaluating episodes 65-65 across 1 parallel env(s)...
+TRACE ep=64 step=338 grip=close lift=-0.033 off=(-0.314,+0.017,+0.003) hand-blue=(+0.000,-0.001,+0.073) hand-pink=(-0.314,+0.016,+0.076)
+DIAG ep=64 status=succeeded steps=610 max_lift=0.128 off=(-0.010,-0.010,+0.102)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.862 [56/65]
+[Evaluation] Evaluating episodes 66-66 across 1 parallel env(s)...
+TRACE ep=65 step=346 grip=close lift=-0.033 off=(-0.164,+0.045,+0.003) hand-blue=(-0.001,-0.003,+0.082) hand-pink=(-0.164,+0.042,+0.085)
+DIAG ep=65 status=succeeded steps=612 max_lift=0.141 off=(-0.000,-0.001,+0.102)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.864 [57/66]
+[Evaluation] Evaluating episodes 67-67 across 1 parallel env(s)...
+TRACE ep=66 step=340 grip=close lift=-0.033 off=(-0.149,+0.031,+0.003) hand-blue=(-0.004,+0.003,+0.077) hand-pink=(-0.154,+0.033,+0.079)
+DIAG ep=66 status=succeeded steps=598 max_lift=0.144 off=(+0.005,-0.008,+0.101)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.866 [58/67]
+[Evaluation] Evaluating episodes 68-68 across 1 parallel env(s)...
+TRACE ep=67 step=350 grip=close lift=-0.033 off=(-0.130,-0.047,+0.003) hand-blue=(+0.000,-0.002,+0.081) hand-pink=(-0.129,-0.049,+0.084)
+DIAG ep=67 status=succeeded steps=616 max_lift=0.147 off=(-0.001,+0.000,+0.102)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.868 [59/68]
+[Evaluation] Evaluating episodes 69-69 across 1 parallel env(s)...
+TRACE ep=68 step=333 grip=close lift=-0.033 off=(-0.333,+0.130,+0.003) hand-blue=(+0.001,+0.002,+0.067) hand-pink=(-0.332,+0.133,+0.070)
+DIAG ep=68 status=succeeded steps=622 max_lift=0.125 off=(-0.017,-0.005,+0.102)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.870 [60/69]
+[Evaluation] Evaluating episodes 70-70 across 1 parallel env(s)...
+TRACE ep=69 step=348 grip=close lift=-0.033 off=(-0.260,-0.051,+0.003) hand-blue=(-0.002,-0.002,+0.081) hand-pink=(-0.262,-0.053,+0.084)
+DIAG ep=69 status=succeeded steps=605 max_lift=0.140 off=(+0.003,-0.010,+0.102)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.871 [61/70]
+[Evaluation] Evaluating episodes 71-71 across 1 parallel env(s)...
+TRACE ep=70 step=340 grip=close lift=-0.033 off=(-0.170,+0.040,+0.003) hand-blue=(-0.002,-0.002,+0.078) hand-pink=(-0.172,+0.038,+0.080)
+DIAG ep=70 status=succeeded steps=606 max_lift=0.136 off=(+0.005,-0.001,+0.102)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.873 [62/71]
+[Evaluation] Evaluating episodes 72-72 across 1 parallel env(s)...
+TRACE ep=71 step=345 grip=close lift=-0.033 off=(-0.169,+0.006,+0.003) hand-blue=(-0.003,-0.003,+0.082) hand-pink=(-0.171,+0.002,+0.084)
+DIAG ep=71 status=succeeded steps=617 max_lift=0.142 off=(+0.001,-0.002,+0.100)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.875 [63/72]
+[Evaluation] Evaluating episodes 73-73 across 1 parallel env(s)...
+TRACE ep=72 step=348 grip=close lift=-0.033 off=(-0.157,-0.023,+0.003) hand-blue=(+0.001,-0.002,+0.082) hand-pink=(-0.156,-0.025,+0.084)
+DIAG ep=72 status=succeeded steps=619 max_lift=0.141 off=(+0.003,-0.003,+0.102)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.877 [64/73]
+[Evaluation] Evaluating episodes 74-74 across 1 parallel env(s)...
+TRACE ep=73 step=352 grip=close lift=-0.033 off=(-0.194,-0.086,+0.003) hand-blue=(-0.003,-0.003,+0.081) hand-pink=(-0.198,-0.089,+0.083)
+DIAG ep=73 status=succeeded steps=618 max_lift=0.144 off=(+0.010,-0.001,+0.102)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.878 [65/74]
+[Evaluation] Evaluating episodes 75-75 across 1 parallel env(s)...
+TRACE ep=74 step=340 grip=close lift=-0.033 off=(-0.133,+0.096,+0.003) hand-blue=(+0.001,-0.000,+0.076) hand-pink=(-0.132,+0.095,+0.078)
+DIAG ep=74 status=succeeded steps=615 max_lift=0.137 off=(+0.006,-0.006,+0.102)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.880 [66/75]
+[Evaluation] Evaluating episodes 76-76 across 1 parallel env(s)...
+TRACE ep=75 step=334 grip=close lift=-0.033 off=(-0.124,-0.104,+0.003) hand-blue=(-0.000,-0.000,+0.080) hand-pink=(-0.124,-0.105,+0.083)
+DIAG ep=75 status=succeeded steps=609 max_lift=0.140 off=(+0.007,-0.005,+0.102)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.882 [67/76]
+[Evaluation] Evaluating episodes 77-77 across 1 parallel env(s)...
+TRACE ep=76 step=332 grip=close lift=-0.033 off=(-0.294,-0.014,+0.003) hand-blue=(-0.002,+0.001,+0.068) hand-pink=(-0.296,-0.013,+0.071)
+DIAG ep=76 status=succeeded steps=610 max_lift=0.126 off=(-0.006,-0.010,+0.100)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.883 [68/77]
+[Evaluation] Evaluating episodes 78-78 across 1 parallel env(s)...
+TRACE ep=77 step=328 grip=close lift=-0.033 off=(-0.198,+0.112,+0.003) hand-blue=(+0.003,+0.002,+0.067) hand-pink=(-0.195,+0.114,+0.070)
+DIAG ep=77 status=succeeded steps=621 max_lift=0.150 off=(+0.001,-0.006,+0.101)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.885 [69/78]
+[Evaluation] Evaluating episodes 79-79 across 1 parallel env(s)...
+TRACE ep=78 step=341 grip=close lift=-0.033 off=(-0.153,+0.090,+0.003) hand-blue=(+0.003,-0.002,+0.079) hand-pink=(-0.150,+0.089,+0.082)
+DIAG ep=78 status=succeeded steps=614 max_lift=0.135 off=(+0.003,-0.003,+0.102)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.886 [70/79]
+[Evaluation] Evaluating episodes 80-80 across 1 parallel env(s)...
+TRACE ep=79 step=328 grip=close lift=-0.033 off=(-0.161,-0.067,+0.003) hand-blue=(+0.001,+0.001,+0.069) hand-pink=(-0.160,-0.066,+0.072)
+DIAG ep=79 status=succeeded steps=615 max_lift=0.142 off=(+0.002,-0.005,+0.100)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.887 [71/80]
+[Evaluation] Evaluating episodes 81-81 across 1 parallel env(s)...
+TRACE ep=80 step=335 grip=close lift=-0.033 off=(-0.154,+0.159,+0.003) hand-blue=(-0.001,-0.000,+0.068) hand-pink=(-0.155,+0.158,+0.071)
+DIAG ep=80 status=succeeded steps=611 max_lift=0.149 off=(+0.005,-0.007,+0.100)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.889 [72/81]
+[Evaluation] Evaluating episodes 82-82 across 1 parallel env(s)...
+TRACE ep=81 step=345 grip=close lift=-0.033 off=(-0.271,-0.041,+0.003) hand-blue=(-0.003,-0.003,+0.082) hand-pink=(-0.275,-0.044,+0.085)
+DIAG ep=81 status=succeeded steps=607 max_lift=0.144 off=(-0.005,-0.009,+0.102)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.890 [73/82]
+[Evaluation] Evaluating episodes 83-83 across 1 parallel env(s)...
+TRACE ep=82 step=341 grip=close lift=-0.033 off=(-0.224,+0.025,+0.003) hand-blue=(+0.002,-0.001,+0.079) hand-pink=(-0.222,+0.025,+0.082)
+DIAG ep=82 status=succeeded steps=616 max_lift=0.131 off=(+0.008,-0.005,+0.101)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.892 [74/83]
+[Evaluation] Evaluating episodes 84-84 across 1 parallel env(s)...
+TRACE ep=83 step=336 grip=close lift=-0.033 off=(-0.178,-0.060,+0.003) hand-blue=(+0.003,+0.002,+0.076) hand-pink=(-0.175,-0.058,+0.079)
+DIAG ep=83 status=succeeded steps=620 max_lift=0.142 off=(+0.003,-0.005,+0.100)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.893 [75/84]
+[Evaluation] Evaluating episodes 85-85 across 1 parallel env(s)...
+TRACE ep=84 step=361 grip=close lift=-0.033 off=(-0.139,-0.002,+0.003) hand-blue=(-0.004,-0.004,+0.078) hand-pink=(-0.142,-0.006,+0.081)
+DIAG ep=84 status=succeeded steps=626 max_lift=0.150 off=(+0.001,-0.001,+0.101)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.894 [76/85]
+[Evaluation] Evaluating episodes 86-86 across 1 parallel env(s)...
+TRACE ep=85 step=358 grip=close lift=-0.033 off=(-0.203,-0.054,+0.003) hand-blue=(-0.003,-0.003,+0.080) hand-pink=(-0.205,-0.057,+0.083)
+DIAG ep=85 status=succeeded steps=627 max_lift=0.148 off=(+0.002,-0.003,+0.101)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.895 [77/86]
+[Evaluation] Evaluating episodes 87-87 across 1 parallel env(s)...
+TRACE ep=86 step=343 grip=close lift=-0.033 off=(-0.310,+0.096,+0.003) hand-blue=(+0.007,+0.000,+0.077) hand-pink=(-0.302,+0.096,+0.079)
+DIAG ep=86 status=succeeded steps=627 max_lift=0.119 off=(-0.003,-0.007,+0.101)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.897 [78/87]
+[Evaluation] Evaluating episodes 88-88 across 1 parallel env(s)...
+TRACE ep=87 step=339 grip=close lift=-0.033 off=(-0.171,+0.161,+0.003) hand-blue=(+0.006,+0.001,+0.068) hand-pink=(-0.165,+0.163,+0.071)
+DIAG ep=87 status=succeeded steps=636 max_lift=0.147 off=(+0.004,-0.009,+0.102)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.898 [79/88]
+[Evaluation] Evaluating episodes 89-89 across 1 parallel env(s)...
+TRACE ep=88 step=344 grip=close lift=-0.033 off=(-0.231,-0.031,+0.003) hand-blue=(-0.004,-0.006,+0.081) hand-pink=(-0.235,-0.037,+0.084)
+DIAG ep=88 status=succeeded steps=624 max_lift=0.141 off=(+0.004,+0.002,+0.102)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.899 [80/89]
+[Evaluation] Evaluating episodes 90-90 across 1 parallel env(s)...
+TRACE ep=89 step=346 grip=close lift=-0.033 off=(-0.264,-0.038,+0.003) hand-blue=(-0.000,-0.002,+0.082) hand-pink=(-0.264,-0.040,+0.085)
+DIAG ep=89 status=succeeded steps=607 max_lift=0.139 off=(+0.003,-0.009,+0.100)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.900 [81/90]
+[Evaluation] Evaluating episodes 91-91 across 1 parallel env(s)...
+TRACE ep=90 step=358 grip=close lift=-0.033 off=(-0.081,-0.086,+0.003) hand-blue=(-0.003,-0.005,+0.080) hand-pink=(-0.084,-0.091,+0.082)
+DIAG ep=90 status=succeeded steps=627 max_lift=0.149 off=(-0.002,+0.001,+0.101)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.901 [82/91]
+[Evaluation] Evaluating episodes 92-92 across 1 parallel env(s)...
+TRACE ep=91 step=350 grip=close lift=-0.033 off=(-0.290,+0.148,+0.003) hand-blue=(+0.008,-0.001,+0.077) hand-pink=(-0.282,+0.148,+0.079)
+DIAG ep=91 status=succeeded steps=643 max_lift=0.127 off=(+0.006,-0.005,+0.102)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.902 [83/92]
+[Evaluation] Evaluating episodes 93-93 across 1 parallel env(s)...
+TRACE ep=92 step=345 grip=close lift=-0.033 off=(-0.262,+0.146,+0.003) hand-blue=(+0.006,-0.002,+0.076) hand-pink=(-0.256,+0.143,+0.078)
+DIAG ep=92 status=succeeded steps=639 max_lift=0.132 off=(+0.006,-0.005,+0.101)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.903 [84/93]
+[Evaluation] Evaluating episodes 94-94 across 1 parallel env(s)...
+TRACE ep=93 step=339 grip=close lift=-0.033 off=(-0.197,+0.096,+0.003) hand-blue=(+0.004,-0.001,+0.076) hand-pink=(-0.193,+0.095,+0.078)
+DIAG ep=93 status=succeeded steps=629 max_lift=0.140 off=(+0.000,-0.002,+0.101)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.904 [85/94]
+[Evaluation] Evaluating episodes 95-95 across 1 parallel env(s)...
+TRACE ep=94 step=340 grip=close lift=-0.033 off=(-0.302,+0.019,+0.003) hand-blue=(+0.000,-0.003,+0.078) hand-pink=(-0.302,+0.016,+0.080)
+DIAG ep=94 status=succeeded steps=607 max_lift=0.127 off=(-0.004,-0.008,+0.101)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.905 [86/95]
+[Evaluation] Evaluating episodes 96-96 across 1 parallel env(s)...
+TRACE ep=95 step=345 grip=close lift=-0.033 off=(-0.305,-0.166,+0.003) hand-blue=(-0.001,+0.000,+0.083) hand-pink=(-0.307,-0.165,+0.085)
+TRACE ep=95 step=639 grip=open lift=0.058 off=(-0.023,-0.026,+0.094) hand-blue=(-0.002,+0.002,+0.082) hand-pink=(-0.025,-0.024,+0.176)
+DIAG ep=95 status=failed steps=1200 max_lift=0.152 off=(-0.067,-0.115,-0.063)
+[Evaluation] round done: 0/1 succeeded; cumulative success rate: 0.896 [86/96]
+[Evaluation] Evaluating episodes 97-97 across 1 parallel env(s)...
+TRACE ep=96 step=348 grip=close lift=-0.033 off=(-0.233,+0.019,+0.003) hand-blue=(-0.007,-0.011,+0.081) hand-pink=(-0.240,+0.007,+0.083)
+DIAG ep=96 status=succeeded steps=634 max_lift=0.134 off=(-0.004,+0.003,+0.101)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.897 [87/97]
+[Evaluation] Evaluating episodes 98-98 across 1 parallel env(s)...
+TRACE ep=97 step=350 grip=close lift=-0.033 off=(-0.223,-0.111,+0.003) hand-blue=(-0.004,-0.006,+0.081) hand-pink=(-0.227,-0.117,+0.084)
+DIAG ep=97 status=succeeded steps=615 max_lift=0.144 off=(+0.004,-0.007,+0.100)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.898 [88/98]
+[Evaluation] Evaluating episodes 99-99 across 1 parallel env(s)...
+TRACE ep=98 step=338 grip=close lift=-0.033 off=(-0.265,+0.108,+0.003) hand-blue=(+0.004,+0.001,+0.068) hand-pink=(-0.261,+0.109,+0.070)
+DIAG ep=98 status=succeeded steps=623 max_lift=0.129 off=(+0.009,-0.008,+0.100)
+[Evaluation] round done: 1/1 succeeded; cumulative success rate: 0.899 [89/99]
+[Evaluation] Evaluating episodes 100-100 across 1 parallel env(s)...
+TRACE ep=99 step=349 grip=close lift=-0.033 off=(-0.309,+0.015,+0.003) hand-blue=(-0.008,-0.012,+0.076) hand-pink=(-0.317,+0.003,+0.079)
+TRACE ep=99 step=657 grip=open lift=0.057 off=(-0.039,+0.012,+0.093) hand-blue=(-0.001,-0.013,+0.075) hand-pink=(-0.040,-0.002,+0.168)
+DIAG ep=99 status=failed steps=1200 max_lift=0.135 off=(-0.144,+0.048,-0.060)
+[Evaluation] round done: 0/1 succeeded; cumulative success rate: 0.890 [89/100]
+[Evaluation] Final success rate: 0.890  [89/100]
+[rollout] per-episode log written to outputs/rollout/20261215-155400.jsonl; compare it with your dataset's store: uv run python scripts/store.py compare --store stores/<repo_name> --spec <your spec>.ttl --rollout-log outputs/rollout/20261215-155400.jsonl

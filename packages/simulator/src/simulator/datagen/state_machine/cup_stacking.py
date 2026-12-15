@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import os
 
 import torch
 from isaaclab.utils.math import (
@@ -37,7 +38,35 @@ _GRIPPER_CLOSE = -1.0
 
 _MAX_CARTESIAN_DELTA = 0.018
 _MAX_ROT_DELTA = 0.08
+# Course-project fix: far blue cups (> ~0.55 m from the base) failed because the arm was still
+# 10-16 cm behind the hover waypoint when phase 0 ended, then descended with a 2-5 cm xy error and
+# landed the fingers on the cup rim. Reach the hover point early and give phase 0 time to settle.
+_HOVER_REACH_FRACTION = 0.6  # phase-0 interpolation finishes at this fraction of the phase
 _IK_DLS_LAMBDA = 0.01
+# Course-project recovery demonstrations: if the blue cup is not at least _RETRY_LIFT_MIN above its start
+# height when the transport phase begins, or falls below it during transport (missed grasp or drop), open
+# the gripper, rise above the cup again (_RETRY_PHASE) and redo approach -> grasp -> lift, at most
+# _MAX_RETRIES times. Episodes without a failure are unchanged; saved retry episodes show a recovery.
+_RETRY_LIFT_MIN = 0.05
+# Default 0 = plain v4/v7 demonstrations; v6r was recorded with CUP_MAX_RETRIES=2 CUP_GRASP_ERROR_PROB=0.5.
+_MAX_RETRIES = int(os.environ.get("CUP_MAX_RETRIES", "0"))
+_RETRY_PHASE = 7
+# The scripted grasp almost never misses, so retries alone yield few recoveries. With probability
+# _GRASP_ERROR_PROB the first approach/grasp is aimed _GRASP_MISS_Z_RANGE metres too high, so the gripper
+# closes in the air above the cup (injected error); the lift check then triggers a retry, which aims at the
+# true grasp height. An xy offset was tried first but tipped the cup over (fingers landed on the rim), which a
+# top-down regrasp cannot recover. Episodes without an injected error are unchanged.
+_GRASP_ERROR_PROB = float(os.environ.get("CUP_GRASP_ERROR_PROB", "0.0"))
+_GRASP_MISS_Z_RANGE = (0.11, 0.14)
+# Course-project precision demonstrations (v8): rollouts showed the policy reaching 1-3 cm off-centre above the
+# blue cup (missed grasps) and above the pink cup (cup released off-centre, slides off). With probability
+# _XY_NOISE_PROB per episode, the hover above the blue cup (phase 0) and above the pink cup (phase 4) is executed
+# _XY_NOISE_RANGE metres off-centre in a random direction, then the offset fades out (_XY_NOISE_FADE, fractions
+# of the phase) so the arm re-centres before descending. The recorder stores the error-free action (same label
+# hook as above), i.e. "move back to the centre", so the policy learns the correction, never the offset.
+_XY_NOISE_PROB = float(os.environ.get("CUP_XY_NOISE_PROB", "0.0"))
+_XY_NOISE_RANGE = (0.015, 0.03)
+_XY_NOISE_FADE = {0: (0.65, 0.88), 4: (0.5, 0.83)}  # phase -> (fade start, fade end)
 
 _HOVER_Z_OFFSET = 0.15
 _GRASP_Z_OFFSET = 0.08
@@ -129,14 +158,20 @@ class CupStackingStateMachine(StateMachineBase):
         self._gripper_down_yaw_offset_w: torch.Tensor | None = None
         self._event: int = 0
         self._events_dt = [
-            160,  # Phase 0: Move above the blue cup
+            260,  # Phase 0: Move above the blue cup (course project: 160 -> 260, see _HOVER_REACH_FRACTION)
             80,  # Phase 1: Approach down to the blue cup
             20,  # Phase 2: Close gripper to grasp
             100,  # Phase 3: Lift blue cup upward
             120,  # Phase 4: Move blue cup above the pink cup
             40,  # Phase 5: Lower/place and release
             80,  # Phase 6: Move up and away
+            100,  # Phase 7 (course project): retry -- open the gripper and rise above the blue cup again
         ]
+        self._blue_z0: torch.Tensor | None = None
+        self._retries: int = 0
+        self._grasp_miss_z: torch.Tensor | None = None
+        self._xy_noise: torch.Tensor | None = None  # (num_envs, 2 [phase 0, phase 4], 2 [x, y])
+        self._label_action: torch.Tensor | None = None
 
     # ------------------------------------------------------------------
     # StateMachineBase interface
@@ -205,33 +240,102 @@ class CupStackingStateMachine(StateMachineBase):
         num_envs = env.num_envs
         step = self._step_count
 
-        if step == 0:
-            if self._event == 0:
-                self._initial_ee_pos_w = self._ee_pos_w(robot).clone()
+        if step == 0 and self._event == 0:
+            self._initial_ee_pos_w = self._ee_pos_w(robot).clone()
+            if self._grasp_miss_z is None:  # once per episode (phase 0 also restarts on nothing else)
+                inject = torch.rand(num_envs, device=device) < _GRASP_ERROR_PROB
+                miss_z = torch.empty(num_envs, device=device).uniform_(*_GRASP_MISS_Z_RANGE)
+                self._grasp_miss_z = torch.where(inject, miss_z, torch.zeros_like(miss_z))
+                if bool(inject.any()):
+                    print(f"[cup_stacking SM] injected grasp error: {self._grasp_miss_z.tolist()} m too high",
+                          flush=True)
+            if self._xy_noise is None:
+                inject = (torch.rand(num_envs, device=device) < _XY_NOISE_PROB).float()[:, None, None]
+                radius = torch.empty(num_envs, 2, 1, device=device).uniform_(*_XY_NOISE_RANGE)
+                angle = torch.rand(num_envs, 2, 1, device=device) * 2 * math.pi
+                self._xy_noise = inject * radius * torch.cat([angle.cos(), angle.sin()], dim=-1)
+                if bool(inject.any()):
+                    print(f"[cup_stacking SM] injected xy offsets: {self._xy_noise.tolist()}", flush=True)
+        if step == 0 and self._event == 1 and self._blue_z0 is None:
+            self._blue_z0 = blue_cup_pos_w[:, 2].clone()  # resting height, after the cup settled in phase 0
+
+        if self._event == 4 and self._retries < _MAX_RETRIES and self._blue_z0 is not None:
+            lift = blue_cup_pos_w[:, 2] - self._blue_z0
+            if bool((lift < _RETRY_LIFT_MIN).any()):
+                self._retries += 1
+                print(f"[cup_stacking SM] retry {self._retries}: blue cup lift {lift.min().item():.3f} m"
+                      f" at phase 4 step {step}", flush=True)
+                self._event, self._step_count = _RETRY_PHASE, 0
 
         target_quat_w = self._gripper_down_quat_w(robot, num_envs, device, robot.data.root_quat_w.dtype)
-        if self._event == 0:
-            target_pos_w, gripper_cmd = self._phase_move_above_target(blue_cup_pos_w, num_envs, device)
-        elif self._event == 1:
-            target_pos_w, gripper_cmd = self._phase_approach_blue(blue_cup_pos_w, num_envs, device)
-        elif self._event == 2:
-            target_pos_w, gripper_cmd = self._phase_grasp_blue(blue_cup_pos_w, num_envs, device)
-        elif self._event == 3:
-            target_pos_w, gripper_cmd = self._phase_lift_blue(blue_cup_pos_w, num_envs, device)
-        elif self._event == 4:
-            target_pos_w, gripper_cmd = self._phase_move_above_pink(pink_cup_pos_w, num_envs, device)
-        elif self._event == 5:
-            target_pos_w, gripper_cmd = self._phase_lower_to_release(pink_cup_pos_w, num_envs, device)
-        else:
-            target_pos_w, gripper_cmd = self._phase_lift_away(pink_cup_pos_w, num_envs, device)
+        target_pos_w, gripper_cmd = self._phase_target(blue_cup_pos_w, pink_cup_pos_w, num_envs, device)
+        action = self._joint_position_franka_action(env, target_pos_w, target_quat_w, gripper_cmd)
 
-        return self._joint_position_franka_action(env, target_pos_w, target_quat_w, gripper_cmd)
+        # DART-style labels: the injected error is executed, but the recorder stores the action the
+        # error-free script would take in the same state, so the policy never learns to grasp too high.
+        self._label_action = None
+        if self._retries == 0 and self._grasp_miss_z is not None and self._event in (1, 2) \
+                and bool((self._grasp_miss_z > 0).any()):
+            shifted = blue_cup_pos_w.clone()
+            shifted[:, 2] += self._grasp_miss_z
+            exec_pos_w, exec_gripper = self._phase_target(shifted, pink_cup_pos_w, num_envs, device)
+            self._label_action = action
+            action = self._joint_position_franka_action(env, exec_pos_w, target_quat_w, exec_gripper)
+            self._install_label_hook(env)
+        elif self._xy_noise is not None and self._event in _XY_NOISE_FADE and bool(self._xy_noise.any()):
+            start, end = _XY_NOISE_FADE[self._event]
+            frac = self._step_count / self._events_dt[self._event]
+            weight = min(max((end - frac) / (end - start), 0.0), 1.0)
+            if weight > 0.0:
+                exec_pos_w = target_pos_w.clone()
+                exec_pos_w[:, :2] += weight * self._xy_noise[:, 0 if self._event == 0 else 1]
+                self._label_action = action
+                action = self._joint_position_franka_action(env, exec_pos_w, target_quat_w, gripper_cmd)
+                self._install_label_hook(env)
+        return action
+
+    def _phase_target(self, blue_cup_pos_w, pink_cup_pos_w, num_envs, device):
+        if self._event == 0:
+            return self._phase_move_above_target(blue_cup_pos_w, num_envs, device)
+        if self._event == 1:
+            return self._phase_approach_blue(blue_cup_pos_w, num_envs, device)
+        if self._event == 2:
+            return self._phase_grasp_blue(blue_cup_pos_w, num_envs, device)
+        if self._event == 3:
+            return self._phase_lift_blue(blue_cup_pos_w, num_envs, device)
+        if self._event == 4:
+            return self._phase_move_above_pink(pink_cup_pos_w, num_envs, device)
+        if self._event == 5:
+            return self._phase_lower_to_release(pink_cup_pos_w, num_envs, device)
+        if self._event == _RETRY_PHASE:
+            target_pos_w = blue_cup_pos_w.clone()
+            target_pos_w[:, 2] += _HOVER_Z_OFFSET
+            return target_pos_w, _constant_gripper(num_envs, device, _GRIPPER_OPEN)
+        return self._phase_lift_away(pink_cup_pos_w, num_envs, device)
+
+    def _install_label_hook(self, env) -> None:
+        """Make the recorder store self._label_action instead of the executed action. IsaacLab's step() runs
+        process_action (which sets the executed joint targets), then record_pre_step (which records
+        action_manager.action), then apply_action, so overwriting action_manager.action in between changes
+        only what is recorded."""
+        manager = env.action_manager
+        if getattr(manager, "_cup_sm_label_hook", False):
+            return
+        original = manager.process_action
+
+        def process_action(action: torch.Tensor) -> None:
+            original(action)
+            if self._label_action is not None:
+                manager._action[:] = self._label_action.to(manager._action.device)
+
+        manager.process_action = process_action
+        manager._cup_sm_label_hook = True
 
     def _phase_move_above_target(self, blue_cup_pos_w, num_envs, device):
         target_pos_w = blue_cup_pos_w.clone()
         target_pos_w[:, 2] += _HOVER_Z_OFFSET
         if self._initial_ee_pos_w is not None:
-            denom = max(self._events_dt[0] - 1, 1)
+            denom = max(int(_HOVER_REACH_FRACTION * (self._events_dt[0] - 1)), 1)
             alpha = min(self._step_count / denom, 1.0)
             target_pos_w = (1.0 - alpha) * self._initial_ee_pos_w + alpha * target_pos_w
         return target_pos_w, _constant_gripper(num_envs, device, _GRIPPER_OPEN)
@@ -276,9 +380,12 @@ class CupStackingStateMachine(StateMachineBase):
         if self._step_count < self._events_dt[self._event]:
             return
 
-        self._event += 1
         self._step_count = 0
-        if self._event >= len(self._events_dt):
+        if self._event == _RETRY_PHASE:
+            self._event = 1  # retry: approach -> grasp -> lift again
+            return
+        self._event += 1
+        if self._event >= _RETRY_PHASE:
             self._episode_done = True
 
     def reset(self) -> None:
@@ -287,6 +394,11 @@ class CupStackingStateMachine(StateMachineBase):
         self._episode_done = False
         self._event = 0
         self._initial_ee_pos_w = None
+        self._blue_z0 = None
+        self._retries = 0
+        self._grasp_miss_z = None
+        self._xy_noise = None
+        self._label_action = None
         self._home_start_pos = None
         self._blue_lift_target_w = None
         self._pink_above_target_w = None
