@@ -80,10 +80,10 @@ the full iteration history and historical commands, see the
 | [MintIce/cup_v3](https://huggingface.co/datasets/MintIce/cup_v3) | `5a85635e7582db805d2c70d1b95280912c573056` |
 | [MintIce/cup_v4](https://huggingface.co/datasets/MintIce/cup_v4) | `444a17c5e56127a15515b982f4a7f1604baf2058` |
 | [MintIce/cup_v8](https://huggingface.co/datasets/MintIce/cup_v8) | `948501bcb3998ffa82190eb558d56a343f9504c9` |
-| [MintIce/cup_v9](https://huggingface.co/datasets/MintIce/cup_v9) (final dataset) | pending upload |
-| [MintIce/act_cup_v8_te](https://huggingface.co/MintIce/act_cup_v8_te) | `4563821f6c7d5b62bfafc7c8c8f99aaf29bdef31` |
+| [MintIce/cup_v9](https://huggingface.co/datasets/MintIce/cup_v9) (final dataset) | `5202aef2ccd6a00a943aa2f887a808b41d1ed73a` |
+| [MintIce/act_cup_v8_te](https://huggingface.co/MintIce/act_cup_v8_te) | `03d4858a2701cd7b820d694f346b4f952ab1ea41` |
 | [MintIce/act_cup_v9_te](https://huggingface.co/MintIce/act_cup_v9_te) (final checkpoint) | `48eb68786b9de10e6cbfabfab54ac3f831e4d257` |
-| [MintIce/act_cup_v4_te](https://huggingface.co/MintIce/act_cup_v4_te) (reference checkpoint) | `c0e76f7c5e5ae374b5e939489bba55a400d3f133` |
+| [MintIce/act_cup_v4_te](https://huggingface.co/MintIce/act_cup_v4_te) (reference checkpoint) | `82d70e41d85193039f9ff1edc6f097aa32f322af` |
 
 The project implementation and [evaluation configuration](eval/cup_stacking_eval.py)
 are recorded in commit `a6ea4273b57d6554021919daa3b87cd8bb1f8a41` of this repository.

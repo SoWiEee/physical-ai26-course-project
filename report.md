@@ -639,10 +639,10 @@ Loss 曲線：`report_figs/loss_act_v1.png`、`loss_act_v2b.png`、`loss_act_v3.
 - 最終 checkpoint 原為 `outputs/final/act_cup_v8_te`（2026-12-17 起最終版改為 `outputs/final/act_cup_v9_te`），保留前後處理設定與 70k 權重，包含 `temporal_ensemble_coeff=0.01`、`chunk_size=100`、`n_action_steps=1`。種子 7 的 93/100 使用課程 rollout 程式。已上傳 Hugging Face（公開、匿名可讀）。
 - Hugging Face（帳號 MintIce，資料集加 tag `v3.0`）：
   - 資料集 [cup_v1](https://huggingface.co/datasets/MintIce/cup_v1) `6260bbc4af7ea0d4a3ebe53a144e66fc12d30678`、[cup_v2b](https://huggingface.co/datasets/MintIce/cup_v2b) `5b03b24155bd976180228c5b414403ff299c34b1`、[cup_v3](https://huggingface.co/datasets/MintIce/cup_v3) `5a85635e7582db805d2c70d1b95280912c573056`、[cup_v4](https://huggingface.co/datasets/MintIce/cup_v4) `444a17c5e56127a15515b982f4a7f1604baf2058`、[cup_v8](https://huggingface.co/datasets/MintIce/cup_v8) `948501bcb3998ffa82190eb558d56a343f9504c9`
-  - 模型 [act_cup_v8_te](https://huggingface.co/MintIce/act_cup_v8_te) `4563821f6c7d5b62bfafc7c8c8f99aaf29bdef31`
-  - 模型 [act_cup_v4_te](https://huggingface.co/MintIce/act_cup_v4_te) `c0e76f7c5e5ae374b5e939489bba55a400d3f133`（參考模型 v4 + 時間集成，2026-12-15 上傳，附 model card）
-- **v9（最終版）HF**（資料集仍待上傳，要加 tag `v3.0`；上傳後把 revision 填進 `report.tex` 表 13 的 `pending`、`README.md` 的 `pending upload`；再把繳交 fork 的 commit hash 填進 `report.tex` 開頭的 `\SrcCommit`）：
-  - 資料集 `MintIce/cup_v9` ← `datasets/local/cup_v9`（371 回合、268,285 幀）
+  - 模型 [act_cup_v8_te](https://huggingface.co/MintIce/act_cup_v8_te) `03d4858a2701cd7b820d694f346b4f952ab1ea41`（2026-12-17 補 model card；權重同原 revision `4563821`）
+  - 模型 [act_cup_v4_te](https://huggingface.co/MintIce/act_cup_v4_te) `82d70e41d85193039f9ff1edc6f097aa32f322af`（參考模型 v4 + 時間集成，2026-12-15 上傳；2026-12-17 更新 model card，權重同原 revision `c0e76f7`）
+- **v9（最終版）HF**（全部已上傳，revision 已填進 report.tex 與 README）：
+  - 資料集 [cup_v9](https://huggingface.co/datasets/MintIce/cup_v9) **已上傳** `5202aef2ccd6a00a943aa2f887a808b41d1ed73a`（tag `v3.0`，2026-12-17，371 回合、268,285 幀，附 dataset card，匿名可讀）
   - 模型 [act_cup_v9_te](https://huggingface.co/MintIce/act_cup_v9_te) **已上傳** `48eb68786b9de10e6cbfabfab54ac3f831e4d257`（2026-12-17，公開、匿名可讀，Hub 上 `model.safetensors` 的 SHA-256 與本機 `3a619100…e7a3` 相同，附 model card）
 - 重現指令、版本及發佈步驟見 [README](README.md)。官方 ZIP 根目錄為 `report.pdf`，學校規定要影片時加入 `video.mp4`，命名為 `<group-id>_cp.zip`。繳交期限、平台與影片要求依校方公告。
 
@@ -783,6 +783,7 @@ Loss 曲線：`report_figs/loss_act_v1.png`、`loss_act_v2b.png`、`loss_act_v3.
 | 2026-12-17 13:30 | 使用者同意把 v9 加入報告。report.tex：摘要、圖 1（加 v9）、表 2／3（`cup_v9` 371 回合）、2.2 新增「Transport timing and long-distance top-up (v9)」、稽核改 v9（355/371）、訓練指令改 90k、超參數表、評估協定（種子 31 改為 v8 的留存測試，2027–2029 為 v9 留存測試）、驗證表加 v9、覆蓋圖改 v1 vs v9、輪次表加第 4／5 輪、最終表改版＋新增 v8→v9 配對表、新增「依兩杯距離」段落與圖、討論加「示範器本身造成偏差」（含放下高度發現，註明未用於任何資料集）、限制與未來工作、資源表（v9 待上傳，revision 寫 pending；來源 commit 改用 `\SrcCommit` 待填）。修正先前口頭報告的錯誤：v9 全部種子是 649/650（不是 749/750）。新增 `scripts/plot_distance.py`（`report_figs/success_by_distance.png`）；`plot_success.py` 右圖加 v9 與種子 2027–2029；`plot_loss.py` 加第 5 色、loss 圖加 v9（`logs/train_act_cup_v9_loss.txt`）；`report_figs/cov_v9_*.png`。「失敗落點在 −x 側」以種子 2026 診斷重跑確認：10 個舉起但放錯的 v8 失敗都 ≥30 cm、x 方向短少 5–14 cm。編譯 14 頁、0 個 ??。README 加「Record and verify v9」、成功率表加 v9 與 2027–2029、重現指令改 v9。`outputs/final/act_cup_v9_te` 改為實體檔案 | 完成 |
 | 2026-12-17 14:10 | 依使用者指示用 hf CLI 上傳 v9 模型：建立公開 repo `MintIce/act_cup_v9_te`，上傳 `outputs/final/act_cup_v9_te`（7 檔＋model card），revision `48eb687`；匿名 API 可讀、權重 SHA-256 與本機一致。report.tex／README 填入此 revision。依使用者要求移除報告中的 `final/` 敘述（教授看不到本機的 `final/`）：README 刪除「`final/` in the physical-ai-labs mirror」，模型資產列改為「Published on Hugging Face」，重現指令的下載目錄由 `outputs/final/act_cup_v9_te` 改為 `outputs/act_cup_v9_te` 並加 `--revision`。report.md 為歷史紀錄，保留原有路徑敘述。資料集 `cup_v9` 尚未上傳 | 完成 |
 | 2026-12-17 14:33 | 繳交 fork 提交 v9 內容 `a6ea427` 並推送 origin main；report.tex `\SrcCommit` 與 README 原指向 physical-ai-labs 的 `c7301ce`（fork 中不存在）改為 fork commit `a6ea427`；加 `xurl` 讓長 URL 換行（14 頁、0 overfull） | 完成 |
+| 2026-12-17 16:43 | 依使用者指示上傳資料集 `MintIce/cup_v9`（公開，24 檔＋dataset card，tag `v3.0`，revision `5202aef`；匿名下載 `meta/info.json` 與本機相同）。更新 model card：v4 改指向最終版 v9 與繳交 fork、v8 新增 card；model revision 改為 v4 `82d70e4`、v8 `03d4858`（只加 card，權重不變）。report.tex／README 填入以上 revision，報告與 README 已無 pending 的 HF 項目 | 完成 |
 
 ### A.3 遇到的問題
 
