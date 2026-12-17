@@ -785,6 +785,7 @@ Loss 曲線：`report_figs/loss_act_v1.png`、`loss_act_v2b.png`、`loss_act_v3.
 | 2026-12-17 14:33 | 繳交 fork 提交 v9 內容 `a6ea427` 並推送 origin main；report.tex `\SrcCommit` 與 README 原指向 physical-ai-labs 的 `c7301ce`（fork 中不存在）改為 fork commit `a6ea427`；加 `xurl` 讓長 URL 換行（14 頁、0 overfull） | 完成 |
 | 2026-12-17 16:43 | 依使用者指示上傳資料集 `MintIce/cup_v9`（公開，24 檔＋dataset card，tag `v3.0`，revision `5202aef`；匿名下載 `meta/info.json` 與本機相同）。更新 model card：v4 改指向最終版 v9 與繳交 fork、v8 新增 card；model revision 改為 v4 `82d70e4`、v8 `03d4858`（只加 card，權重不變）。report.tex／README 填入以上 revision，報告與 README 已無 pending 的 HF 項目 | 完成 |
 | 2026-12-17 23:37 | 依外部審閱建議修改報告（逐項判斷）：(1) 修正 report.tex 重現指令 listing 中的 `\\`（lstlisting 會原樣印出，複製到 Bash 會失敗），改為每行單一 `\`；(2) 新增 v9 open loop（`outputs/variants/act_cup_v9_noTE`，`n_action_steps=100`、不集成）種子 42：**50/50**；表 8 改為 OL / TE 兩欄（v4 45/41、v8 48/49、v9 50/50），推論消融表加 v9 欄；(3) 截圖改為 v8 vs v9：種子 2029（留存）第 4 回合，兩杯距 35.9 cm，重跑結果與正式評估一致（v8 失敗，杯子停在粉杯前 12.4 cm 倒下；v9 12 秒成功），`report_figs/rollout_seed2029_ep4.png`；為守住頁數，移除舊的 v4/v8 截圖（種子 2026 第 6 回合），內容改為一句文字；(4) 摘要改為先講留存種子 300/300，再講全部 650 中 649；(5) 資源表下加註：open loop 與發佈權重相同、v1/v2b checkpoint 未公開但可用訓練種子 1000 重訓。審閱建議中「補混淆變因說明」不改：討論與限制已寫明資料量、收集程序與訓練步數同時改變。腳本 `logs/run_v9_openloop_frames_20261217.sh`。PDF 14 頁、0 個 ??、無 overfull | 完成 |
+| 2026-12-17 23:37 | 繳交 fork 提交審閱修改 `2d55d69`；report.tex `\SrcCommit` 與 README 的程式版本改指向 `2d55d69`（含新增的 rollout 紀錄） | 完成 |
 
 ### A.3 遇到的問題
 
