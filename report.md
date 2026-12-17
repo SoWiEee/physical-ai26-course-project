@@ -791,6 +791,7 @@ Loss 曲線：`report_figs/loss_act_v1.png`、`loss_act_v2b.png`、`loss_act_v3.
 | 2026-12-18 00:02 | 依第三輪審閱（可讀性與推論）修改 report.tex：摘要改寫為「問題→方法→發現→結果」並以「覆蓋全通過仍可能帶有收集偏差」作結（不再列 72%、推論策略）；第 1 章新增 Learning approach（腳本控制器產生示範、ACT 學習、評估時只由策略控制；控制器失敗＝資料缺口、策略失敗＝成功率下降），Project objectives 改為三種資料問題（distribution mismatch、execution-state mismatch、joint coverage gap）；Hover fix 先說明固定時長的階段與「只存成功示範→位置被系統性排除」再講修正；corrective labels 前加入 2 cm 偏移的直觀例子，刪除 hook API 細節；v9 段開頭說明個別位置覆蓋不等於有長距離搬運；3.4 推論策略前加入研究動機（整段執行 vs 頻繁重規劃）；第 5 輪補 v9 open loop 50/50；討論修正：「mainly by removing not-lifted failures」改為兩類失敗都減少、not-lifted 相對降幅最大，並不把改善歸因於單一因素；relative-distance spec 改為「適當分箱與門檻下可在評估前發現」；補一句區分示範收集成功率與策略成功率；對照組改為 help distinguish。為守頁數：訓練指令 listing 移到 README（報告改一句）、精簡初步研究與協定段、第 4 輪移除與表 8 重複的數字、環境變數名稱移至 README。PDF 14 頁、0 個 ??、無 overfull，末頁約剩 1/4 頁 | 完成 |
 | 2026-12-18 00:02 | 繳交 fork 提交 `06ca1ae`；report.tex `\SrcCommit` 與 README 程式版本改指向 `06ca1ae` | 完成 |
 | 2026-12-18 00:13 | 依第四輪審閱修改 report.tex：(1) 摘要結尾「only policy evaluation reveals」改為「滿足覆蓋要求不保證資料具代表性，策略評估可揭露驗證準則未捕捉的系統性收集偏差」（與討論中 relative-distance spec 可事前發現的說法一致）；(2) Learning approach 末句改為「失敗示範被丟棄，控制器在某些條件下的系統性失敗才會造成訓練分布缺口」；(3) transport timing 不改表格（省版面），只補「更長的階段沒有更好」；(4) 討論加入：650 場景中 ≥30 cm 只占 16.5% 卻占 v8 失敗的 91.1%（41/45），並註明與先前在開發種子上的發現一致（避免誤會用留存種子設計 v9）。PDF 14 頁、0 個 ??、末頁空間不變 | 完成 |
+| 2026-12-18 00:13 | 繳交 fork 提交 `86dcc6d`；report.tex `\SrcCommit` 與 README 程式版本改指向 `86dcc6d` | 完成 |
 
 ### A.3 遇到的問題
 
