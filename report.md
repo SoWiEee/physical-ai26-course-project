@@ -787,6 +787,7 @@ Loss 曲線：`report_figs/loss_act_v1.png`、`loss_act_v2b.png`、`loss_act_v3.
 | 2026-12-17 23:37 | 依外部審閱建議修改報告（逐項判斷）：(1) 修正 report.tex 重現指令 listing 中的 `\\`（lstlisting 會原樣印出，複製到 Bash 會失敗），改為每行單一 `\`；(2) 新增 v9 open loop（`outputs/variants/act_cup_v9_noTE`，`n_action_steps=100`、不集成）種子 42：**50/50**；表 8 改為 OL / TE 兩欄（v4 45/41、v8 48/49、v9 50/50），推論消融表加 v9 欄；(3) 截圖改為 v8 vs v9：種子 2029（留存）第 4 回合，兩杯距 35.9 cm，重跑結果與正式評估一致（v8 失敗，杯子停在粉杯前 12.4 cm 倒下；v9 12 秒成功），`report_figs/rollout_seed2029_ep4.png`；為守住頁數，移除舊的 v4/v8 截圖（種子 2026 第 6 回合），內容改為一句文字；(4) 摘要改為先講留存種子 300/300，再講全部 650 中 649；(5) 資源表下加註：open loop 與發佈權重相同、v1/v2b checkpoint 未公開但可用訓練種子 1000 重訓。審閱建議中「補混淆變因說明」不改：討論與限制已寫明資料量、收集程序與訓練步數同時改變。腳本 `logs/run_v9_openloop_frames_20261217.sh`。PDF 14 頁、0 個 ??、無 overfull | 完成 |
 | 2026-12-17 23:37 | 繳交 fork 提交審閱修改 `2d55d69`；report.tex `\SrcCommit` 與 README 的程式版本改指向 `2d55d69`（含新增的 rollout 紀錄） | 完成 |
 | 2026-12-17 23:48 | 依第二輪審閱修改：(1) 限制段沿用 v8 數字（51/284 擾動、12 筆末幀偏離）改為 v9：100/371（27.0%）擾動、16 筆末幀偏離、全部回合皆曾符合成功判定；(2) 推論策略討論的「both policies」改為三個模型皆高成功率，重規劃下降只限 v4/v8（v9 未測）；(3) 限制段補 v9 的對照組設計（87 筆標準分布示範、相同 transport timing 與擾動設定）；(4) `scripts/plot_frames.py` 放大時間戳與列標籤字級並加大列距，重畫圖 10；(5) README 補 v1/v2b 未公開 checkpoint 的權重 SHA-256（v1 `43b32cbf…`、v2b `bce83126…`），並確認 v4 open loop 權重與公開 v4 相同（`fda851ef…`）；報告加註 README 列有雜湊。新增內容使頁數變 15，精簡討論三段（失敗導向收集、推論策略、心得）回到 14 頁，末頁約剩 1/4 頁可放組員表。審閱中另外兩處「both policies」為 v4 vs v8 脈絡，正確不改 | 完成 |
+| 2026-12-17 23:48 | 繳交 fork 提交 `36ecf28`；report.tex `\SrcCommit` 與 README 程式版本改指向 `36ecf28` | 完成 |
 
 ### A.3 遇到的問題
 
