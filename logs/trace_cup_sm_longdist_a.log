@@ -1,0 +1,201 @@
+[INFO][AppLauncher]: Using device: cuda
+[INFO][AppLauncher]: Loading experience file: /home/acane/Desktop/physical-ai-labs/final/dependencies/IsaacLab/apps/isaaclab.python.headless.rendering.kit
+Loading user config located at: '/home/acane/Desktop/physical-ai-labs/final/.venv-sim/lib/python3.11/site-packages/isaacsim/kit/data/Kit/Isaac-Sim/5.1/user.config.json'
+[Info] [carb] Logging to file: /home/acane/Desktop/physical-ai-labs/final/.venv-sim/lib/python3.11/site-packages/isaacsim/kit/logs/Kit/Isaac-Sim/5.1/kit_20261216_160948.log
+2026-12-16T08:09:48Z [279ms] [Warning] [carb.windowing-glfw.gamepad] Joystick with unknown remapping detected (will be ignored):  SIGMACHIP USB Keyboard Consumer Control [030000004f1c00000200000010010000]
+
+|---------------------------------------------------------------------------------------------|
+| Driver Version: 580.196.11    | Graphics API: Vulkan
+|=============================================================================================|
+| GPU | Name                             | Active | LDA | GPU Memory | Vendor-ID | LUID       |
+|     |                                  |        |     |            | Device-ID | UUID       |
+|     |                                  |        |     |            | Bus-ID    |            |
+|---------------------------------------------------------------------------------------------|
+| 0   | NVIDIA GeForce RTX 4070          | Yes: 0 |     | 12528   MB | 10de      | 0          |
+|     |                                  |        |     |            | 2786      | 3fa46460.. |
+|     |                                  |        |     |            | 1         |            |
+|=============================================================================================|
+| OS: 24.04.5 LTS (Noble Numbat) ubuntu, Version: 24.04.5, Kernel: 7.0.0-44-generic
+| XServer Vendor: The X.Org Foundation, XServer Version: 12101011 (1.21.1.11)
+| Processor: Intel(R) Core(TM) i7-10700 CPU @ 2.90GHz
+| Cores: 8 | Logical Cores: 16
+|---------------------------------------------------------------------------------------------|
+| Total Memory (MB): 64134 | Free Memory: 57710
+| Total Page/Swap (MB): 8191 | Free Page/Swap: 8191
+|---------------------------------------------------------------------------------------------|
+2026-12-16T08:09:49Z [783ms] [Warning] [gpu.foundation.plugin] CPU performance profile is set to powersave. This profile sets the CPU to the lowest frequency reducing performance.
+2026-12-16T08:09:50Z [2,063ms] [Warning] [omni.log] Source: omni.hydra was already registered.
+2026-12-16T08:09:50Z [2,339ms] [Warning] [carb] Acquiring non optional plugin interface which is not listed as dependency: [omni::physx::IPhysxBenchmarks v1.0] (plugin: <default plugin>), by client: omni.physics.physx.plugin. Add it to CARB_PLUGIN_IMPL_DEPS() macro of a client.
+2026-12-16T08:09:50Z [2,353ms] [Warning] [omni.isaac.dynamic_control] omni.isaac.dynamic_control is deprecated as of Isaac Sim 4.5. No action is needed from end-users.
+2026-12-16T08:09:53Z [4,700ms] [Warning] [pxr.Semantics] pxr.Semantics is deprecated - please use Semantics instead
+2026-12-16T08:09:53Z [4,793ms] [Warning] [omni.graph.core.plugin] Found duplicate of category 'Replicator' - was 'Annotators', adding 'Fabric Reader'
+2026-12-16T08:09:53Z [4,793ms] [Warning] [omni.graph.core.plugin] Category 'Replicator' not accepted on node type 'omni.replicator.core.FabricReader' in extension 'omni.replicator.core'
+2026-12-16T08:09:53Z [4,793ms] [Warning] [omni.replicator.core.scripts.extension] No material configuration file, adding configuration to material settings directly.
+2026-12-16T08:09:56Z [8,438ms] [Warning] [omni.fabric.plugin] Warning: attribute viewportHandle not found for bucket id 7
+
+[INFO]: Parsing configuration from: simulator.tasks.cup_stacking.cup_stacking_env_cfg:CupStackingEnvCfg
+
+[36m======================================================================================[0m
+[36m[1m[INFO][IsaacLab]: Logging to file: /tmp/isaaclab/logs/isaaclab_2026-12-16_16-09-59.log[0m
+[36m======================================================================================[0m
+
+[33m16:09:59 [simulation_context.py] WARNING: The `enable_external_forces_every_iteration` parameter in the PhysxCfg is set to False. If you are experiencing noisy velocities, consider enabling this flag. You may need to slightly increase the number of velocity iterations (setting it to 1 or 2 rather than 0), together with this flag, to improve the accuracy of velocity updates.[0m
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : 0
+	Physics step-size     : 0.016666666666666666
+	Rendering step-size   : 0.016666666666666666
+	Environment step-size : 0.016666666666666666
+[33m16:10:01 [prims.py] WARNING: Could not perform 'modify_mass_properties' on any prims under: '/World/envs/env_0/Scene/pink_cup'. This might be because of the following reasons:
+	(1) The desired attribute does not exist on any of the prims.
+	(2) The desired attribute exists on an instanced prim.
+		Discovered list of instanced prim paths: [][0m
+[INFO]: Time taken for scene creation : 2.575320 seconds
+[INFO]: Scene manager:  <class InteractiveScene>
+	Number of environments: 4
+	Environment spacing   : 15.0
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : []
+	Replicate physics     : True
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...
+[INFO]: Time taken for simulation start : 3.324159 seconds
+[INFO] Command Manager:  <CommandManager> contains 0 active terms.
++------------------------+
+|  Active Command Terms  |
++--------+-------+-------+
+| Index  | Name  |  Type |
++--------+-------+-------+
++--------+-------+-------+
+
+[INFO] Event Manager:  <EventManager> contains 1 active terms.
++-------------------------------------+
+| Active Event Terms in Mode: 'reset' |
++---------+---------------------------+
+|  Index  | Name                      |
++---------+---------------------------+
+|    0    | reset_all                 |
+|    1    | domain_randomize_0        |
+|    2    | domain_randomize_1        |
+|    3    | domain_randomize_2        |
++---------+---------------------------+
+
+[INFO] Recorder Manager:  <RecorderManager> contains 5 active terms.
++--------------------------------------------------+
+|              Active Recorder Terms               |
++-------+------------------------------------------+
+| Index | Name                                     |
++-------+------------------------------------------+
+|   0   | record_initial_state                     |
+|   1   | record_post_step_states                  |
+|   2   | record_pre_step_actions                  |
+|   3   | record_pre_step_flat_policy_observations |
+|   4   | record_post_step_processed_actions       |
++-------+------------------------------------------+
+
+[INFO] Action Manager:  <ActionManager> contains 2 active terms.
++------------------------------------+
+|   Active Action Terms (shape: 8)   |
++-------+----------------+-----------+
+| Index | Name           | Dimension |
++-------+----------------+-----------+
+|   0   | arm_action     |         7 |
+|   1   | gripper_action |         1 |
++-------+----------------+-----------+
+
+[INFO] Observation Manager: <ObservationManager> contains 1 groups.
++-----------------------------------------------+
+|  Active Observation Terms in Group: 'policy'  |
++--------+--------------------+-----------------+
+| Index  | Name               |      Shape      |
++--------+--------------------+-----------------+
+|   0    | joint_pos          |       (9,)      |
+|   1    | joint_vel          |       (9,)      |
+|   2    | joint_pos_rel      |       (9,)      |
+|   3    | joint_vel_rel      |       (9,)      |
+|   4    | actions            |       (8,)      |
+|   5    | wrist              |  (480, 640, 3)  |
+|   6    | front              |  (480, 640, 3)  |
+|   7    | joint_pos_target   |       (9,)      |
++--------+--------------------+-----------------+
+
+[INFO] Termination Manager:  <TerminationManager> contains 0 active terms.
++----------------------------+
+|  Active Termination Terms  |
++--------+-------+-----------+
+| Index  | Name  |  Time Out |
++--------+-------+-----------+
++--------+-------+-----------+
+
+[INFO] Reward Manager:  <RewardManager> contains 0 active terms.
++-----------------------+
+|  Active Reward Terms  |
++-------+------+--------+
+| Index | Name | Weight |
++-------+------+--------+
++-------+------+--------+
+
+[INFO] Curriculum Manager:  <CurriculumManager> contains 0 active terms.
++----------------------+
+| Active Curriculum Terms |
++-----------+----------+
+|   Index   | Name     |
++-----------+----------+
++-----------+----------+
+
+[INFO]: Completed setting up the environment...
+2026-12-16T08:10:07Z [19,546ms] [Warning] [carb] Client gpu.foundation.plugin has acquired [gpu::unstable::IMemoryBudgetManagerFactory v0.1] 100 times. Consider accessing this interface with carb::getCachedInterface() (Performance warning)
+--- end of phase 0 (above_blue)
+  blue (8.9, 6.48) r=0.490  ee_err=  0.2 cm  blue_z=0.967  joints_at_limit=[]  ee=(8.902,6.488,1.118)  tgt=(8.902,6.487,1.117)
+  blue (8.8, 6.48) r=0.520  ee_err=  0.2 cm  blue_z=0.967  joints_at_limit=[]  ee=(8.802,6.488,1.118)  tgt=(8.802,6.487,1.117)
+  blue (8.82, 6.4) r=0.439  ee_err=  0.1 cm  blue_z=0.967  joints_at_limit=[]  ee=(8.822,6.407,1.117)  tgt=(8.822,6.407,1.117)
+  blue (8.82, 6.56) r=0.588  ee_err=  0.6 cm  blue_z=0.967  joints_at_limit=[]  ee=(8.822,6.564,1.111)  tgt=(8.822,6.567,1.117)
+--- end of phase 1 (approach)
+  blue (8.9, 6.48) r=0.490  ee_err=  0.1 cm  blue_z=0.967  joints_at_limit=[]  ee=(8.902,6.487,1.047)  tgt=(8.902,6.487,1.047)
+      q=[+0.10 +0.42 +0.08 -2.39 -0.10 +2.80 +1.02]  hand tilt from vertical=0.1 deg
+      links link3:(8.99,6.13,1.522) link4:(8.97,6.20,1.489) link5:(8.93,6.40,1.154) link6:(8.93,6.40,1.154) link7:(8.90,6.49,1.154)
+  blue (8.8, 6.48) r=0.520  ee_err=  0.1 cm  blue_z=0.967  joints_at_limit=[]  ee=(8.803,6.486,1.046)  tgt=(8.802,6.487,1.047)
+      q=[+0.19 +0.48 +0.17 -2.28 -0.20 +2.75 +1.28]  hand tilt from vertical=0.1 deg
+      links link3:(8.97,6.14,1.514) link4:(8.95,6.21,1.477) link5:(8.85,6.41,1.153) link6:(8.85,6.41,1.153) link7:(8.80,6.49,1.153)
+  blue (8.82, 6.4) r=0.439  ee_err=  0.2 cm  blue_z=0.967  joints_at_limit=[]  ee=(8.822,6.408,1.048)  tgt=(8.822,6.407,1.047)
+      q=[+0.17 +0.34 +0.19 -2.55 -0.25 +2.88 +1.37]  hand tilt from vertical=0.2 deg
+      links link3:(8.98,6.10,1.531) link4:(8.95,6.18,1.504) link5:(8.87,6.33,1.155) link6:(8.87,6.33,1.155) link7:(8.82,6.41,1.155)
+  blue (8.82, 6.56) r=0.588  ee_err=  0.4 cm  blue_z=0.967  joints_at_limit=[]  ee=(8.823,6.565,1.043)  tgt=(8.823,6.567,1.047)
+      q=[+0.19 +0.60 +0.11 -2.03 -0.12 +2.63 +1.03]  hand tilt from vertical=0.4 deg
+      links link3:(8.97,6.18,1.493) link4:(8.94,6.24,1.446) link5:(8.86,6.48,1.151) link6:(8.86,6.48,1.151) link7:(8.82,6.57,1.150)
+--- end of phase 2 (grasp)
+  blue (8.9, 6.48) r=0.490  ee_err=  8.1 cm  blue_z=0.967  joints_at_limit=[]  ee=(8.896,6.505,1.048)  tgt=(8.898,6.505,0.967)
+      q=[+0.11 +0.45 +0.08 -2.33 -0.11 +2.81 +1.02]  hand tilt from vertical=1.9 deg
+      links link3:(8.98,6.14,1.517) link4:(8.97,6.21,1.481) link5:(8.92,6.42,1.152) link6:(8.92,6.42,1.152) link7:(8.90,6.50,1.155)
+  blue (8.8, 6.48) r=0.520  ee_err=  8.0 cm  blue_z=0.967  joints_at_limit=[]  ee=(8.791,6.503,1.047)  tgt=(8.793,6.503,0.967)
+      q=[+0.21 +0.51 +0.16 -2.23 -0.22 +2.75 +1.29]  hand tilt from vertical=1.8 deg
+      links link3:(8.97,6.15,1.509) link4:(8.94,6.22,1.469) link5:(8.84,6.42,1.151) link6:(8.84,6.42,1.151) link7:(8.79,6.50,1.154)
+  blue (8.82, 6.4) r=0.439  ee_err=  8.1 cm  blue_z=0.967  joints_at_limit=[]  ee=(8.816,6.426,1.048)  tgt=(8.813,6.425,0.967)
+      q=[+0.19 +0.37 +0.17 -2.50 -0.27 +2.89 +1.39]  hand tilt from vertical=2.2 deg
+      links link3:(8.98,6.11,1.527) link4:(8.95,6.18,1.498) link5:(8.87,6.35,1.152) link6:(8.87,6.35,1.152) link7:(8.82,6.42,1.155)
+  blue (8.82, 6.56) r=0.588  ee_err=  7.8 cm  blue_z=0.967  joints_at_limit=[]  ee=(8.815,6.585,1.045)  tgt=(8.817,6.587,0.967)
+      q=[+0.20 +0.65 +0.10 -1.96 -0.13 +2.63 +1.04]  hand tilt from vertical=1.8 deg
+      links link3:(8.96,6.19,1.485) link4:(8.94,6.25,1.436) link5:(8.85,6.50,1.149) link6:(8.85,6.50,1.149) link7:(8.82,6.58,1.152)
+--- end of phase 3 (lift)
+  blue (8.9, 6.48) r=0.490  ee_err= 16.7 cm  blue_z=1.123  joints_at_limit=[]  ee=(8.905,6.466,1.204)  tgt=(8.907,6.463,1.371)
+  blue (8.8, 6.48) r=0.520  ee_err= 16.8 cm  blue_z=1.116  joints_at_limit=[]  ee=(8.807,6.464,1.197)  tgt=(8.809,6.462,1.365)
+  blue (8.82, 6.4) r=0.439  ee_err= 16.7 cm  blue_z=1.134  joints_at_limit=[]  ee=(8.828,6.395,1.216)  tgt=(8.825,6.391,1.383)
+  blue (8.82, 6.56) r=0.588  ee_err= 17.0 cm  blue_z=1.098  joints_at_limit=[]  ee=(8.839,6.545,1.176)  tgt=(8.841,6.542,1.346)
+--- end of phase 4 (above_pink)
+  blue (8.9, 6.48) r=0.490  ee_err=  1.0 cm  blue_z=1.130  joints_at_limit=[]  ee=(9.113,6.478,1.211)  tgt=(9.104,6.482,1.214)
+  blue (8.8, 6.48) r=0.520  ee_err= 14.7 cm  blue_z=1.098  joints_at_limit=[]  ee=(9.045,6.454,1.178)  tgt=(9.184,6.482,1.214)
+  blue (8.82, 6.4) r=0.439  ee_err= 11.1 cm  blue_z=1.111  joints_at_limit=[]  ee=(9.077,6.382,1.192)  tgt=(9.184,6.402,1.214)
+  blue (8.82, 6.56) r=0.588  ee_err= 11.9 cm  blue_z=1.087  joints_at_limit=[]  ee=(9.079,6.536,1.165)  tgt=(9.184,6.562,1.214)
+--- end of phase 5 (release)
+  blue (8.9, 6.48) r=0.490  ee_err=  8.3 cm  blue_z=1.056  joints_at_limit=[]  ee=(9.112,6.480,1.136)  tgt=(9.104,6.482,1.054)
+  blue (8.8, 6.48) r=0.520  ee_err=  9.7 cm  blue_z=1.038  joints_at_limit=[]  ee=(9.114,6.464,1.118)  tgt=(9.184,6.482,1.054)
+  blue (8.82, 6.4) r=0.439  ee_err=  9.0 cm  blue_z=1.042  joints_at_limit=[]  ee=(9.135,6.389,1.123)  tgt=(9.191,6.399,1.054)
+  blue (8.82, 6.56) r=0.588  ee_err= 10.7 cm  blue_z=1.055  joints_at_limit=[]  ee=(9.193,6.556,1.134)  tgt=(9.266,6.576,1.058)
+--- end of phase 6 (lift_away)
+  blue (8.9, 6.48) r=0.490  ee_err=  0.2 cm  blue_z=0.904  joints_at_limit=[]  ee=(9.099,6.487,1.213)  tgt=(9.101,6.486,1.214)
+  blue (8.8, 6.48) r=0.520  ee_err=  0.9 cm  blue_z=0.967  joints_at_limit=[]  ee=(9.188,6.483,1.222)  tgt=(9.184,6.482,1.214)
+  blue (8.82, 6.4) r=0.439  ee_err=  0.8 cm  blue_z=0.966  joints_at_limit=[]  ee=(9.199,6.409,1.221)  tgt=(9.195,6.407,1.214)
+  blue (8.82, 6.56) r=0.588  ee_err=  0.1 cm  blue_z=0.904  joints_at_limit=[]  ee=(9.342,6.553,1.150)  tgt=(9.343,6.553,1.152)
+RESULT blue (9.197, 6.395): success=False  offset blue-pink = (0.096, -0.092, -0.060)
+RESULT blue (9.13, 6.437): success=False  offset blue-pink = (-0.054, -0.045, 0.003)
+RESULT blue (9.133, 6.358): success=False  offset blue-pink = (-0.063, -0.049, 0.002)
+RESULT blue (9.297, 6.353): success=False  offset blue-pink = (-0.046, -0.200, 0.002)

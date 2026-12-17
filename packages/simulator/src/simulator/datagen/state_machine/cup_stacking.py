@@ -68,10 +68,24 @@ _XY_NOISE_PROB = float(os.environ.get("CUP_XY_NOISE_PROB", "0.0"))
 _XY_NOISE_RANGE = (0.015, 0.03)
 _XY_NOISE_FADE = {0: (0.65, 0.88), 4: (0.5, 0.83)}  # phase -> (fade start, fade end)
 
+# Course-project v9: with long blue-to-pink transports (> ~30 cm) the arm was still 11-16 cm short of the
+# pink-cup target when phase 4 ended and released short. Defaults keep the v4/v8 timing; v9 top-up recordings
+# set CUP_TRANSPORT_STEPS / CUP_RELEASE_STEPS.
+_TRANSPORT_STEPS = int(os.environ.get("CUP_TRANSPORT_STEPS", "120"))
+_RELEASE_STEPS = int(os.environ.get("CUP_RELEASE_STEPS", "40"))
+# Long-transport placements knocked the pink cup over when phase 5 stepped the target straight down 16 cm
+# (logs/smdbg_longdist_220.log). CUP_DESCENT_FRACTION > 0 ramps the descent over that fraction of phase 5.
+_DESCENT_FRACTION = float(os.environ.get("CUP_DESCENT_FRACTION", "0"))
+# With the target tracking the live pink pose, a small push on the pink cup once the cups nest moves the target,
+# the arm follows and drags the pink cup further (logs/smdbg_longdist_220_rz165_q.log). CUP_FREEZE_PLACE=1 latches
+# the pink pose at the start of phase 5 for phases 5-6.
+_FREEZE_PLACE = os.environ.get("CUP_FREEZE_PLACE") == "1"
+_DEBUG = os.environ.get("CUP_SM_DEBUG") == "1"  # print end-of-phase diagnostics (no effect on actions)
+
 _HOVER_Z_OFFSET = 0.15
 _GRASP_Z_OFFSET = 0.08
 _LIFT_Z_OFFSET = 0.25
-_RELEASE_Z_OFFSET = 0.09
+_RELEASE_Z_OFFSET = float(os.environ.get("CUP_RELEASE_Z", "0.09"))  # v9b: hand rests ~0.175 above pink when nested; 0.09 presses down
 _GRIPPER_DOWN_ROLL_W = math.pi
 _GRIPPER_DOWN_PITCH_W = 0.0
 _GRIPPER_DOWN_YAW_OFFSET_RANGE = (-0.15, 0.15)
@@ -162,8 +176,8 @@ class CupStackingStateMachine(StateMachineBase):
             80,  # Phase 1: Approach down to the blue cup
             20,  # Phase 2: Close gripper to grasp
             100,  # Phase 3: Lift blue cup upward
-            120,  # Phase 4: Move blue cup above the pink cup
-            40,  # Phase 5: Lower/place and release
+            _TRANSPORT_STEPS,  # Phase 4: Move blue cup above the pink cup
+            _RELEASE_STEPS,  # Phase 5: Lower/place and release
             80,  # Phase 6: Move up and away
             100,  # Phase 7 (course project): retry -- open the gripper and rise above the blue cup again
         ]
@@ -270,6 +284,17 @@ class CupStackingStateMachine(StateMachineBase):
         target_quat_w = self._gripper_down_quat_w(robot, num_envs, device, robot.data.root_quat_w.dtype)
         target_pos_w, gripper_cmd = self._phase_target(blue_cup_pos_w, pink_cup_pos_w, num_envs, device)
         action = self._joint_position_franka_action(env, target_pos_w, target_quat_w, gripper_cmd)
+        if _DEBUG and (self._step_count == self._events_dt[self._event] - 1
+                       or (self._event == 5 and self._step_count % 10 == 0)):  # phase-end (+ phase-5) diagnostics, env 0
+            ee = self._ee_pos_w(robot)[0]
+            print(f"[cup_stacking SM dbg] phase {self._event} step {self._step_count}: ee_err {torch.linalg.norm(ee - target_pos_w[0]) * 100:.1f} cm"
+                  f"  blue-ee xy {((blue_cup_pos_w[0, :2] - ee[:2]) * 100).tolist()} cm"
+                  f"  blue-pink {((blue_cup_pos_w[0] - pink_cup_pos_w[0]) * 100).tolist()} cm"
+                  f"  dist {torch.linalg.norm(blue_cup_pos_w[0, :2] - pink_cup_pos_w[0, :2]) * 100:.1f} cm"
+                  f"  tilt blue {self._tilt_deg(env, _BLUE_CUP_NAME):.1f} pink {self._tilt_deg(env, _PINK_CUP_NAME):.1f} deg"
+                  f"  pink_xy {(pink_cup_pos_w[0, :2] - env.scene.env_origins[0, :2]).tolist()}"
+                  f"  q {[round(v, 2) for v in self._arm_joint_pos(robot)[0].tolist()]}",
+                  flush=True)
 
         # DART-style labels: the injected error is executed, but the recorder stores the action the
         # error-free script would take in the same state, so the policy never learns to grasp too high.
@@ -305,6 +330,10 @@ class CupStackingStateMachine(StateMachineBase):
             return self._phase_lift_blue(blue_cup_pos_w, num_envs, device)
         if self._event == 4:
             return self._phase_move_above_pink(pink_cup_pos_w, num_envs, device)
+        if _FREEZE_PLACE and self._event in (5, 6):  # latch the pink cup pose once, see _FREEZE_PLACE
+            if self._pink_stack_target_w is None:
+                self._pink_stack_target_w = pink_cup_pos_w.clone()
+            pink_cup_pos_w = self._pink_stack_target_w
         if self._event == 5:
             return self._phase_lower_to_release(pink_cup_pos_w, num_envs, device)
         if self._event == _RETRY_PHASE:
@@ -364,6 +393,9 @@ class CupStackingStateMachine(StateMachineBase):
         target_pos_w = pink_cup_pos_w.clone()
         target_pos_w[:, 2] += _RELEASE_Z_OFFSET
         #target_pos_w[:, 1] += 0.01 # +y 1cm
+        if _DESCENT_FRACTION > 0.0:  # lower along a ramp instead of stepping the target straight down
+            alpha = min(self._step_count / max(int(_DESCENT_FRACTION * (self._events_dt[5] - 1)), 1), 1.0)
+            target_pos_w[:, 2] += (1.0 - alpha) * (_LIFT_Z_OFFSET - _RELEASE_Z_OFFSET)
         return target_pos_w, _constant_gripper(num_envs, device, _GRIPPER_CLOSE)
 
     def _phase_lift_away(self, pink_cup_pos_w, num_envs, device):
@@ -408,6 +440,11 @@ class CupStackingStateMachine(StateMachineBase):
         self._gripper_down_yaw_offset_w = None
 
     # ------------------------------------------------------------------
+    @staticmethod
+    def _tilt_deg(env, name: str) -> float:
+        up = quat_apply(env.scene[name].data.root_quat_w[:1], torch.tensor([[0.0, 0.0, 1.0]], device=env.device))
+        return math.degrees(math.acos(max(-1.0, min(1.0, up[0, 2].item()))))
+
     def _ee_pos_w(self, robot) -> torch.Tensor:
         body_idx = self._ee_body_idx if self._ee_body_idx >= 0 else -1
         return robot.data.body_pos_w[:, body_idx, :]

@@ -1,0 +1,28 @@
+Validate all meta data:   0%|          | 0/2 [00:00<?, ?it/s]Validate all meta data: 100%|██████████| 2/2 [00:00<00:00, 72944.42it/s]
+Copy data and videos:   0%|          | 0/2 [00:00<?, ?it/s]Copy data and videos:   0%|          | 0/2 [00:01<?, ?it/s]
+Traceback (most recent call last):
+  File "/home/acane/Desktop/physical-ai-labs/final/scripts/merge_datasets.py", line 16, in <module>
+    merged = merge_datasets(sources, output_repo_id=out_repo, output_dir=out_dir)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/acane/Desktop/physical-ai-labs/final/.venv/lib/python3.11/site-packages/lerobot/datasets/dataset_tools.py", line 257, in merge_datasets
+    aggregate_datasets(
+  File "/home/acane/Desktop/physical-ai-labs/final/.venv/lib/python3.11/site-packages/lerobot/datasets/aggregate.py", line 306, in aggregate_datasets
+    meta_idx = aggregate_metadata(src_meta, dst_meta, meta_idx, data_idx, videos_idx)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/acane/Desktop/physical-ai-labs/final/.venv/lib/python3.11/site-packages/lerobot/datasets/aggregate.py", line 528, in aggregate_metadata
+    df = pd.read_parquet(src_path)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/acane/Desktop/physical-ai-labs/final/.venv/lib/python3.11/site-packages/pandas/io/parquet.py", line 671, in read_parquet
+    return impl.read(
+           ^^^^^^^^^^
+  File "/home/acane/Desktop/physical-ai-labs/final/.venv/lib/python3.11/site-packages/pandas/io/parquet.py", line 253, in read
+    path_or_handle, handles, filesystem = _get_path_or_handle(
+                                          ^^^^^^^^^^^^^^^^^^^^
+  File "/home/acane/Desktop/physical-ai-labs/final/.venv/lib/python3.11/site-packages/pandas/io/parquet.py", line 141, in _get_path_or_handle
+    handles = get_handle(
+              ^^^^^^^^^^^
+  File "/home/acane/Desktop/physical-ai-labs/final/.venv/lib/python3.11/site-packages/pandas/io/common.py", line 935, in get_handle
+    handle = open(handle, ioargs.mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'datasets/local/cup_v8/meta/episodes/chunk-000/file-001.parquet'
+[2026-12-16 19:20:56] rerun after fixing stale meta/episodes/file_index in cup_v8fix: datasets/local/cup_v9: 371 episodes, 268285 frames

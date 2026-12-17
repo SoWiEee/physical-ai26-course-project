@@ -12,11 +12,13 @@ import numpy as np
 
 # Left panel: seed 42 (50 identical scenes), one series.
 ITER = [("v1\nopen loop", 1), ("v2b\nopen loop", 13), ("v4\nopen loop", 45),
-        ("v4\n+ ens.", 41), ("v8\nopen loop", 48), ("v8\n+ ens.", 49)]
+        ("v4\n+ ens.", 41), ("v8\nopen loop", 48), ("v8\n+ ens.", 49), ("v9\n+ ens.", 50)]
 # Right panel: temporal ensembling, 100 identical scenes per seed.
-SEEDS = ["seed 31\n(held-out)", "seed 7", "seed 2026"]
-FINAL = {"v4 (reference)": [80, 79, 76], "v8 (final)": [97, 98, 87]}
-COLORS = ["#257de0", "#f47230"]  # validated categorical slots 1-2 (light surface)
+# v4 was not run on the v9 held-out seeds 2027-2029 (None = no bar).
+SEEDS = ["seed 31", "seed 7", "seed 2026", "seed 2027\n(held-out)", "seed 2028\n(held-out)", "seed 2029\n(held-out)"]
+FINAL = {"v4 (reference)": [80, 79, 76, None, None, None], "v8": [97, 98, 87, 93, 90, 91],
+         "v9 (final)": [100, 100, 99, 100, 100, 100]}
+COLORS = ["#257de0", "#f47230", "#3aa35b"]  # validated categorical slots 1-3 (light surface)
 TEXT, MUTED = "#191919", "#666666"
 
 
@@ -28,14 +30,15 @@ def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
     return 100 * (c - h), 100 * (c + h)
 
 
-def bars(ax, xs, ks, n, color, label=None, width=0.6) -> None:
+def bars(ax, xs, ks, n, color, label=None, width=0.6, fontsize=7) -> None:
+    xs, ks = zip(*[(x, k) for x, k in zip(xs, ks) if k is not None])
     rates = [100 * k / n for k in ks]
     lo, hi = zip(*(wilson(k, n) for k in ks))
-    err = [np.subtract(rates, lo), np.subtract(hi, rates)]
+    err = np.clip([np.subtract(rates, lo), np.subtract(hi, rates)], 0, None)
     ax.bar(xs, [max(r, 0.6) for r in rates], width, color=color, label=label)
     ax.errorbar(xs, rates, yerr=err, fmt="none", ecolor=MUTED, elinewidth=0.8, capsize=2)
     for x, r, h in zip(xs, rates, hi):
-        ax.text(x, h + 1.5, f"{r:.0f}", ha="center", va="bottom", fontsize=7, color=TEXT)
+        ax.text(x, h + 1.5, f"{r:.0f}", ha="center", va="bottom", fontsize=fontsize, color=TEXT)
 
 
 def style(ax, title: str) -> None:
@@ -52,19 +55,19 @@ def style(ax, title: str) -> None:
 
 assert abs(wilson(97, 100)[0] - 91.5) < 0.5  # sanity check of the interval
 
-fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.4, 2.9), dpi=200, gridspec_kw={"width_ratios": [1.5, 1]})
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(9.2, 3.0), dpi=200, gridspec_kw={"width_ratios": [1.3, 1.4]})
 x = np.arange(len(ITER))
 bars(a1, x, [k for _, k in ITER], 50, COLORS[0])
-a1.set_xticks(x, [name for name, _ in ITER])
+a1.set_xticks(x, [name for name, _ in ITER], fontsize=6)
 a1.set_ylabel("success rate (%)", fontsize=8, color=MUTED)
-style(a1, "Seed 42, 50 trials")
+style(a1, "Seed 42, 50 trials (development)")
 
 x = np.arange(len(SEEDS))
-w = 0.36
+w = 0.28
 for i, ((label, ks), color) in enumerate(zip(FINAL.items(), COLORS)):
-    bars(a2, x + (i - 0.5) * w, ks, 100, color, label, width=w - 0.03)
-a2.set_xticks(x, SEEDS)
-a2.legend(frameon=False, fontsize=7, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2, labelcolor=TEXT)
+    bars(a2, x + (i - 1) * w, ks, 100, color, label, width=w - 0.03, fontsize=5.5)
+a2.set_xticks(x, SEEDS, fontsize=6.5)
+a2.legend(frameon=False, fontsize=7, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=3, labelcolor=TEXT)
 style(a2, "Temporal ensembling, 100 trials per seed")
 
 fig.tight_layout()

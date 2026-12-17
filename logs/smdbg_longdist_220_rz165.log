@@ -1,0 +1,324 @@
+[INFO][AppLauncher]: Using device: cuda
+[INFO][AppLauncher]: Loading experience file: /home/acane/Desktop/physical-ai-labs/final/dependencies/IsaacLab/apps/isaaclab.python.headless.rendering.kit
+Loading user config located at: '/home/acane/Desktop/physical-ai-labs/final/.venv-sim/lib/python3.11/site-packages/isaacsim/kit/data/Kit/Isaac-Sim/5.1/user.config.json'
+[Info] [carb] Logging to file: /home/acane/Desktop/physical-ai-labs/final/.venv-sim/lib/python3.11/site-packages/isaacsim/kit/logs/Kit/Isaac-Sim/5.1/kit_20261217_082152.log
+2026-12-17T00:21:52Z [306ms] [Warning] [carb.windowing-glfw.gamepad] Joystick with unknown remapping detected (will be ignored):  SIGMACHIP USB Keyboard Consumer Control [030000004f1c00000200000010010000]
+
+|---------------------------------------------------------------------------------------------|
+| Driver Version: 580.196.11    | Graphics API: Vulkan
+|=============================================================================================|
+| GPU | Name                             | Active | LDA | GPU Memory | Vendor-ID | LUID       |
+|     |                                  |        |     |            | Device-ID | UUID       |
+|     |                                  |        |     |            | Bus-ID    |            |
+|---------------------------------------------------------------------------------------------|
+| 0   | NVIDIA GeForce RTX 4070          | Yes: 0 |     | 12528   MB | 10de      | 0          |
+|     |                                  |        |     |            | 2786      | 3fa46460.. |
+|     |                                  |        |     |            | 1         |            |
+|=============================================================================================|
+| OS: 24.04.5 LTS (Noble Numbat) ubuntu, Version: 24.04.5, Kernel: 7.0.0-44-generic
+| XServer Vendor: The X.Org Foundation, XServer Version: 12101011 (1.21.1.11)
+| Processor: Intel(R) Core(TM) i7-10700 CPU @ 2.90GHz
+| Cores: 8 | Logical Cores: 16
+|---------------------------------------------------------------------------------------------|
+| Total Memory (MB): 64134 | Free Memory: 52072
+| Total Page/Swap (MB): 8191 | Free Page/Swap: 8018
+|---------------------------------------------------------------------------------------------|
+2026-12-17T00:21:52Z [792ms] [Warning] [gpu.foundation.plugin] CPU performance profile is set to powersave. This profile sets the CPU to the lowest frequency reducing performance.
+2026-12-17T00:21:54Z [2,143ms] [Warning] [omni.log] Source: omni.hydra was already registered.
+2026-12-17T00:21:54Z [2,454ms] [Warning] [carb] Acquiring non optional plugin interface which is not listed as dependency: [omni::physx::IPhysxBenchmarks v1.0] (plugin: <default plugin>), by client: omni.physics.physx.plugin. Add it to CARB_PLUGIN_IMPL_DEPS() macro of a client.
+2026-12-17T00:21:54Z [2,465ms] [Warning] [omni.isaac.dynamic_control] omni.isaac.dynamic_control is deprecated as of Isaac Sim 4.5. No action is needed from end-users.
+2026-12-17T00:21:57Z [4,959ms] [Warning] [pxr.Semantics] pxr.Semantics is deprecated - please use Semantics instead
+2026-12-17T00:21:57Z [5,079ms] [Warning] [omni.graph.core.plugin] Found duplicate of category 'Replicator' - was 'Annotators', adding 'Fabric Reader'
+2026-12-17T00:21:57Z [5,079ms] [Warning] [omni.graph.core.plugin] Category 'Replicator' not accepted on node type 'omni.replicator.core.FabricReader' in extension 'omni.replicator.core'
+2026-12-17T00:21:57Z [5,079ms] [Warning] [omni.replicator.core.scripts.extension] No material configuration file, adding configuration to material settings directly.
+2026-12-17T00:21:58Z [6,770ms] [Warning] [omni.kvdb.plugin] Disabling key-value database because another kit process is locking it
+2026-12-17T00:22:01Z [9,072ms] [Warning] [omni.fabric.plugin] Warning: attribute viewportHandle not found for bucket id 7
+
+[INFO]: Parsing configuration from: simulator.tasks.cup_stacking.cup_stacking_env_cfg:CupStackingEnvCfg
+
+[36m======================================================================================[0m
+[36m[1m[INFO][IsaacLab]: Logging to file: /tmp/isaaclab/logs/isaaclab_2026-12-17_08-22-04.log[0m
+[36m======================================================================================[0m
+
+[33m08:22:04 [simulation_context.py] WARNING: The `enable_external_forces_every_iteration` parameter in the PhysxCfg is set to False. If you are experiencing noisy velocities, consider enabling this flag. You may need to slightly increase the number of velocity iterations (setting it to 1 or 2 rather than 0), together with this flag, to improve the accuracy of velocity updates.[0m
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : 1600
+	Physics step-size     : 0.016666666666666666
+	Rendering step-size   : 0.016666666666666666
+	Environment step-size : 0.016666666666666666
+[33m08:22:06 [prims.py] WARNING: Could not perform 'modify_mass_properties' on any prims under: '/World/envs/env_0/Scene/pink_cup'. This might be because of the following reasons:
+	(1) The desired attribute does not exist on any of the prims.
+	(2) The desired attribute exists on an instanced prim.
+		Discovered list of instanced prim paths: [][0m
+[INFO]: Time taken for scene creation : 1.668204 seconds
+[INFO]: Scene manager:  <class InteractiveScene>
+	Number of environments: 1
+	Environment spacing   : 15.0
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : []
+	Replicate physics     : True
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...
+2026-12-17T00:22:09Z [17,407ms] [Warning] [rtx.postprocessing.plugin] DLSS increasing input dimensions: Render resolution of (371, 278) is below minimal input resolution of 300.
+[INFO]: Time taken for simulation start : 3.903783 seconds
+[INFO] Command Manager:  <CommandManager> contains 0 active terms.
++------------------------+
+|  Active Command Terms  |
++--------+-------+-------+
+| Index  | Name  |  Type |
++--------+-------+-------+
++--------+-------+-------+
+
+[INFO] Event Manager:  <EventManager> contains 1 active terms.
++-------------------------------------+
+| Active Event Terms in Mode: 'reset' |
++---------+---------------------------+
+|  Index  | Name                      |
++---------+---------------------------+
+|    0    | reset_all                 |
+|    1    | domain_randomize_0        |
+|    2    | domain_randomize_1        |
+|    3    | domain_randomize_2        |
++---------+---------------------------+
+
+[INFO] Recorder Manager:  <RecorderManager> contains 0 active terms.
++---------------------+
+| Active Recorder Terms |
++-----------+---------+
+|   Index   | Name    |
++-----------+---------+
++-----------+---------+
+
+[INFO] Action Manager:  <ActionManager> contains 2 active terms.
++------------------------------------+
+|   Active Action Terms (shape: 8)   |
++-------+----------------+-----------+
+| Index | Name           | Dimension |
++-------+----------------+-----------+
+|   0   | arm_action     |         7 |
+|   1   | gripper_action |         1 |
++-------+----------------+-----------+
+
+[INFO] Observation Manager: <ObservationManager> contains 1 groups.
++-----------------------------------------------+
+|  Active Observation Terms in Group: 'policy'  |
++--------+--------------------+-----------------+
+| Index  | Name               |      Shape      |
++--------+--------------------+-----------------+
+|   0    | joint_pos          |       (9,)      |
+|   1    | joint_vel          |       (9,)      |
+|   2    | joint_pos_rel      |       (9,)      |
+|   3    | joint_vel_rel      |       (9,)      |
+|   4    | actions            |       (8,)      |
+|   5    | wrist              |  (480, 640, 3)  |
+|   6    | front              |  (480, 640, 3)  |
+|   7    | joint_pos_target   |       (9,)      |
++--------+--------------------+-----------------+
+
+[INFO] Termination Manager:  <TerminationManager> contains 0 active terms.
++----------------------------+
+|  Active Termination Terms  |
++--------+-------+-----------+
+| Index  | Name  |  Time Out |
++--------+-------+-----------+
++--------+-------+-----------+
+
+[INFO] Reward Manager:  <RewardManager> contains 0 active terms.
++-----------------------+
+|  Active Reward Terms  |
++-------+------+--------+
+| Index | Name | Weight |
++-------+------+--------+
++-------+------+--------+
+
+[INFO] Curriculum Manager:  <CurriculumManager> contains 0 active terms.
++----------------------+
+| Active Curriculum Terms |
++-----------+----------+
+|   Index   | Name     |
++-----------+----------+
++-----------+----------+
+
+[INFO]: Completed setting up the environment...
+2026-12-17T00:22:12Z [20,308ms] [Warning] [carb] Client gpu.foundation.plugin has acquired [gpu::unstable::IMemoryBudgetManagerFactory v0.1] 100 times. Consider accessing this interface with carb::getCachedInterface() (Performance warning)
+[cup_stacking SM dbg] phase 0 end: ee_err 0.1 cm  blue-ee xy [0.025844573974609375, -0.023174285888671875] cm  blue-pink [-31.271934509277344, -2.378559112548828, 0.25416016578674316] cm  dist 31.4 cm
+[cup_stacking SM dbg] phase 1 end: ee_err 0.2 cm  blue-ee xy [0.0705718994140625, -0.07166862487792969] cm  blue-pink [-31.271934509277344, -2.3786067962646484, 0.25416016578674316] cm  dist 31.4 cm
+[cup_stacking SM dbg] phase 2 end: ee_err 8.1 cm  blue-ee xy [-0.3825187683105469, 0.13642311096191406] cm  blue-pink [-32.34529495239258, -0.41713714599609375, 0.2594113349914551] cm  dist 32.3 cm
+[cup_stacking SM dbg] phase 3 end: ee_err 16.9 cm  blue-ee xy [-0.4612922668457031, -0.25768280029296875] cm  blue-pink [-31.467723846435547, -3.886556625366211, 16.960704803466797] cm  dist 31.7 cm
+[cup_stacking SM dbg] phase 4 end: ee_err 0.5 cm  blue-ee xy [-0.5078315734863281, -0.2674102783203125] cm  blue-pink [-0.5834579467773438, -0.4746437072753906, 16.470134735107422] cm  dist 0.8 cm
+[cup_stacking SM dbg] phase 5 end: ee_err 1.0 cm  blue-ee xy [-0.3355979919433594, -0.08411407470703125] cm  blue-pink [-0.3021240234375, 0.4485130310058594, 9.328537940979004] cm  dist 0.5 cm
+[cup_stacking SM dbg] phase 6 end: ee_err 0.1 cm  blue-ee xy [-0.4090309143066406, 0.3306388854980469] cm  blue-pink [-0.4786491394042969, 0.2471923828125, 9.230125427246094] cm  dist 0.5 cm
+Episode success!
+[92m[Data Usage]1/20 success.[0m
+[cup_stacking SM dbg] phase 0 end: ee_err 0.2 cm  blue-ee xy [0.03662109375, -0.10633468627929688] cm  blue-pink [-37.174320220947266, -0.3333091735839844, 0.25423765182495117] cm  dist 37.2 cm
+[cup_stacking SM dbg] phase 1 end: ee_err 0.1 cm  blue-ee xy [0.01354217529296875, -0.01583099365234375] cm  blue-pink [-37.17355728149414, -0.3345489501953125, 0.2542853355407715] cm  dist 37.2 cm
+[cup_stacking SM dbg] phase 2 end: ee_err 8.1 cm  blue-ee xy [-0.24862289428710938, 0.05164146423339844] cm  blue-pink [-38.24262619018555, 1.3521194458007812, 0.2599656581878662] cm  dist 38.3 cm
+[cup_stacking SM dbg] phase 3 end: ee_err 16.9 cm  blue-ee xy [-0.2707481384277344, -0.35948753356933594] cm  blue-pink [-36.834716796875, -2.452421188354492, 15.888470649719238] cm  dist 36.9 cm
+[cup_stacking SM dbg] phase 4 end: ee_err 0.4 cm  blue-ee xy [-0.316619873046875, -0.3353595733642578] cm  blue-pink [-0.24957656860351562, -0.5285739898681641, 16.5123348236084] cm  dist 0.6 cm
+[cup_stacking SM dbg] phase 5 end: ee_err 1.0 cm  blue-ee xy [-0.228118896484375, -0.09131431579589844] cm  blue-pink [-0.01354217529296875, 0.38809776306152344, 9.26622200012207] cm  dist 0.4 cm
+[cup_stacking SM dbg] phase 6 end: ee_err 0.0 cm  blue-ee xy [-0.423431396484375, 0.9326934814453125] cm  blue-pink [-0.4382133483886719, 0.9479045867919922, 9.204501152038574] cm  dist 1.0 cm
+Episode success!
+[92m[Data Usage]2/20 success.[0m
+[cup_stacking SM dbg] phase 0 end: ee_err 0.2 cm  blue-ee xy [0.03681182861328125, -0.11262893676757812] cm  blue-pink [-37.816619873046875, 8.516168594360352, 0.254291296005249] cm  dist 38.8 cm
+[cup_stacking SM dbg] phase 1 end: ee_err 0.0 cm  blue-ee xy [-0.0030517578125, 0.00820159912109375] cm  blue-pink [-37.816619873046875, 8.516216278076172, 0.25430917739868164] cm  dist 38.8 cm
+[cup_stacking SM dbg] phase 2 end: ee_err 8.1 cm  blue-ee xy [0.00457763671875, 0.14238357543945312] cm  blue-pink [-38.8850212097168, 10.447025299072266, 0.35611987113952637] cm  dist 40.3 cm
+[cup_stacking SM dbg] phase 3 end: ee_err 16.9 cm  blue-ee xy [0.08821487426757812, -0.24209022521972656] cm  blue-pink [-37.5849723815918, 6.34150505065918, 15.495604515075684] cm  dist 38.1 cm
+[cup_stacking SM dbg] phase 4 end: ee_err 0.4 cm  blue-ee xy [0.043487548828125, -0.22110939025878906] cm  blue-pink [0.001811981201171875, -0.39153099060058594, 16.547590255737305] cm  dist 0.4 cm
+[cup_stacking SM dbg] phase 5 end: ee_err 1.2 cm  blue-ee xy [0.220489501953125, -0.053882598876953125] cm  blue-pink [0.1323699951171875, 0.6951332092285156, 9.366571426391602] cm  dist 0.7 cm
+[cup_stacking SM dbg] phase 6 end: ee_err 0.1 cm  blue-ee xy [-0.6322860717773438, 0.5782127380371094] cm  blue-pink [-0.6513595581054688, 0.5637645721435547, 9.211993217468262] cm  dist 0.9 cm
+Episode success!
+[92m[Data Usage]3/20 success.[0m
+[cup_stacking SM dbg] phase 0 end: ee_err 0.8 cm  blue-ee xy [0.024890899658203125, 0.3597259521484375] cm  blue-pink [-29.267406463623047, 2.235746383666992, 0.2542078495025635] cm  dist 29.4 cm
+[cup_stacking SM dbg] phase 1 end: ee_err 0.5 cm  blue-ee xy [-0.09174346923828125, 0.26092529296875] cm  blue-pink [-29.26807403564453, 2.2367000579833984, 0.2541959285736084] cm  dist 29.4 cm
+[cup_stacking SM dbg] phase 2 end: ee_err 7.8 cm  blue-ee xy [0.1338958740234375, 0.2986431121826172] cm  blue-pink [-29.77123260498047, 4.1637420654296875, 0.25905370712280273] cm  dist 30.1 cm
+[cup_stacking SM dbg] phase 3 end: ee_err 17.2 cm  blue-ee xy [0.19321441650390625, -0.13427734375] cm  blue-pink [-27.565765380859375, -0.18634796142578125, 12.94228458404541] cm  dist 27.6 cm
+[cup_stacking SM dbg] phase 4 end: ee_err 0.8 cm  blue-ee xy [0.14257431030273438, -0.1247406005859375] cm  blue-pink [0.10538101196289062, -0.38008689880371094, 16.465347290039062] cm  dist 0.4 cm
+[cup_stacking SM dbg] phase 5 end: ee_err 16.3 cm  blue-ee xy [0.8675575256347656, 0.5639553070068359] cm  blue-pink [16.10851287841797, -2.1508216857910156, 13.72532844543457] cm  dist 16.3 cm
+[cup_stacking SM dbg] phase 6 end: ee_err 11.5 cm  blue-ee xy [14.428901672363281, -2.390766143798828] cm  blue-pink [25.183963775634766, -6.51850700378418, 0.2575874328613281] cm  dist 26.0 cm
+Episode failed!
+[91m[Data Usage]4/20 fail.[0m
+[cup_stacking SM dbg] phase 0 end: ee_err 0.3 cm  blue-ee xy [0.02536773681640625, 0.1732349395751953] cm  blue-pink [-34.107303619384766, 16.5377140045166, 0.2547144889831543] cm  dist 37.9 cm
+[cup_stacking SM dbg] phase 1 end: ee_err 0.4 cm  blue-ee xy [-0.10175704956054688, 0.21944046020507812] cm  blue-pink [-34.116458892822266, 16.5499210357666, 0.25423765182495117] cm  dist 37.9 cm
+[cup_stacking SM dbg] phase 2 end: ee_err 7.9 cm  blue-ee xy [0.052356719970703125, 0.20589828491210938] cm  blue-pink [-35.02340316772461, 18.259096145629883, 0.36097168922424316] cm  dist 39.5 cm
+[cup_stacking SM dbg] phase 3 end: ee_err 17.1 cm  blue-ee xy [0.10900497436523438, -0.07834434509277344] cm  blue-pink [-33.65287780761719, 13.696765899658203, 13.274860382080078] cm  dist 36.3 cm
+[cup_stacking SM dbg] phase 4 end: ee_err 0.6 cm  blue-ee xy [0.06160736083984375, -0.07715225219726562] cm  blue-pink [-0.1232147216796875, -0.2742290496826172, 16.625118255615234] cm  dist 0.3 cm
+[cup_stacking SM dbg] phase 5 end: ee_err 9.2 cm  blue-ee xy [0.5300521850585938, -0.07724761962890625] cm  blue-pink [9.047412872314453, -3.391695022583008, 9.975194931030273] cm  dist 9.7 cm
+[cup_stacking SM dbg] phase 6 end: ee_err 0.8 cm  blue-ee xy [5.663967132568359, -8.584022521972656] cm  blue-pink [5.217456817626953, -8.16502571105957, 0.25416016578674316] cm  dist 9.7 cm
+Episode failed!
+[91m[Data Usage]5/20 fail.[0m
+[cup_stacking SM dbg] phase 0 end: ee_err 0.0 cm  blue-ee xy [0.010967254638671875, -0.016498565673828125] cm  blue-pink [-32.94973373413086, -9.005498886108398, 0.2542257308959961] cm  dist 34.2 cm
+[cup_stacking SM dbg] phase 1 end: ee_err 0.2 cm  blue-ee xy [0.0644683837890625, -0.07557868957519531] cm  blue-pink [-32.949161529541016, -9.006309509277344, 0.25423765182495117] cm  dist 34.2 cm
+[cup_stacking SM dbg] phase 2 end: ee_err 8.1 cm  blue-ee xy [-0.2574920654296875, -0.01468658447265625] cm  blue-pink [-33.823490142822266, -7.077264785766602, 0.2975940704345703] cm  dist 34.6 cm
+[cup_stacking SM dbg] phase 3 end: ee_err 16.9 cm  blue-ee xy [-0.2552032470703125, -0.34661293029785156] cm  blue-pink [-33.13617706298828, -10.387659072875977, 17.59072494506836] cm  dist 34.7 cm
+[cup_stacking SM dbg] phase 4 end: ee_err 0.6 cm  blue-ee xy [-0.3035545349121094, -0.3724098205566406] cm  blue-pink [-0.5283355712890625, -0.5327701568603516, 16.332721710205078] cm  dist 0.8 cm
+[cup_stacking SM dbg] phase 5 end: ee_err 1.1 cm  blue-ee xy [-0.17461776733398438, -0.33011436462402344] cm  blue-pink [-0.1018524169921875, 0.226593017578125, 9.259330749511719] cm  dist 0.2 cm
+[cup_stacking SM dbg] phase 6 end: ee_err 0.1 cm  blue-ee xy [-0.4296302795410156, 0.7719516754150391] cm  blue-pink [-0.5029678344726562, 0.8093357086181641, 9.20656967163086] cm  dist 1.0 cm
+Episode success!
+[92m[Data Usage]6/20 success.[0m
+[cup_stacking SM dbg] phase 0 end: ee_err 0.1 cm  blue-ee xy [0.0125885009765625, -0.04353523254394531] cm  blue-pink [-33.22772979736328, -5.87306022644043, 0.2546370029449463] cm  dist 33.7 cm
+[cup_stacking SM dbg] phase 1 end: ee_err 0.1 cm  blue-ee xy [0.042819976806640625, -0.07376670837402344] cm  blue-pink [-33.23020935058594, -5.869817733764648, 0.25449395179748535] cm  dist 33.7 cm
+[cup_stacking SM dbg] phase 2 end: ee_err 8.2 cm  blue-ee xy [0.2246856689453125, 0.12488365173339844] cm  blue-pink [-33.70513916015625, -3.5933971405029297, 0.29668211936950684] cm  dist 33.9 cm
+[cup_stacking SM dbg] phase 3 end: ee_err 16.8 cm  blue-ee xy [0.3163337707519531, 0.07023811340332031] cm  blue-pink [-32.6258659362793, -6.611490249633789, 16.50730323791504] cm  dist 33.3 cm
+[cup_stacking SM dbg] phase 4 end: ee_err 0.7 cm  blue-ee xy [0.30345916748046875, -0.06947517395019531] cm  blue-pink [0.05893707275390625, -0.21305084228515625, 16.211055755615234] cm  dist 0.2 cm
+[cup_stacking SM dbg] phase 5 end: ee_err 1.0 cm  blue-ee xy [0.3753662109375, 0.028467178344726562] cm  blue-pink [0.5503654479980469, 0.3384590148925781, 9.311569213867188] cm  dist 0.6 cm
+[cup_stacking SM dbg] phase 6 end: ee_err 0.0 cm  blue-ee xy [-0.3157615661621094, 0.20704269409179688] cm  blue-pink [-0.2856254577636719, 0.22821426391601562, 9.232354164123535] cm  dist 0.4 cm
+Episode success!
+[92m[Data Usage]7/20 success.[0m
+[cup_stacking SM dbg] phase 0 end: ee_err 0.1 cm  blue-ee xy [0.0225067138671875, -0.04172325134277344] cm  blue-pink [-35.49032211303711, -7.881069183349609, 0.25423765182495117] cm  dist 36.4 cm
+[cup_stacking SM dbg] phase 1 end: ee_err 0.2 cm  blue-ee xy [0.06465911865234375, -0.06785392761230469] cm  blue-pink [-35.49013137817383, -7.880878448486328, 0.2542257308959961] cm  dist 36.4 cm
+[cup_stacking SM dbg] phase 2 end: ee_err 8.1 cm  blue-ee xy [-0.33664703369140625, -0.0518798828125] cm  blue-pink [-36.539554595947266, -6.204128265380859, 0.2664506435394287] cm  dist 37.1 cm
+[cup_stacking SM dbg] phase 3 end: ee_err 16.9 cm  blue-ee xy [-0.24890899658203125, -0.4607200622558594] cm  blue-pink [-35.59999465942383, -9.923887252807617, 17.030609130859375] cm  dist 37.0 cm
+[cup_stacking SM dbg] phase 4 end: ee_err 0.4 cm  blue-ee xy [-0.2933502197265625, -0.4570484161376953] cm  blue-pink [-0.2873420715332031, -0.6299972534179688, 16.490400314331055] cm  dist 0.7 cm
+[cup_stacking SM dbg] phase 5 end: ee_err 0.9 cm  blue-ee xy [0.006198883056640625, -0.4048347473144531] cm  blue-pink [0.319671630859375, -0.0530242919921875, 9.274321556091309] cm  dist 0.3 cm
+[cup_stacking SM dbg] phase 6 end: ee_err 0.1 cm  blue-ee xy [0.13580322265625, -0.17728805541992188] cm  blue-pink [0.20771026611328125, -0.19097328186035156, 9.236394882202148] cm  dist 0.3 cm
+Episode success!
+[92m[Data Usage]8/20 success.[0m
+[cup_stacking SM dbg] phase 0 end: ee_err 0.1 cm  blue-ee xy [0.014972686767578125, 0.06875991821289062] cm  blue-pink [-33.9935302734375, 14.18771743774414, 0.2542257308959961] cm  dist 36.8 cm
+[cup_stacking SM dbg] phase 1 end: ee_err 0.4 cm  blue-ee xy [-0.08478164672851562, 0.2407550811767578] cm  blue-pink [-33.99229049682617, 14.185953140258789, 0.25427937507629395] cm  dist 36.8 cm
+[cup_stacking SM dbg] phase 2 end: ee_err 7.9 cm  blue-ee xy [0.08897781372070312, 0.14820098876953125] cm  blue-pink [-34.68599319458008, 15.910625457763672, 0.3389894962310791] cm  dist 38.2 cm
+[cup_stacking SM dbg] phase 3 end: ee_err 17.1 cm  blue-ee xy [0.09937286376953125, -0.08454322814941406] cm  blue-pink [-33.87260437011719, 11.376762390136719, 13.596272468566895] cm  dist 35.7 cm
+[cup_stacking SM dbg] phase 4 end: ee_err 0.6 cm  blue-ee xy [0.05092620849609375, -0.08206367492675781] cm  blue-pink [-0.17337799072265625, -0.241851806640625, 16.610193252563477] cm  dist 0.3 cm
+[cup_stacking SM dbg] phase 5 end: ee_err 16.5 cm  blue-ee xy [1.146697998046875, 0.23927688598632812] cm  blue-pink [15.927982330322266, -5.243873596191406, 13.623076438903809] cm  dist 16.8 cm
+[cup_stacking SM dbg] phase 6 end: ee_err 5.5 cm  blue-ee xy [11.522197723388672, -5.609035491943359] cm  blue-pink [16.31021499633789, -8.154106140136719, 0.25703907012939453] cm  dist 18.2 cm
+Episode failed!
+[91m[Data Usage]9/20 fail.[0m
+[cup_stacking SM dbg] phase 0 end: ee_err 0.5 cm  blue-ee xy [0.017070770263671875, 0.25038719177246094] cm  blue-pink [-34.22250747680664, 3.9221763610839844, 0.25423765182495117] cm  dist 34.4 cm
+[cup_stacking SM dbg] phase 1 end: ee_err 0.5 cm  blue-ee xy [-0.09698867797851562, 0.23946762084960938] cm  blue-pink [-34.215641021728516, 3.912687301635742, 0.2546072006225586] cm  dist 34.4 cm
+[cup_stacking SM dbg] phase 2 end: ee_err 7.8 cm  blue-ee xy [0.050258636474609375, 0.26183128356933594] cm  blue-pink [-34.945106506347656, 5.724859237670898, 0.31853318214416504] cm  dist 35.4 cm
+[cup_stacking SM dbg] phase 3 end: ee_err 17.2 cm  blue-ee xy [0.11310577392578125, -0.06961822509765625] cm  blue-pink [-33.81471633911133, 1.2507915496826172, 13.42901611328125] cm  dist 33.8 cm
+[cup_stacking SM dbg] phase 4 end: ee_err 0.5 cm  blue-ee xy [0.07104873657226562, -0.04749298095703125] cm  blue-pink [-0.034236907958984375, -0.19431114196777344, 16.66357421875] cm  dist 0.2 cm
+[cup_stacking SM dbg] phase 5 end: ee_err 19.3 cm  blue-ee xy [1.0161399841308594, 0.20422935485839844] cm  blue-pink [18.627548217773438, -5.982398986816406, 13.60202407836914] cm  dist 19.6 cm
+[cup_stacking SM dbg] phase 6 end: ee_err 12.9 cm  blue-ee xy [21.79279327392578, -11.506319046020508] cm  blue-pink [33.196067810058594, -17.38734245300293, -6.123030185699463] cm  dist 37.5 cm
+Episode failed!
+[91m[Data Usage]10/20 fail.[0m
+[cup_stacking SM dbg] phase 0 end: ee_err 0.2 cm  blue-ee xy [0.0293731689453125, -0.09884834289550781] cm  blue-pink [-30.43661117553711, 12.578630447387695, 0.2545952796936035] cm  dist 32.9 cm
+[cup_stacking SM dbg] phase 1 end: ee_err 0.2 cm  blue-ee xy [-0.05016326904296875, 0.12197494506835938] cm  blue-pink [-30.444812774658203, 12.589406967163086, 0.25423169136047363] cm  dist 32.9 cm
+[cup_stacking SM dbg] phase 2 end: ee_err 8.0 cm  blue-ee xy [0.11167526245117188, 0.2010345458984375] cm  blue-pink [-31.11858367919922, 14.467000961303711, 0.31813979148864746] cm  dist 34.3 cm
+[cup_stacking SM dbg] phase 3 end: ee_err 17.0 cm  blue-ee xy [0.18062591552734375, -0.13756752014160156] cm  blue-pink [-29.76093292236328, 10.17770767211914, 14.508878707885742] cm  dist 31.5 cm
+[cup_stacking SM dbg] phase 4 end: ee_err 0.5 cm  blue-ee xy [0.139617919921875, -0.12755393981933594] cm  blue-pink [0.0843048095703125, -0.34766197204589844, 16.552019119262695] cm  dist 0.4 cm
+[cup_stacking SM dbg] phase 5 end: ee_err 1.2 cm  blue-ee xy [0.3830909729003906, 0.16837120056152344] cm  blue-pink [0.2596855163574219, 0.9151458740234375, 9.35043716430664] cm  dist 1.0 cm
+[cup_stacking SM dbg] phase 6 end: ee_err 0.1 cm  blue-ee xy [-0.6030082702636719, 0.7351398468017578] cm  blue-pink [-0.6270408630371094, 0.7025718688964844, 9.209603309631348] cm  dist 0.9 cm
+Episode success!
+[92m[Data Usage]11/20 success.[0m
+[cup_stacking SM dbg] phase 0 end: ee_err 0.1 cm  blue-ee xy [0.03299713134765625, -0.0013828277587890625] cm  blue-pink [-32.99884796142578, -0.14123916625976562, 0.2548038959503174] cm  dist 33.0 cm
+[cup_stacking SM dbg] phase 1 end: ee_err 0.3 cm  blue-ee xy [-0.07448196411132812, 0.14371871948242188] cm  blue-pink [-33.00971984863281, -0.12650489807128906, 0.25424957275390625] cm  dist 33.0 cm
+[cup_stacking SM dbg] phase 2 end: ee_err 8.0 cm  blue-ee xy [0.1041412353515625, 0.22153854370117188] cm  blue-pink [-33.8749885559082, 1.5960693359375, 0.3319203853607178] cm  dist 33.9 cm
+[cup_stacking SM dbg] phase 3 end: ee_err 17.0 cm  blue-ee xy [0.17423629760742188, -0.10943412780761719] cm  blue-pink [-32.2850227355957, -2.600383758544922, 14.321529388427734] cm  dist 32.4 cm
+[cup_stacking SM dbg] phase 4 end: ee_err 0.7 cm  blue-ee xy [0.12531280517578125, -0.12764930725097656] cm  blue-pink [-0.14829635620117188, -0.3131866455078125, 16.354602813720703] cm  dist 0.3 cm
+[cup_stacking SM dbg] phase 5 end: ee_err 1.0 cm  blue-ee xy [0.1399993896484375, -0.15478134155273438] cm  blue-pink [-0.22935867309570312, 0.3952503204345703, 9.331125259399414] cm  dist 0.5 cm
+[cup_stacking SM dbg] phase 6 end: ee_err 0.2 cm  blue-ee xy [-0.7259368896484375, 0.6174087524414062] cm  blue-pink [-0.7443428039550781, 0.7159233093261719, 9.190315246582031] cm  dist 1.0 cm
+Episode success!
+[92m[Data Usage]12/20 success.[0m
+[cup_stacking SM dbg] phase 0 end: ee_err 0.1 cm  blue-ee xy [0.021648406982421875, -0.026607513427734375] cm  blue-pink [-35.68735122680664, -15.254497528076172, 0.2543210983276367] cm  dist 38.8 cm
+[cup_stacking SM dbg] phase 1 end: ee_err 0.2 cm  blue-ee xy [0.060558319091796875, -0.07114410400390625] cm  blue-pink [-35.68887710571289, -15.252685546875, 0.2542436122894287] cm  dist 38.8 cm
+[cup_stacking SM dbg] phase 2 end: ee_err 8.1 cm  blue-ee xy [-0.3993988037109375, 0.07052421569824219] cm  blue-pink [-36.559295654296875, -12.941932678222656, 0.2532780170440674] cm  dist 38.8 cm
+[cup_stacking SM dbg] phase 3 end: ee_err 16.9 cm  blue-ee xy [-0.41866302490234375, -0.33059120178222656] cm  blue-pink [-35.732364654541016, -16.653156280517578, 16.728137969970703] cm  dist 39.4 cm
+[cup_stacking SM dbg] phase 4 end: ee_err 0.8 cm  blue-ee xy [-0.4534721374511719, -0.3177165985107422] cm  blue-pink [-0.017070770263671875, -0.6971359252929688, 16.33566665649414] cm  dist 0.7 cm
+[cup_stacking SM dbg] phase 5 end: ee_err 0.7 cm  blue-ee xy [-0.13875961303710938, -0.44493675231933594] cm  blue-pink [-0.024509429931640625, -0.185394287109375, 9.25600528717041] cm  dist 0.2 cm
+[cup_stacking SM dbg] phase 6 end: ee_err 0.5 cm  blue-ee xy [-0.013256072998046875, -0.5346775054931641] cm  blue-pink [0.12826919555664062, -0.43239593505859375, 9.234231948852539] cm  dist 0.5 cm
+Episode success!
+[92m[Data Usage]13/20 success.[0m
+[cup_stacking SM dbg] phase 0 end: ee_err 0.2 cm  blue-ee xy [0.029659271240234375, -0.09002685546875] cm  blue-pink [-36.53087615966797, 4.382753372192383, 0.2542257308959961] cm  dist 36.8 cm
+[cup_stacking SM dbg] phase 1 end: ee_err 0.1 cm  blue-ee xy [-0.046539306640625, 0.08826255798339844] cm  blue-pink [-36.53078079223633, 4.383277893066406, 0.25420188903808594] cm  dist 36.8 cm
+[cup_stacking SM dbg] phase 2 end: ee_err 8.1 cm  blue-ee xy [0.03509521484375, 0.18973350524902344] cm  blue-pink [-37.54310607910156, 6.23626708984375, 0.4212915897369385] cm  dist 38.1 cm
+[cup_stacking SM dbg] phase 3 end: ee_err 16.9 cm  blue-ee xy [0.09708404541015625, -0.2033710479736328] cm  blue-pink [-36.04135513305664, 1.8162727355957031, 14.62057876586914] cm  dist 36.1 cm
+[cup_stacking SM dbg] phase 4 end: ee_err 0.5 cm  blue-ee xy [0.05397796630859375, -0.19216537475585938] cm  blue-pink [-0.02002716064453125, -0.36950111389160156, 16.47815704345703] cm  dist 0.4 cm
+[cup_stacking SM dbg] phase 5 end: ee_err 0.9 cm  blue-ee xy [0.3987312316894531, -0.3693580627441406] cm  blue-pink [0.5106925964355469, 0.03643035888671875, 9.319514274597168] cm  dist 0.5 cm
+[cup_stacking SM dbg] phase 6 end: ee_err 0.1 cm  blue-ee xy [-0.7544517517089844, 0.4921913146972656] cm  blue-pink [-0.7265090942382812, 0.5334377288818359, 9.209526062011719] cm  dist 0.9 cm
+Episode success!
+[92m[Data Usage]14/20 success.[0m
+[cup_stacking SM dbg] phase 0 end: ee_err 0.4 cm  blue-ee xy [0.015926361083984375, 0.19788742065429688] cm  blue-pink [-34.11588668823242, 8.899831771850586, 0.25427937507629395] cm  dist 35.3 cm
+[cup_stacking SM dbg] phase 1 end: ee_err 0.4 cm  blue-ee xy [-0.10099411010742188, 0.22835731506347656] cm  blue-pink [-34.1160774230957, 8.900737762451172, 0.25423169136047363] cm  dist 35.3 cm
+[cup_stacking SM dbg] phase 2 end: ee_err 7.9 cm  blue-ee xy [0.062465667724609375, 0.211334228515625] cm  blue-pink [-34.987449645996094, 10.611963272094727, 0.3722667694091797] cm  dist 36.6 cm
+[cup_stacking SM dbg] phase 3 end: ee_err 17.1 cm  blue-ee xy [0.121307373046875, -0.06995201110839844] cm  blue-pink [-33.640384674072266, 5.917692184448242, 13.087177276611328] cm  dist 34.2 cm
+[cup_stacking SM dbg] phase 4 end: ee_err 0.7 cm  blue-ee xy [0.07457733154296875, -0.07500648498535156] cm  blue-pink [-0.17442703247070312, -0.24623870849609375, 16.540218353271484] cm  dist 0.3 cm
+[cup_stacking SM dbg] phase 5 end: ee_err 14.5 cm  blue-ee xy [0.4883766174316406, -0.1750469207763672] cm  blue-pink [13.767433166503906, -5.651712417602539, 10.276007652282715] cm  dist 14.9 cm
+[cup_stacking SM dbg] phase 6 end: ee_err 5.5 cm  blue-ee xy [10.277652740478516, -4.833984375] cm  blue-pink [14.903640747070312, -7.40966796875, 0.25640130043029785] cm  dist 16.6 cm
+Episode failed!
+[91m[Data Usage]15/20 fail.[0m
+[cup_stacking SM dbg] phase 0 end: ee_err 0.1 cm  blue-ee xy [0.018405914306640625, -0.067138671875] cm  blue-pink [-29.931163787841797, -1.8185615539550781, 0.25423765182495117] cm  dist 30.0 cm
+[cup_stacking SM dbg] phase 1 end: ee_err 0.1 cm  blue-ee xy [0.03509521484375, -0.05393028259277344] cm  blue-pink [-29.930973052978516, -1.8184661865234375, 0.25423169136047363] cm  dist 30.0 cm
+[cup_stacking SM dbg] phase 2 end: ee_err 8.1 cm  blue-ee xy [0.22296905517578125, 0.11110305786132812] cm  blue-pink [-30.523681640625, 0.08873939514160156, 0.2961575984954834] cm  dist 30.5 cm
+[cup_stacking SM dbg] phase 3 end: ee_err 16.8 cm  blue-ee xy [0.20837783813476562, -0.2972602844238281] cm  blue-pink [-29.202842712402344, -4.160451889038086, 15.95919132232666] cm  dist 29.5 cm
+[cup_stacking SM dbg] phase 4 end: ee_err 0.6 cm  blue-ee xy [0.16393661499023438, -0.3081798553466797] cm  blue-pink [0.040340423583984375, -0.5157947540283203, 16.33015251159668] cm  dist 0.5 cm
+[cup_stacking SM dbg] phase 5 end: ee_err 1.2 cm  blue-ee xy [0.212860107421875, -0.018596649169921875] cm  blue-pink [0.09222030639648438, 0.6090164184570312, 9.330320358276367] cm  dist 0.6 cm
+[cup_stacking SM dbg] phase 6 end: ee_err 0.0 cm  blue-ee xy [-0.5141258239746094, 0.28891563415527344] cm  blue-pink [-0.4811286926269531, 0.30226707458496094, 9.224724769592285] cm  dist 0.6 cm
+Episode success!
+[92m[Data Usage]16/20 success.[0m
+[cup_stacking SM dbg] phase 0 end: ee_err 0.0 cm  blue-ee xy [0.019931793212890625, 0.025224685668945312] cm  blue-pink [-36.83328628540039, 8.406782150268555, 0.25418996810913086] cm  dist 37.8 cm
+[cup_stacking SM dbg] phase 1 end: ee_err 0.3 cm  blue-ee xy [-0.0774383544921875, 0.1880168914794922] cm  blue-pink [-36.83128356933594, 8.404064178466797, 0.25426149368286133] cm  dist 37.8 cm
+[cup_stacking SM dbg] phase 2 end: ee_err 8.0 cm  blue-ee xy [0.0370025634765625, 0.3413677215576172] cm  blue-pink [-37.606048583984375, 10.407352447509766, 0.34416913986206055] cm  dist 39.0 cm
+[cup_stacking SM dbg] phase 3 end: ee_err 17.0 cm  blue-ee xy [0.09937286376953125, -0.0033855438232421875] cm  blue-pink [-36.03029251098633, 6.379461288452148, 14.256006240844727] cm  dist 36.6 cm
+[cup_stacking SM dbg] phase 4 end: ee_err 0.5 cm  blue-ee xy [0.048351287841796875, 0.0060558319091796875] cm  blue-pink [-0.0370025634765625, -0.1854419708251953, 16.56011390686035] cm  dist 0.2 cm
+[cup_stacking SM dbg] phase 5 end: ee_err 11.1 cm  blue-ee xy [0.4657745361328125, 0.48127174377441406] cm  blue-pink [10.343551635742188, -1.2061119079589844, 13.514507293701172] cm  dist 10.4 cm
+[cup_stacking SM dbg] phase 6 end: ee_err 0.8 cm  blue-ee xy [14.937877655029297, -4.495763778686523] cm  blue-pink [14.227676391601562, -4.098224639892578, 0.2563953399658203] cm  dist 14.8 cm
+Episode failed!
+[91m[Data Usage]17/20 fail.[0m
+[cup_stacking SM dbg] phase 0 end: ee_err 0.8 cm  blue-ee xy [0.018215179443359375, 0.3466606140136719] cm  blue-pink [-30.986595153808594, 11.513376235961914, 0.25424957275390625] cm  dist 33.1 cm
+[cup_stacking SM dbg] phase 1 end: ee_err 0.5 cm  blue-ee xy [-0.10509490966796875, 0.2380847930908203] cm  blue-pink [-30.987930297851562, 11.514711380004883, 0.25423169136047363] cm  dist 33.1 cm
+[cup_stacking SM dbg] phase 2 end: ee_err 7.9 cm  blue-ee xy [0.06895065307617188, 0.30765533447265625] cm  blue-pink [-31.704998016357422, 13.356781005859375, 0.39960741996765137] cm  dist 34.4 cm
+[cup_stacking SM dbg] phase 3 end: ee_err 17.2 cm  blue-ee xy [0.12378692626953125, -0.0804901123046875] cm  blue-pink [-30.552196502685547, 8.428096771240234, 12.698089599609375] cm  dist 31.7 cm
+[cup_stacking SM dbg] phase 4 end: ee_err 0.7 cm  blue-ee xy [0.07982254028320312, -0.0858306884765625] cm  blue-pink [-0.157928466796875, -0.2896308898925781, 16.55062484741211] cm  dist 0.3 cm
+[cup_stacking SM dbg] phase 5 end: ee_err 17.1 cm  blue-ee xy [0.9591102600097656, 0.23822784423828125] cm  blue-pink [16.86229705810547, -4.572057723999023, 12.618148803710938] cm  dist 17.5 cm
+[cup_stacking SM dbg] phase 6 end: ee_err 8.2 cm  blue-ee xy [11.04593276977539, -4.177379608154297] cm  blue-pink [18.465042114257812, -7.54857063293457, 0.25655031204223633] cm  dist 19.9 cm
+Episode failed!
+[91m[Data Usage]18/20 fail.[0m
+[cup_stacking SM dbg] phase 0 end: ee_err 0.2 cm  blue-ee xy [0.04100799560546875, -0.10495185852050781] cm  blue-pink [-36.783790588378906, -10.677337646484375, 0.2542734146118164] cm  dist 38.3 cm
+[cup_stacking SM dbg] phase 1 end: ee_err 0.1 cm  blue-ee xy [0.014209747314453125, -0.019121170043945312] cm  blue-pink [-36.78321838378906, -10.67800521850586, 0.25426745414733887] cm  dist 38.3 cm
+[cup_stacking SM dbg] phase 2 end: ee_err 8.1 cm  blue-ee xy [-0.46710968017578125, 0.12125968933105469] cm  blue-pink [-37.895870208740234, -8.73422622680664, 0.28455257415771484] cm  dist 38.9 cm
+[cup_stacking SM dbg] phase 3 end: ee_err 16.9 cm  blue-ee xy [-0.4833221435546875, -0.2532482147216797] cm  blue-pink [-36.86666488647461, -12.520074844360352, 15.772366523742676] cm  dist 38.9 cm
+[cup_stacking SM dbg] phase 4 end: ee_err 0.9 cm  blue-ee xy [-0.5152702331542969, -0.2285480499267578] cm  blue-pink [-0.003814697265625, -0.6373405456542969, 16.28841781616211] cm  dist 0.6 cm
+[cup_stacking SM dbg] phase 5 end: ee_err 0.8 cm  blue-ee xy [-0.3726959228515625, -0.10418891906738281] cm  blue-pink [-0.19559860229492188, 0.1408100128173828, 9.239297866821289] cm  dist 0.2 cm
+[cup_stacking SM dbg] phase 6 end: ee_err 0.5 cm  blue-ee xy [-0.8280754089355469, 0.4745960235595703] cm  blue-pink [-0.7496833801269531, 0.5901813507080078, 9.20560359954834] cm  dist 1.0 cm
+Episode success!
+[92m[Data Usage]19/20 success.[0m
+[cup_stacking SM dbg] phase 0 end: ee_err 0.4 cm  blue-ee xy [0.01678466796875, 0.2357959747314453] cm  blue-pink [-38.29622268676758, -1.6634941101074219, 0.2542257308959961] cm  dist 38.3 cm
+[cup_stacking SM dbg] phase 1 end: ee_err 0.4 cm  blue-ee xy [-0.1041412353515625, 0.20647048950195312] cm  blue-pink [-38.29450607299805, -1.6658782958984375, 0.2542853355407715] cm  dist 38.3 cm
+[cup_stacking SM dbg] phase 2 end: ee_err 7.9 cm  blue-ee xy [0.067138671875, 0.1663684844970703] cm  blue-pink [-39.205360412597656, 0.020885467529296875, 0.37566423416137695] cm  dist 39.2 cm
+[cup_stacking SM dbg] phase 3 end: ee_err 17.1 cm  blue-ee xy [0.13275146484375, -0.1263141632080078] cm  blue-pink [-37.91007995605469, -4.703760147094727, 13.251197814941406] cm  dist 38.2 cm
+[cup_stacking SM dbg] phase 4 end: ee_err 0.9 cm  blue-ee xy [0.09899139404296875, -0.10194778442382812] cm  blue-pink [0.6106376647949219, -0.5488872528076172, 16.439205169677734] cm  dist 0.8 cm
+[cup_stacking SM dbg] phase 5 end: ee_err 0.7 cm  blue-ee xy [0.2509117126464844, 0.06346702575683594] cm  blue-pink [0.20227432250976562, 0.19197463989257812, 9.364008903503418] cm  dist 0.3 cm
+[cup_stacking SM dbg] phase 6 end: ee_err 0.6 cm  blue-ee xy [-0.2875328063964844, 0.19388198852539062] cm  blue-pink [-0.2676963806152344, 0.3745555877685547, 9.227884292602539] cm  dist 0.5 cm
+Episode success!
+Completed all 20 episodes. Exiting the app.
+[92m[Data Usage]20/20 success.[0m

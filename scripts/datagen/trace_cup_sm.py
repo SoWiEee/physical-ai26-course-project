@@ -6,6 +6,8 @@ limits, and the cup heights. Used to find why demonstrations fail in the far blu
     python scripts/datagen/trace_cup_sm.py --device cuda --enable_cameras --headless
 """
 import argparse
+import json
+import os
 
 from isaaclab.app import AppLauncher
 
@@ -33,6 +35,9 @@ CASES = [
     ((8.87, 6.56), (9.10, 6.45)),
     ((8.82, 6.56), (9.10, 6.45)),
 ]
+# TRACE_CASES='[[[bx,by],[px,py]], ...]' overrides the default cases (e.g. long blue-to-pink transports).
+if os.environ.get("TRACE_CASES"):
+    CASES = [tuple(map(tuple, c)) for c in json.loads(os.environ["TRACE_CASES"])]
 PHASES = ["above_blue", "approach", "grasp", "lift", "above_pink", "release", "lift_away"]
 
 

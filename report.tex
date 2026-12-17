@@ -10,6 +10,7 @@
 \definecolor{Rule}{HTML}{CED5DF}
 \definecolor{CodePaper}{HTML}{F5F7FA}
 \newcommand{\GroupID}{ID pending}
+\newcommand{\SrcCommit}{pending}
 \newcommand{\flowbox}[2]{%
   \fcolorbox{Rule}{CodePaper}{\parbox[c][3.3em][c]{#1}{\centering\sffamily\small #2}}}
 \hypersetup{hypertexnames=false,colorlinks=true,urlcolor=Ink,linkcolor=Ink,
@@ -63,7 +64,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-This project develops a robot manipulation policy for cup stacking through iterative evaluation and data refinement. Using a simulated Franka Panda, we train Action Chunking Transformer (ACT) policies from scripted demonstrations and assess dataset quality with the course's ontology-based verification framework. Aligning the recording distribution with the evaluation conditions and improving the scripted collection procedure increased open-loop success from 2\% to 90\% on 50 matched evaluation scenes. Analysis of the remaining failures motivated lateral-offset demonstrations with corrective expert action labels, giving a final dataset of 284 episodes. The final policy succeeded in 94.0\% of 300 matched trials, compared with 78.3\% for the reference policy, a 72\% reduction in failures, and in 97 of 100 trials on a held-out evaluation seed. Experiments with different action execution strategies showed that frequent re-planning without temporal averaging can substantially reduce performance. The project shows how systematic evaluation and failure analysis can guide data collection and policy improvement, and where initial-state coverage falls short as a measure of execution robustness.
+This project develops a robot manipulation policy for cup stacking through iterative evaluation and data refinement. Using a simulated Franka Panda, we train Action Chunking Transformer (ACT) policies from scripted demonstrations and assess dataset quality with the course's ontology-based verification framework. Aligning the recording distribution with the evaluation conditions and improving the scripted collection procedure increased open-loop success from 2\% to 90\% on 50 matched evaluation scenes. Analysis of the remaining failures motivated lateral-offset demonstrations with corrective expert action labels (v8), which reduced failures of the reference policy by 72\% on 300 matched trials (94.0\% versus 78.3\% success). Grouping v8's remaining failures by the distance between the cups traced them to a coverage gap that the scripted demonstrator itself created; fixing its transport timing and adding 87 long-distance demonstrations gave a final dataset of 371 episodes (v9). The final policy succeeded in 649 of 650 trials across seven evaluation seeds, including all 300 trials on three held-out seeds, where v8 succeeded in 274. Experiments with different action execution strategies showed that frequent re-planning without temporal averaging can substantially reduce performance. The project shows how systematic evaluation and failure analysis can guide data collection and policy improvement, and where marginal initial-state coverage falls short: it does not check joint factors such as the distance between the objects.
 \end{abstract}
 
 % =====================================================================================
@@ -90,13 +91,15 @@ Name / colour phrasing & 0.99 / 0.01 & 0.5 / 0.5 \\\bottomrule
 \textbf{Learning pipeline.} Following the course workflow, we iteratively collect demonstrations, verify dataset coverage, train policies, evaluate task performance, and refine the learning system based on the observed failures. Figure~\ref{fig:studyflow} summarises the dataset development process, and Section~\ref{sec:results} presents the corresponding experimental results.
 
 \begin{figure}[H]\centering
-\flowbox{.2\linewidth}{\textbf{v1}\\Default recording}
-\(\,\rightarrow\,\)
-\flowbox{.2\linewidth}{\textbf{v2b}\\Align factors with evaluation}
-\(\,\rightarrow\,\)
-\flowbox{.2\linewidth}{\textbf{v4}\\Fix hover, re-record}
-\(\,\rightarrow\,\)
-\flowbox{.2\linewidth}{\textbf{v8}\\v4 + corrective hover data}
+\flowbox{.15\linewidth}{\textbf{v1}\\Default recording}
+\(\rightarrow\)
+\flowbox{.15\linewidth}{\textbf{v2b}\\Align factors with evaluation}
+\(\rightarrow\)
+\flowbox{.15\linewidth}{\textbf{v4}\\Fix hover, re-record}
+\(\rightarrow\)
+\flowbox{.15\linewidth}{\textbf{v8}\\v4 + corrective hover data}
+\(\rightarrow\)
+\flowbox{.15\linewidth}{\textbf{v9}\\Fix transport, long-distance data}
 \caption{Dataset development overview. Each arrow is a design response to verification or failure analysis of the previous version; success rates for each evaluated version are reported in Figure~\ref{fig:progress}.}
 \label{fig:studyflow}
 \end{figure}
@@ -104,18 +107,19 @@ Name / colour phrasing & 0.99 / 0.01 & 0.5 / 0.5 \\\bottomrule
 % =====================================================================================
 \section{Data Collection}
 \subsection{Episodes and collection methods}
-All demonstrations come from the provided state machine, partly modified by us (Section~\ref{sec:selfimpl}); no keyboard teleoperation was used. The \textbf{final dataset \code{cup_v8}} has \textbf{284 episodes} (197,380 frames):
+All demonstrations come from the provided state machine, partly modified by us (Section~\ref{sec:selfimpl}); no keyboard teleoperation was used. The \textbf{final dataset \code{cup_v9}} has \textbf{371 episodes} (268,285 frames):
 
 \begin{table}[H]\centering\small
-\caption{Composition of the final dataset. The two indented rows subdivide the 114 episodes of the modified state machine and are not counted again in the total. Shares are rounded, so the two sub-rows sum to 40.2\% rather than 40.1\%.}
+\caption{Composition of the final dataset. The two indented rows subdivide the 114 episodes of the v8 supplement and are not counted again in the total. Of the 87 long-transport episodes, 49 were logged with an injected perturbation.}
 \begin{tabular}{lrr}\toprule
 Collection method & Episodes & Share \\\midrule
-State machine with hover fix (\code{cup_v4}, settings aligned with the evaluation) & 170 & 59.9\% \\
-Modified state machine with perturbation hook (self-implemented) & 114 & 40.1\% \\
-\quad $\hookrightarrow$ without injected perturbation & 63 & 22.2\% \\
-\quad $\hookrightarrow$ with injected perturbation & 51 & 18.0\% \\
+State machine with hover fix (\code{cup_v4}, settings aligned with the evaluation) & 170 & 45.8\% \\
+Modified state machine with perturbation hook (v8 supplement, self-implemented) & 114 & 30.7\% \\
+\quad $\hookrightarrow$ without injected perturbation & 63 & 17.0\% \\
+\quad $\hookrightarrow$ with injected perturbation & 51 & 13.7\% \\
+Long-transport top-up with fixed transport timing (v9 supplement, self-implemented) & 87 & 23.5\% \\
 Keyboard teleoperation & 0 & 0.0\% \\\midrule
-Total & 284 & 100\% \\\bottomrule
+Total & 371 & 100\% \\\bottomrule
 \end{tabular}
 \end{table}
 
@@ -129,14 +133,15 @@ v2 / v2b & settings aligned with the evaluation, 200 attempts; v2b adds 40 targe
 v3 & v2b + 68 targeted attempts after fixing the state machine (intermediate, no policy evaluation) & 148 \\
 v4 & full re-recording with the fixed state machine (single demonstration pacing), 357 attempts & 170 \\
 v5--v7 & mixed pacing, recovery demonstrations, regional top-up (preliminary) & 279--292 \\
-\textbf{v8} & \textbf{v4 + 114 episodes from perturbation-enabled collection (51 injected)} & \textbf{284} \\\bottomrule
+v8 & v4 + 114 episodes from perturbation-enabled collection (51 injected) & 284 \\
+\textbf{v9} & \textbf{v8 + 87 long-transport episodes (blue cup left, pink cup right), 170 attempts} & \textbf{371} \\\bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{Self-implemented modifications}\label{sec:selfimpl}
 \textbf{Hover fix (v3 onward).} Verifying v2b showed four blue-cup cells that stayed empty after 40 targeted attempts; every attempt with the blue cup at $x<8.865$ failed. A tracing tool (\code{scripts/datagen/trace_cup_sm.py}) placed the cup at five fixed positions and logged the end-effector error after each phase. No joint was near its limit and the hand stayed vertical. Instead, phase~0 (move above the cup) ended while the hand was still 10--16\,cm behind the hover point, and the following descent pressed the fingers onto the cup rim. Extending phase~0 from 160 to 260 steps, and reaching the hover point at 60\% of the phase, reduced this error to 0.1--0.6\,cm, and all five positions succeeded.
 
-\textbf{Configurable recording.} The cup pose ranges and the perturbation below are controlled by environment variables (\code{CUP_POSE_RANGES}, \code{CUP_XY_NOISE_PROB}). Their defaults reproduce the plain v4 demonstrations, so targeted recordings do not require editing the task configuration.
+\textbf{Configurable recording.} The cup pose ranges, the perturbation and the phase lengths below are controlled by environment variables (\code{CUP_POSE_RANGES}, \code{CUP_XY_NOISE_PROB}, \code{CUP_TRANSPORT_STEPS}, \code{CUP_RELEASE_STEPS}). Their defaults reproduce the plain v4 demonstrations, so targeted recordings do not require editing the task configuration.
 
 \textbf{Lateral-offset perturbation with corrective labels (v8).} Preliminary gripper traces of v4 failures showed lateral offsets at grasp and release (Section~\ref{sec:prelim}), so we exposed the policy to off-centre hover states labelled with the expert's correction. Each recording attempt uses one Bernoulli$(0.5)$ draw that gates both hovers. Conditional on injection, each hover independently samples $r\sim\mathcal U[0.015,0.030]$\,m and $\theta\sim\mathcal U[0,2\pi)$. Given the unshifted phase target $p_t^*$ and elapsed phase fraction $u$, the executed target is
 \[
@@ -146,6 +151,8 @@ v5--v7 & mixed pacing, recovery demonstrations, regional top-up (preliminary) & 
  {u_{\mathrm{end}}-u_{\mathrm{start}}}.
 \]
 The fade spans 65--88\% of the 260-step blue hover (phase 0) and 50--83\% of the 120-step pink hover (phase 4). Phase lengths and gripper commands follow v4. The simulator executes the command for $\widetilde p_t$, and the dataset labels the current observed state $s_t$ with the unshifted expert command $\pi_E(s_t)$ (Figure~\ref{fig:noise}). The hook overwrites \code{action_manager.action} after \code{process_action} has set the executed joint targets, before \code{record_pre_step} reads the label. The approach is inspired by DART~\cite{dart}. The 114 retained additions include 51 episodes logged with injection and 63 without; a short check found less than 2\,mm residual offset at the end of the blue hover.
+
+\textbf{Transport timing and long-distance top-up (v9).} v8's remaining failures concentrated in scenes where the cups start at least 30\,cm apart (Section~\ref{sec:rounds}), but only 6 of its 284 episodes started that far apart (at most 32.1\,cm), while the evaluation reaches 40\,cm. Recording such scenes mostly failed. With the tracing tool and fixed cup pairs, the 120-step transport phase (phase~4) ended with the hand 1.0\,cm from its target for a 20\,cm transport but 11--16\,cm short for 35--40\,cm transports, so the cup was lowered before reaching the pink cup. On 20 long-distance attempts per setting, transport/release lengths of 120/40 steps succeeded once, 220/60 steps 12 times and 300/80 steps twice; we used 220/60. The top-up samples the blue cup from the left 7\,cm and the pink cup from the right 7\,cm of their evaluation ranges (start distances 26.9--41.6\,cm) and keeps the v8 perturbation with probability 0.5. 87 of 170 attempts succeeded, which raised the number of episodes starting at least 30\,cm apart from 6 to 83.
 
 \begin{figure}[H]\centering
 \begin{tabular}{c@{\quad}c@{\quad}c}
@@ -158,10 +165,10 @@ The fade spans 65--88\% of the 260-step blue hover (phase 0) and 50--83\% of the
 \end{figure}
 
 \subsection{Demonstration audit}
-The state machine saves an episode when both lateral offsets are within 5\,cm, without a height check. We therefore audited each episode against the official predicate. All 87 v1 episodes pass at their last saved frame. In v8, 272 of 284 last frames pass (95.8\%; v4 block 163/170, supplemental block 109/114), and all 284 episodes contain at least one passing frame; the 12 terminal misses exceed a lateral bound after passing earlier. Because the predicate checks positions only, a passing frame does not imply a stable stack after release. Across v8, the largest radial $xy$ offset at the last frame is 5.39\,cm and the height difference spans 8.57--9.26\,cm. The evaluated v8 checkpoint was trained on all 284 episodes.
+The state machine saves an episode when both lateral offsets are within 5\,cm, without a height check. We therefore audited each episode against the official predicate. All 87 v1 episodes pass at their last saved frame. In v9, 355 of 371 last frames pass (95.7\%; v4 block 163/170, v8 supplement 109/114, v9 supplement 83/87), and all 371 episodes contain at least one passing frame; the 16 terminal misses exceed a lateral bound after passing earlier. Because the predicate checks positions only, a passing frame does not imply a stable stack after release. Across v9, the largest radial $xy$ offset at the last frame is 5.39\,cm and the height difference spans 8.57--9.26\,cm. Each evaluated checkpoint was trained on all episodes of its dataset.
 
 \subsection{Data visualisation}
-Figure~\ref{fig:official-viz} shows episode 0 of the final dataset in the course-provided LeRobot Dataset Visualizer, and Figure~\ref{fig:episode} a perturbed episode rendered with \code{scripts/plot_episode.py}.
+Figure~\ref{fig:official-viz} shows episode 0 in the course-provided LeRobot Dataset Visualizer, and Figure~\ref{fig:episode} a perturbed episode rendered with \code{scripts/plot_episode.py}. Both were rendered from \code{cup_v8}; merging keeps episode indices, so they are also episodes 0 and 171 of the final \code{cup_v9}.
 \begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{lerobot_v8_episode0.png}
 \caption{Official LeRobot Dataset Visualizer (local Rerun viewer) for episode 0 of \code{cup_v8}, showing camera frames and the action and state streams.}
@@ -190,18 +197,18 @@ LeRobot averages over batch elements, steps and action dimensions after zeroing 
 \subsection{Training procedure}
 All evaluated policies use the configuration below; only the dataset and the number of steps differ.
 \begin{lstlisting}[caption={Training command of the final model.}]
-uv run lerobot-train --dataset.repo_id=local/cup_v8 --dataset.root=datasets/local/cup_v8 \
+uv run lerobot-train --dataset.repo_id=local/cup_v9 --dataset.root=datasets/local/cup_v9 \
   --policy.type=act --policy.device=cuda --policy.chunk_size=100 --policy.n_action_steps=100 \
   --policy.push_to_hub=false --wandb.enable=false \
-  --seed=1000 --batch_size=16 --steps=70000 --save_freq=10000 --num_workers=6 \
-  --output_dir=outputs/train/act_cup_v8
+  --seed=1000 --batch_size=16 --steps=90000 --save_freq=10000 --num_workers=6 \
+  --output_dir=outputs/train/act_cup_v9
 \end{lstlisting}
 \begin{table}[H]\centering\small
 \caption{Key hyperparameters.}
 \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}X@{}}\toprule
 Hyperparameter & Value & Reason \\\midrule
 Batch size & 16 & batch 8 used about 5\,GB; 16 fits in 12\,GB \\
-Steps & 40k (v1, v2b, v4), 70k (v8) & 40k steps on 170 episodes is about 5.5 epochs. For v8 (284 episodes), steps were scaled for comparable epochs (about 5.67, using steps times batch size divided by 197,380 saved frames; sampler and padding affect effective exposure) \\
+Steps & 40k (v1, v2b, v4), 70k (v8), 90k (v9) & 40k steps on 170 episodes is about 5.5 epochs. For v8 (284 episodes) and v9 (371), steps were scaled with the episode count for comparable epochs (about 5.67 and 5.37, using steps times batch size divided by 197,380 and 268,285 saved frames; sampler and padding affect effective exposure) \\
 Chunk size & 100 & Course default, equivalent to 1.7\,s of motion \\
 Optimiser & AdamW, lr $10^{-5}$ (backbone $10^{-5}$), weight decay $10^{-4}$ & LeRobot ACT defaults \\
 Normalisation & mean/std for images, state, actions & LeRobot default \\
@@ -219,13 +226,13 @@ where $\hat a_t^{(i)}$ is the prediction for step $t$ made by the $i$-th oldest 
 
 % =====================================================================================
 \section{Experimental Results}\label{sec:results}
-\textbf{Experimental setup and evaluation protocol.}\label{sec:protocol} All quantitative comparisons use a common evaluation environment: the course starter including upstream commits \code{99327bf} and \code{60e3e6e}. This environment refreshes camera observations after reset, applies the same joint damping (10) during demonstration collection and policy execution, and generates each episode's scene conditions deterministically from the seed and episode index. Policies evaluated with the same seed therefore encounter identical cup positions, lighting and task text, which we verified for every pair, enabling paired comparisons. All demonstrations were collected with damping 10. The v1, v2b and v4 policies were trained for this evaluation with the configuration of Section~3 (40k steps), while v8 uses the retained final checkpoint (70k steps); v4 serves as the reference policy. v3 is an intermediate dataset and is not evaluated. Preliminary experiments, run on an earlier version of the starter, informed the collection and inference strategies (Section~\ref{sec:prelim}) but are excluded from all quantitative comparisons.
+\textbf{Experimental setup and evaluation protocol.}\label{sec:protocol} All quantitative comparisons use a common evaluation environment: the course starter including upstream commits \code{99327bf} and \code{60e3e6e}. This environment refreshes camera observations after reset, applies the same joint damping (10) during demonstration collection and policy execution, and generates each episode's scene conditions deterministically from the seed and episode index. Policies evaluated with the same seed therefore encounter identical cup positions, lighting and task text, which we verified for every pair, enabling paired comparisons. All demonstrations were collected with damping 10. The v1, v2b and v4 policies were trained for this evaluation with the configuration of Section~3 (40k steps), v8 uses its retained checkpoint (70k steps) and v9 was trained in this environment (90k steps); v4 serves as the reference policy. v3 is an intermediate dataset and is not evaluated. Preliminary experiments, run on an earlier version of the starter, informed the collection and inference strategies (Section~\ref{sec:prelim}) but are excluded from all quantitative comparisons.
 
-Seed 42 is the development set (50 trials). Seeds 7 and 2026 are additional evaluation sets (100 trials each). Seed 31 (100 trials) was reserved until all data, training and inference decisions were final and serves as the held-out test. We report Wilson 95\% intervals and two-sided exact McNemar tests on paired trials.
+Seed 42 is the development set (50 trials). Seeds 7 and 2026 are additional evaluation sets (100 trials each). Seed 31 (100 trials) was reserved until the v8 data, training and inference decisions were final and served as the held-out test of v8 against v4. The v9 round was designed from the failures on seeds 42, 31, 7 and 2026, so for v9 all four are development seeds. Seed 2027 was fixed before v9 was trained, and seeds 2028 and 2029 were added after it was final; none of them influenced any decision, and they serve as the held-out tests of v9 against v8 (100 trials each; v4 was not run on them). We report Wilson 95\% intervals and two-sided exact McNemar tests on paired trials.
 
 \begin{figure}[H]\centering
 \includegraphics[width=.86\linewidth]{success_progression.png}
-\caption{Success rates with Wilson 95\% intervals. Left: the four evaluated dataset versions on the same 50 development scenes (seed 42). Right: v4 and v8 with temporal ensembling on 100 identical scenes per seed; seed 31 is the held-out test.}
+\caption{Success rates with Wilson 95\% intervals. Left: the evaluated dataset versions on the same 50 development scenes (seed 42). Right: temporal ensembling on 100 identical scenes per seed; seed 31 was the held-out test of v8, seeds 2027--2029 are the held-out tests of v9 (v4 not run).}
 \label{fig:progress}
 \end{figure}
 
@@ -253,21 +260,22 @@ v2 & 12/16 & 16/16 & 9/9 & met \\
 v2b (targeted top-up) & 12/16 & 16/16 & 9/9 & met \\
 v3 (after state-machine fix) & \textbf{16/16} & 16/16 & 9/9 & met \\
 v4 & 16/16 & 16/16 & 9/9 & met \\
-\textbf{v8 (final)} & \textbf{16/16} & \textbf{16/16} & \textbf{9/9} & \textbf{met} \\\bottomrule
+v8 & 16/16 & 16/16 & 9/9 & met \\
+\textbf{v9 (final)} & \textbf{16/16} & \textbf{16/16} & \textbf{9/9} & \textbf{met} \\\bottomrule
 \end{tabular}
 \end{table}
-v1 fails all three axes. Despite containing 87 episodes, it exhibits substantial gaps in its initial-state distribution: one pink-cup cell holds about 60 episodes while 12 cells are empty, and no episode uses colour phrasing (Figure~\ref{fig:coverage}). From v3 onward, all reported datasets meet the requirements.
+v1 fails all three axes. Despite containing 87 episodes, it exhibits substantial gaps in its initial-state distribution: one pink-cup cell holds about 60 episodes while 12 cells are empty, and no episode uses colour phrasing (Figure~\ref{fig:coverage}). From v3 onward, all reported datasets meet the requirements. None of the three axes describes how the two cups are placed relative to each other: v8 met every requirement although only 6 of its 284 episodes started with the cups at least 30\,cm apart. The v9 top-up is visible as denser cells on the left for the blue cup and on the right for the pink cup.
 
 \begin{figure}[H]\centering
 \makebox[.42\linewidth]{\sffamily\bfseries v1}
-\makebox[.42\linewidth]{\sffamily\bfseries v8}\\[2pt]
+\makebox[.42\linewidth]{\sffamily\bfseries v9}\\[2pt]
 \includegraphics[width=.42\linewidth]{cov_v1_object_pose__blue_cup.png}
-\includegraphics[width=.42\linewidth]{cov_v8_object_pose__blue_cup.png}\\[2pt]
+\includegraphics[width=.42\linewidth]{cov_v9_object_pose__blue_cup.png}\\[2pt]
 \includegraphics[width=.42\linewidth]{cov_v1_object_pose__pink_cup.png}
-\includegraphics[width=.42\linewidth]{cov_v8_object_pose__pink_cup.png}\\[2pt]
+\includegraphics[width=.42\linewidth]{cov_v9_object_pose__pink_cup.png}\\[2pt]
 \includegraphics[width=.42\linewidth]{cov_v1_image_augmentation__rect_light.png}
-\includegraphics[width=.42\linewidth]{cov_v8_image_augmentation__rect_light.png}
-\caption{Coverage figures for v1 and v8. Rows show blue-cup position, pink-cup position and lighting, respectively. Pink cells have fewer than 3 episodes. Each panel uses its own colour scale.}
+\includegraphics[width=.42\linewidth]{cov_v9_image_augmentation__rect_light.png}
+\caption{Coverage figures for v1 and v9. Rows show blue-cup position, pink-cup position and lighting, respectively. Pink cells have fewer than 3 episodes. Each panel uses its own colour scale.}
 \label{fig:coverage}
 \end{figure}
 
@@ -284,13 +292,14 @@ v1 (42) & Combined & N/A & 1/50 \\
 v2b (42) & Object pose (both cups) & 11/32 (34\%) & 2/18 (11\%) \\
 v4 (42) & Combined & 45/50 & N/A \\
 v4 with TE (7) & Combined & 79/100 & N/A \\
-v8 with TE (7) & Combined & 98/100 & N/A \\\bottomrule
+v8 with TE (7) & Combined & 98/100 & N/A \\
+v9 with TE (7) & Combined & 100/100 & N/A \\\bottomrule
 \end{tabular}
 \end{table}
 For v2b, success was higher within the covered pose regions than outside them (34\% versus 11\%), suggesting that incomplete pose coverage contributes to policy failure. Although v4 satisfies all marginal coverage requirements and every evaluation trial lies inside coverage, failures remain. The selected coverage criteria alone are therefore insufficient to characterise policy robustness: they check each factor's marginal distribution with at least three episodes per cell, not data density, factor combinations or the intermediate states visited during execution.
 
 \subsubsection{Evaluation-driven dataset refinement}\label{sec:rounds}
-Table~\ref{tab:rounds} summarises each round of the record--verify--train--rollout loop. The design responses were derived from verification results and preliminary rollouts; all success counts come from the common evaluation environment.
+Table~\ref{tab:rounds} summarises each round of the record--verify--train--rollout loop. The design responses were derived from verification results, preliminary rollouts and failure analysis; all success counts come from the common evaluation environment.
 
 \begin{table}[H]\centering\small
 \caption{Rounds of evaluation feedback. Success counts are on seed 42 with open-loop execution unless noted.}
@@ -300,7 +309,8 @@ Round & Verification & Success & Diagnosis & Design response \\\midrule
 1: v1 & 5/16 blue, 4/16 pink, 2/9 light & 1/50 & distribution mismatch (9/10 on its own distribution) & align recording with evaluation \\
 2: v2b & 12/16 blue; top-up fails & 13/50 & far blue cells missing; state machine fails there & fix hover, re-record (v4) \\
 3: v4 & all met & 45/50 & failures inside coverage; lateral grasp and release errors & corrective hover data (v8) \\
-4: v8 & all met & 48/50 & -- & -- \\\bottomrule
+4: v8 & all met & 48/50 & failures at start distances $\geq$30\,cm (6/284 episodes there); state machine releases short & fix transport timing, long-distance top-up (v9) \\
+5: v9 & all met & 50/50 (TE) & -- & -- \\\bottomrule
 \end{tabularx}
 \end{table}
 
@@ -310,29 +320,30 @@ Round & Verification & Success & Diagnosis & Design response \\\midrule
 
 \textbf{Round 3 (v4).} All three axes were met, and v4 succeeded in 45/50 trials (32 improved over v2b, none regressed, $p=4.7\times10^{-10}$). Failures remained although every trial lay inside coverage. Preliminary gripper traces of v4 failures showed lateral offsets at grasp and release (Section~\ref{sec:prelim}). \emph{Response:} collect off-centre hover states with corrective labels (v8). Section~\ref{sec:failures} repeats this failure analysis in the common environment.
 
-\textbf{Round 4 (v8).} v8 met all requirements and succeeded in 48/50 development trials open loop. Its evaluation on 300 further trials is reported in Section~\ref{sec:final}.
+\textbf{Round 4 (v8).} v8 met all requirements, succeeded in 48/50 development trials open loop and in 282/300 trials on seeds 31, 7 and 2026 with temporal ensembling (Section~\ref{sec:final}). Grouping its failures on seeds 42, 31, 7 and 2026 by the start distance between the cups, 15 of 19 started at least 30\,cm apart: v8 succeeded in 295/299 trials below 30\,cm but in 36/51 above. In the seed-2026 diagnostic rerun (Section~\ref{sec:failures}), all ten lifted-but-misplaced v8 failures started at least 30\,cm apart and ended 5--14\,cm short of the pink cup along $x$. v8's training data held only 6 episodes in that range because the state machine itself failed there. \emph{Response:} fix the transport timing and record long-distance demonstrations (v9, Section~\ref{sec:selfimpl}).\par\textbf{Round 5 (v9).} v9 met all requirements and succeeded in all 50 development trials with temporal ensembling; Section~\ref{sec:final} reports its evaluation on the held-out seeds.
 
 % -------------------------------------------------------------------------------------
 \subsection{Quantitative and qualitative results}
 \subsubsection{Training loss}\label{sec:loss}
 \begin{figure}[H]\centering
 \includegraphics[width=.8\linewidth]{loss_act_eval.png}
-\caption{ACT training loss across the four evaluated dataset versions. All curves correspond to the checkpoints used in the policy evaluation.}
+\caption{ACT training loss across the five evaluated dataset versions. All curves correspond to the checkpoints used in the policy evaluation.}
 \label{fig:loss}
 \end{figure}
-Most of the decrease occurs in the first 10k steps; afterwards the loss declines slowly until the end of training. The final losses lie between 0.031 and 0.037. Despite similar training loss values, the four policies exhibited substantially different rollout success rates (Figure~\ref{fig:progress}). Since the losses were measured on different training datasets, they should not be interpreted as directly comparable measures of generalization; closed-loop evaluation remains necessary.
+Most of the decrease occurs in the first 10k steps; afterwards the loss declines slowly until the end of training. The final losses lie between 0.028 and 0.037. Despite similar training loss values, the five policies exhibited substantially different rollout success rates (Figure~\ref{fig:progress}). Since the losses were measured on different training datasets, they should not be interpreted as directly comparable measures of generalization; closed-loop evaluation remains necessary.
 
 \subsubsection{Final policy performance}\label{sec:final}
 \begin{table}[H]\centering\small
-\caption{Success rates with temporal ensembling. Seed 31 is the held-out test.}
+\caption{Success rates with temporal ensembling (Wilson 95\% intervals). Seed 31 was the held-out test of v8; seeds 2027--2029 are the held-out tests of v9. Per-seed values are shown in Figure~\ref{fig:progress}.}
 \label{tab:final}
-\begin{tabular}{lccccc}\toprule
-Policy & Seed 42 (50) & \textbf{Seed 31 (100)} & Seed 7 (100) & Seed 2026 (100) & Seeds 31/7/2026 \\\midrule
-v4 (reference) & 41/50 & 80/100 & 79/100 & 76/100 & 235/300 (73--83\%) \\
-\textbf{v8 (final)} & \textbf{49/50} & \textbf{97/100} & \textbf{98/100} & \textbf{87/100} & \textbf{282/300 (91--96\%)} \\\bottomrule
+\begin{tabular}{lcccc}\toprule
+Policy & Seed 42 (50) & Seed 31 (100) & Seeds 31/7/2026 (300) & \textbf{Seeds 2027--2029 (300)} \\\midrule
+v4 (reference) & 41/50 & 80/100 & 235/300 (73--83\%) & -- \\
+v8 & 49/50 & 97/100 & 282/300 (91--96\%) & 274/300 (88--94\%) \\
+\textbf{v9 (final)} & \textbf{50/50} & \textbf{100/100} & \textbf{299/300 (98--100\%)} & \textbf{300/300 (98.7--100\%)} \\\bottomrule
 \end{tabular}
 \end{table}
-On the held-out seed 31, v8 succeeded in \textbf{97/100} trials (Wilson 92--99\%) versus 80/100 for v4, an improvement of 17 percentage points ($p=7.6\times10^{-5}$). Over the three seeds, success rose from 78.3\% to 94.0\% (+15.7 points). Table~\ref{tab:paired} shows the transitions on identical scenes: v8 succeeded on 51 of v4's 65 failures (78\%) and kept 231 of its 235 successes (98\%), reducing failures by 72\% (65 to 18). Seed 2026 is the hardest seed for both policies. v8 changed data and training steps together (Section~\ref{sec:discussion}), so this compares the combined recipe.
+\textbf{v4 to v8.} On seed 31, held out for this comparison, v8 succeeded in 97/100 trials (Wilson 92--99\%) versus 80/100 for v4, an improvement of 17 percentage points ($p=7.6\times10^{-5}$). Over the three seeds, success rose from 78.3\% to 94.0\% (+15.7 points). Table~\ref{tab:paired} shows the transitions on identical scenes: v8 succeeded on 51 of v4's 65 failures (78\%) and kept 231 of its 235 successes (98\%), reducing failures by 72\% (65 to 18). Seed 2026 is the hardest seed for both policies. v8 changed data and training steps together (Section~\ref{sec:discussion}), so this compares the combined recipe.\par\textbf{v8 to v9.} On the held-out seeds 2027--2029, v9 succeeded in \textbf{all 300 trials} (Wilson 98.7--100\%) versus 274/300 for v8, solving all 26 of v8's failures without losing any of its successes ($p=3.0\times10^{-8}$). Over all seven seeds, v9 succeeded in 649 of 650 trials; it solved 44 of v8's 45 failures and regressed on none (Table~\ref{tab:paired9}). Its single failure, on seed 2026, was also a v8 failure. As for v8, data and training steps changed together.
 
 \begin{table}[H]\centering\small
 \caption{Transitions from v4 to v8 with temporal ensembling on identical scenes.}
@@ -343,6 +354,21 @@ Seed & Both succeed & v4 only & v8 only & Both fail & Exact $p$ \\\midrule
 7 & 79 & 0 & 19 & 2 & $3.8\times10^{-6}$ \\
 2026 & 73 & 3 & 14 & 10 & $1.3\times10^{-2}$ \\
 Pooled & 231 & 4 & 51 & 14 & $2.0\times10^{-11}$ \\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{Transitions from v8 to v9 with temporal ensembling on identical scenes. Seeds 2027--2029 are held out for v9.}
+\label{tab:paired9}
+\begin{tabular}{lrrrrr}\toprule
+Seed & Both succeed & v8 only & v9 only & Both fail & Exact $p$ \\\midrule
+42, 31, 7 (development) & 244 & 0 & 6 & 0 & $3.1\times10^{-2}$ \\
+2026 (development) & 87 & 0 & 12 & 1 & $4.9\times10^{-4}$ \\
+2027 (held-out) & 93 & 0 & 7 & 0 & $1.6\times10^{-2}$ \\
+2028 (held-out) & 90 & 0 & 10 & 0 & $2.0\times10^{-3}$ \\
+2029 (held-out) & 91 & 0 & 9 & 0 & $3.9\times10^{-3}$ \\
+2027--2029 pooled (held-out) & 274 & 0 & 26 & 0 & $3.0\times10^{-8}$ \\\midrule
+All seeds pooled & 605 & 0 & 44 & 1 & $1.1\times10^{-13}$ \\\bottomrule
 \end{tabular}
 \end{table}
 
@@ -358,7 +384,7 @@ Re-plan every step, no averaging & 1/50 & 2/50 \\
 Temporal ensembling (coefficient 0.01) & 41/50 & 49/50 \\\bottomrule
 \end{tabular}
 \end{table}
-Open-loop execution and temporal ensembling both performed well; we found no clear success-rate advantage for ensembling over open loop (v4 on seeds 31, 7 and 2026: 241/300 open loop versus 235/300 ensembled, 35 versus 29 discordant trials, $p=0.53$). Re-planning without averaging substantially reduced success for both policies: re-planning every 25 steps gave 14/50 and 24/50, and re-planning every step gave 1/50 and 2/50. We kept ensembling for the final policy because it was chosen in the preliminary study and v8 reached 49/50 with it, not because it was significantly better than open loop.
+Open-loop execution and temporal ensembling both performed well; we found no clear success-rate advantage for ensembling over open loop (v4 on seeds 31, 7 and 2026: 241/300 open loop versus 235/300 ensembled, 35 versus 29 discordant trials, $p=0.53$). Re-planning without averaging substantially reduced success for both policies: re-planning every 25 steps gave 14/50 and 24/50, and re-planning every step gave 1/50 and 2/50. We kept ensembling for v8 and v9 because it was chosen in the preliminary study and v8 reached 49/50 with it, not because it was significantly better than open loop. The ablation was not repeated for v9.
 
 \subsubsection{Failure analysis}\label{sec:failures}
 We classify each failed trial by the maximum lift of the blue cup, measured from its height logged at the start of the episode (3.3\,cm above the settled cup): \emph{not lifted} if the lift never reached 3\,cm (in every such trial the cup never rose above that start height), otherwise \emph{lifted, not placed} (the cup was carried but did not end within the success region). To measure positioning, we reran both final configurations on seed 2026 with gripper tracing and recorded (i) the lateral hand-to-blue-cup distance at the first gripper close after step 60 (grasp) and (ii) $\max(|dx|,|dy|)$ between the cups at the first gripper opening after a lift of at least 3\,cm (release). GPU simulation is not bit-exact across runs, so these reruns scored 74/100 (v4) and 89/100 (v8) instead of the formal 76 and 87; the scenes are identical.
@@ -379,25 +405,35 @@ Figure~\ref{fig:rollout} shows one such scene. v4 lifts the cup but releases it 
 \label{fig:rollout}
 \end{figure}
 
+\textbf{Failures by start distance.} Figure~\ref{fig:distance} groups all 650 paired trials of v8 and v9 by the start distance between the cups. v8 succeeded in 539 of 543 trials below 30\,cm, but in 54/75 at 30--35\,cm and 12/32 beyond 35\,cm. Seed 2026, the hardest seed for v4 and v8, has 23 of its 100 scenes at 30\,cm or more. v9 succeeded in all 107 trials at 30\,cm or more; its only failure started 18.4\,cm apart.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.8\linewidth]{report_figs/success_by_distance.png}
+\caption{Success by start distance between the cups, v8 versus v9 with temporal ensembling on the same 650 scenes (seeds 42, 31, 7, 2026 and 2027--2029). Labels give successes over trials per bin.}
+\label{fig:distance}
+\end{figure}
+
 \subsubsection{Preliminary study}\label{sec:prelim}
 Preliminary experiments conducted during method development informed two design choices. Their policy success rates are excluded from the formal evaluation because they were obtained under an earlier version of the simulation environment. First, gripper traces of v4 failures, logged at the first grasp and the first release after a lift of at least 3\,cm in 30 trials, showed larger lateral offsets in failed trials (median absolute $y$ grasp offset 0.40\,cm for successes versus 1.35 and 1.10\,cm for the two failure types), which motivated the corrective hover data of v8. Second, temporal ensembling was chosen as the inference strategy. Other variants explored at that stage, mixed demonstration pacing (v5), recovery re-grasp demonstrations (v6), a regional top-up (v7), longer training, image augmentation, checkpoint averaging and a Diffusion Policy~\cite{dp}, were not evaluated in the common environment and are not part of this study; their logs remain in the repository.
 
 % =====================================================================================
 \section{Discussion}\label{sec:discussion}
-\textbf{Dataset coverage and policy robustness.} Dataset verification provided a practical way to identify mismatches between demonstration and evaluation conditions. Aligning these distributions and improving the scripted collection procedure substantially improved policy performance. However, satisfying all marginal coverage requirements did not guarantee successful execution. The verification framework characterizes initial task conditions but does not capture the joint distribution of environmental factors (up to $16\times16\times9\times2=4{,}608$ nominal bins) or intermediate states encountered during policy execution. This limitation motivated our subsequent failure analysis and corrective data collection.
+\textbf{Dataset coverage and policy robustness.} Dataset verification provided a practical way to identify mismatches between demonstration and evaluation conditions. Aligning these distributions and improving the scripted collection procedure substantially improved policy performance. However, satisfying all marginal coverage requirements did not guarantee successful execution. The verification framework characterizes initial task conditions but does not capture the joint distribution of environmental factors (up to $16\times16\times9\times2=4{,}608$ nominal bins) or intermediate states encountered during policy execution. This limitation motivated our subsequent failure analysis and corrective data collection. v8 illustrates it directly: it met every requirement, yet its failures concentrated where the cups start far apart, a joint property of the two pose factors that no marginal specification checks. A specification axis for the relative distance would have flagged the gap (6 of 284 episodes at 30\,cm or more) before any rollout.
 
-\textbf{Failure-driven data collection.} v8 reduced failures from 65 to 18 across 300 matched evaluation scenes and achieved 97/100 on the held-out seed. The traced reruns on seed 2026 showed smaller grasp offsets and fewer not-lifted failures, consistent with the intended purpose of the corrective demonstrations. Most remaining failures involved inaccurate placement, suggesting that extending corrective supervision to the transport, descent and release phases may be beneficial. Because dataset size, perturbation-enabled collection and training budget changed together, these observations support the combined training approach but do not isolate the effect of the perturbation.
+\textbf{Failure-driven data collection.} v8 reduced failures from 65 to 18 across 300 matched evaluation scenes and achieved 97/100 on the held-out seed. The traced reruns on seed 2026 showed smaller grasp offsets and fewer not-lifted failures, consistent with the intended purpose of the corrective demonstrations. Most remaining failures involved inaccurate placement, and grouping them by start distance located them in long transports. Adding long-distance demonstrations, after fixing the transport timing, removed these failures: v9 succeeded in all 107 such trials and in all 300 held-out trials. Because dataset size, collection procedure and training budget changed together in both rounds, these observations support the combined approach but do not isolate the effect of each change.
+
+\textbf{The demonstrator as a source of bias.} Coverage gaps twice originated in the scripted demonstrator rather than in scene sampling: its hover timing (v2b) and its transport timing (v8). Because only successful attempts are saved, a state machine that fails more often in some scenes silently under-represents them. Even with the longer transport, only 87 of 170 long-distance attempts succeeded. A diagnosis after v9 training found the main remaining cause: the release target lies 9\,cm above the pink cup, but once the cups stack the hand cannot descend below about 17.5\,cm, so the arm keeps pressing throughout the release phase and either drifts sideways or shifts the blue cup by about 2\,cm before opening. Raising the release target to 17.5\,cm increased scripted success on a fresh seed from 7/30 to 23/30 in long-distance scenes and from 11/20 to 18/20 in the default distribution. This fix was found after the final policy was trained and is not used in any dataset of this report.
 
 \textbf{Effects of action execution strategies.} Both open-loop chunk execution and temporal ensembling achieved high success rates, whereas frequent re-planning without averaging substantially reduced performance for both policies. This suggests that consistency between successive action predictions may be important for ACT in this task. Temporal ensembling may help mitigate inconsistencies between overlapping action chunks, although we did not directly measure action smoothness. Neither open-loop execution nor temporal ensembling showed a clear success-rate advantage in our experiments.
 
-\textbf{Lessons learned from the development process.} One of the main challenges was distinguishing failures caused by insufficient demonstrations from those introduced by the data collection procedure or the execution settings. Adding targeted demonstrations did not close the coverage gaps in v2b, because the scripted controller itself failed in those regions; diagnosing the controller and fixing its motion timing was essential before further collection. We also learned that reliable policy evaluation requires consistent observation handling, simulation dynamics and initial conditions across runs. Training loss and dataset coverage provide useful diagnostic information, but neither fully captures a policy's behaviour during deployment; combining them with rollout observations and targeted failure analysis made the iterative improvement systematic and interpretable.
+\textbf{Lessons learned from the development process.} One of the main challenges was distinguishing failures caused by insufficient demonstrations from those introduced by the data collection procedure or the execution settings. Adding targeted demonstrations did not close the coverage gaps in v2b, because the scripted controller itself failed in those regions; diagnosing the controller and fixing its motion timing was essential before further collection, and the same pattern recurred for long transports in v9. We also learned that reliable policy evaluation requires consistent observation handling, simulation dynamics and initial conditions across runs. Training loss and dataset coverage provide useful diagnostic information, but neither fully captures a policy's behaviour during deployment; combining them with rollout observations and targeted failure analysis made the iterative improvement systematic and interpretable.
 
 \textbf{Limitations and future work.}
 \begin{itemize}
-\item v4 used 170 episodes and 40,000 steps; v8 used 284 episodes and 70,000 steps, with comparable effective epochs. Additional data, the perturbation and the training budget changed together. A matched control would add 114 ordinary episodes to v4 and train for 70,000 steps with identical settings.
+\item v4, v8 and v9 used 170, 284 and 371 episodes with 40,000, 70,000 and 90,000 steps, with comparable effective epochs. Additional data, the collection procedure and the training budget changed together. A matched control for v8 would add 114 ordinary episodes to v4 and train for 70,000 steps with identical settings.
 \item Only 51/284 episodes (18.0\%) contain injected perturbations, confined to two hover phases. The full dataset includes 12 demonstrations that drifted outside the lateral tolerance by their last saved frame; their effect was not measured.
-\item A single training run per configuration leaves training-seed variability unmeasured. Seed 31 gives one held-out estimate per policy; any further tuning would require a new held-out seed.
-\item ACT ignores the instruction, so the verified language axis does not affect this policy. Future work could extend corrections to descent or transport, or collect expert corrections on policy rollouts using DAgger~\cite{dagger}.
+\item A single training run per configuration leaves training-seed variability unmeasured. Seed 31 was used to design v9 and is no longer held out; seeds 2027--2029 give v9's held-out estimate, and any further tuning would require new held-out seeds.\item The v9 top-up covers one placement direction (blue cup left, pink cup right) and was recorded with the release behaviour described above; we observed no regression on the 650 evaluated scenes but did not test other layouts.
+\item ACT ignores the instruction, so the verified language axis does not affect this policy. Future work could re-record with the corrected release height, add a relative-distance axis to the specifications, extend corrections to descent or transport, or collect expert corrections on policy rollouts using DAgger~\cite{dagger}.
 \end{itemize}
 
 % =====================================================================================
@@ -406,7 +442,7 @@ Group ID, member names, student IDs, individual responsibilities and contributio
 
 % =====================================================================================
 \section{Resources}
-\textbf{Source code:} \url{https://github.com/SoWiEee/physical-ai26-course-project}, a fork of the course starter, commit \nolinkurl{02e283f} (\url{https://github.com/SoWiEee/physical-ai26-course-project/tree/02e283f5ecee4026102022cd67775b0e92bee9e4}). It contains the evaluation environment (Section~\ref{sec:protocol}), the hover fix, the perturbation hook, the coverage specs, the training and evaluation scripts and all rollout logs used in this report. The datasets and policies are public on Hugging Face (Table~\ref{tab:resources}); each dataset carries the tag \code{v3.0} read by LeRobot.
+\textbf{Source code:} \url{https://github.com/SoWiEee/physical-ai26-course-project}, a fork of the course starter, commit \SrcCommit. It contains the evaluation environment (Section~\ref{sec:protocol}), the hover fix, the perturbation hook, the transport-timing and release-height options, the coverage specs, the training and evaluation scripts and all rollout logs used in this report. The datasets and policies are public on Hugging Face (Table~\ref{tab:resources}); each dataset carries the tag \code{v3.0} read by LeRobot.
 
 \begin{table}[H]\centering\footnotesize
 \caption{Public resources and immutable revisions.}\label{tab:resources}
@@ -416,8 +452,10 @@ Dataset v1 (baseline) & \url{https://huggingface.co/datasets/MintIce/cup_v1} & \
 Dataset v2b & \url{https://huggingface.co/datasets/MintIce/cup_v2b} & \code{5b03b24} \\
 Dataset v3 & \url{https://huggingface.co/datasets/MintIce/cup_v3} & \code{5a85635} \\
 Dataset v4 & \url{https://huggingface.co/datasets/MintIce/cup_v4} & \code{444a17c} \\
-Dataset v8 (final) & \url{https://huggingface.co/datasets/MintIce/cup_v8} & \code{948501b} \\
-Policy v8 + TE (final) & \url{https://huggingface.co/MintIce/act_cup_v8_te} & \code{4563821} \\
+Dataset v8 & \url{https://huggingface.co/datasets/MintIce/cup_v8} & \code{948501b} \\
+Dataset v9 (final) & \url{https://huggingface.co/datasets/MintIce/cup_v9} & pending \\
+Policy v9 + TE (final) & \url{https://huggingface.co/MintIce/act_cup_v9_te} & \code{48eb687} \\
+Policy v8 + TE & \url{https://huggingface.co/MintIce/act_cup_v8_te} & \code{4563821} \\
 Policy v4 + TE (reference) & \url{https://huggingface.co/MintIce/act_cup_v4_te} & \code{c0e76f7} \\
 \bottomrule
 \end{tabularx}
@@ -425,13 +463,13 @@ Policy v4 + TE (reference) & \url{https://huggingface.co/MintIce/act_cup_v4_te} 
 Full 40-character revision hashes are listed in \code{README.md}. \code{cup_v2b} includes the 115 episodes of \code{cup_v2}.
 
 \subsection{Reproducibility}
-The experiments used a GeForce RTX 4070 (12\,GB), an Intel Core i7-10700, 62\,GiB of memory and Ubuntu 24.04.5 LTS, with Python 3.11, Isaac Sim 5.1.0, Isaac Lab 0.54.3, LeRobot 0.4.4 and PyTorch 2.7.0+cu128. The final training run took 5\,h 46\,min for 70,000 steps. The v8 supplemental collection used seed 1300; the four v4 collection batches used seeds 600, 601, 701 and 702. \code{README.md} gives the recording, merge and verification commands. To reproduce the held-out result, download the final policy and evaluate it on seed 31 from the repository root in the simulator environment:
+The experiments used a GeForce RTX 4070 (12\,GB), an Intel Core i7-10700, 62\,GiB of memory and Ubuntu 24.04.5 LTS, with Python 3.11, Isaac Sim 5.1.0, Isaac Lab 0.54.3, LeRobot 0.4.4 and PyTorch 2.7.0+cu128. The final training run took 7\,h 25\,min for 90,000 steps. The v9 supplement used seed 1500 and the v8 supplement seed 1300; the four v4 collection batches used seeds 600, 601, 701 and 702. \code{README.md} gives the recording, merge and verification commands. To reproduce a held-out result, download the final policy and evaluate it on seed 2027 from the repository root in the simulator environment:
 \begin{lstlisting}
-hf download MintIce/act_cup_v8_te --revision 4563821f6c7d5b62bfafc7c8c8f99aaf29bdef31 \
-  --local-dir outputs/final/act_cup_v8_te
+hf download MintIce/act_cup_v9_te --revision 48eb68786b9de10e6cbfabfab54ac3f831e4d257 \\
+  --local-dir outputs/act_cup_v9_te
 python scripts/rollout.py --task=eval/cup_stacking_eval.py --policy_type=lerobot-act \
-  --policy_checkpoint_path=outputs/final/act_cup_v8_te --policy_action_horizon=1 \
-  --eval_rounds=100 --seed=31 --device=cuda --enable_cameras --headless
+  --policy_checkpoint_path=outputs/act_cup_v9_te --policy_action_horizon=1 \
+  --eval_rounds=100 --seed=2027 --device=cuda --enable_cameras --headless
 \end{lstlisting}
 
 \begin{thebibliography}{9}\footnotesize
