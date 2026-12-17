@@ -86,7 +86,7 @@ the full iteration history and historical commands, see the
 | [MintIce/act_cup_v4_te](https://huggingface.co/MintIce/act_cup_v4_te) (reference checkpoint) | `c0e76f7c5e5ae374b5e939489bba55a400d3f133` |
 
 The project implementation and [evaluation configuration](eval/cup_stacking_eval.py)
-are recorded in code commit `c7301ce3607e570e37c3ea8960e59389ee343006`.
+are recorded in commit `a6ea4273b57d6554021919daa3b87cd8bb1f8a41` of this repository.
 The evaluation file's SHA-256 is
 `5e9afa822474f600885af7c8a79fa6d0b5988bf34450e8aca6e582d06f6b83cf`.
 The local v9 `model.safetensors` SHA-256 is
