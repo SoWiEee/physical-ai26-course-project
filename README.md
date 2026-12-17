@@ -94,6 +94,13 @@ The local v9 `model.safetensors` SHA-256 is
 (v8: `0c9a599228e90209f3c1d236b040b4faf4eb125fd4521955849f26bd352e2482`);
 both inference `config.json` files have SHA-256
 `f5f85aff9209276868bb1e9e3cf1e2f4ecd1bd8897b4d3eed6ba9a422e66c82a`.
+The v1 and v2b checkpoints (40,000 steps, training seed 1000, datasets
+`cup_v1` and `cup_v2b` at the revisions above) are evaluated only in the round
+comparison and are not published. Their retained `model.safetensors` files have
+SHA-256 `43b32cbf2bb8e7769c1d9534e537532d0e33ddecc73ad66c41966407656d375d` (v1)
+and `bce8312686470817f86fb2ed89ed0fa87ab4e760aeee0f0d8eb37cfe8ca89fe6` (v2b).
+The v4, v8 and v9 open-loop results use the published weights with
+ensembling disabled (v4: `fda851ef0e0a6aa9a6f569a4b6a525bdcda0238971165139ba41b0788cad0141`).
 Record the Hub commit revision for each published dataset and model and
 verify anonymous access before submission.
 
