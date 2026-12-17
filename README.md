@@ -244,11 +244,15 @@ The reported results are reproduced by six scripts, run in this order:
   and v8 on seed 2027.
 - [`logs/run_v9_moreseeds_20261217.sh`](logs/run_v9_moreseeds_20261217.sh)
   evaluates v9 and v8 on the held-out seeds 2028 and 2029.
+- [`logs/run_v9_openloop_frames_20261217.sh`](logs/run_v9_openloop_frames_20261217.sh)
+  evaluates v9 open loop on seed 42 and saves rollout screenshots of v8 and
+  v9 on held-out seed 2029 (episodes 0–4).
 
 Training needs about 8.5 GB of GPU memory and Isaac about 5 GB, so the
-scripts run one job at a time on a 12 GB GPU. The no-ensembling variant
-`outputs/variants/act_cup_v8_noTE` links the v8 weights and sets
-`temporal_ensemble_coeff: null`.
+scripts run one job at a time on a 12 GB GPU. The no-ensembling variants
+`outputs/variants/act_cup_v8_noTE` and `outputs/variants/act_cup_v9_noTE` link
+the v8 and v9 weights and set `temporal_ensemble_coeff: null` and
+`n_action_steps: 100`.
 
 | Policy | Inference | Seed 42 (50) | Seed 31 (100) | Seed 7 (100) | Seed 2026 (100) | 2027 | 2028 | 2029 |
 |---|---|---|---|---|---|---|---|---|
@@ -262,6 +266,7 @@ scripts run one job at a time on a 12 GB GPU. The no-ensembling variant
 | v8 | re-plan every 25 steps | 24/50 | | | | | | |
 | v8 | re-plan every step | 2/50 | | | | | | |
 | v8 | ensembling | 49/50 | 97/100 | 98/100 | 87/100 | 93/100 | 90/100 | 91/100 |
+| v9 (final) | open loop | 50/50 | | | | | | |
 | v9 (final) | ensembling | 50/50 | 100/100 | 100/100 | 99/100 | 100/100 | 100/100 | 100/100 |
 
 Seed 31 was the held-out test of v8 against v4, reserved until the v8 decisions
@@ -306,6 +311,10 @@ uv run python scripts/plot_loss.py report_figs/loss_act_eval.png "ACT training l
   v1=logs/train_act_cup_v1r_loss.txt v2b=logs/train_act_cup_v2br_loss.txt v4=logs/train_act_cup_v4r_loss.txt \
   v8=logs/train_act_cup_v8_loss.txt v9=logs/train_act_cup_v9_loss.txt
 uv run python scripts/plot_success.py report_figs/success_progression.png
+uv run python scripts/plot_frames.py report_figs/rollout_seed2029_ep4.png \
+  "Seed 2029 (held out), episode 4: cups 35.9 cm apart" \
+  v8=outputs/frames/cup_v8_te_frames_seed2029/ep004_failed.npy \
+  "v9 (final)=outputs/frames/cup_v9_te_frames_seed2029/ep004_succeeded.npy"
 ```
 
 The [preliminary v4 pose trace](logs/cup_v4_seed2026_gripper_trace.txt) (earlier

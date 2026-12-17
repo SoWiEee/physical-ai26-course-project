@@ -64,7 +64,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-This project develops a robot manipulation policy for cup stacking through iterative evaluation and data refinement. Using a simulated Franka Panda, we train Action Chunking Transformer (ACT) policies from scripted demonstrations and assess dataset quality with the course's ontology-based verification framework. Aligning the recording distribution with the evaluation conditions and improving the scripted collection procedure increased open-loop success from 2\% to 90\% on 50 matched evaluation scenes. Analysis of the remaining failures motivated lateral-offset demonstrations with corrective expert action labels (v8), which reduced failures of the reference policy by 72\% on 300 matched trials (94.0\% versus 78.3\% success). Grouping v8's remaining failures by the distance between the cups traced them to a coverage gap that the scripted demonstrator itself created; fixing its transport timing and adding 87 long-distance demonstrations gave a final dataset of 371 episodes (v9). The final policy succeeded in 649 of 650 trials across seven evaluation seeds, including all 300 trials on three held-out seeds, where v8 succeeded in 274. Experiments with different action execution strategies showed that frequent re-planning without temporal averaging can substantially reduce performance. The project shows how systematic evaluation and failure analysis can guide data collection and policy improvement, and where marginal initial-state coverage falls short: it does not check joint factors such as the distance between the objects.
+This project develops a robot manipulation policy for cup stacking through iterative evaluation and data refinement. Using a simulated Franka Panda, we train Action Chunking Transformer (ACT) policies from scripted demonstrations and assess dataset quality with the course's ontology-based verification framework. Aligning the recording distribution with the evaluation conditions and improving the scripted collection procedure increased open-loop success from 2\% to 90\% on 50 matched evaluation scenes. Analysis of the remaining failures motivated lateral-offset demonstrations with corrective expert action labels (v8), which reduced failures of the reference policy by 72\% on 300 matched trials (94.0\% versus 78.3\% success). Grouping v8's remaining failures by the distance between the cups traced them to a coverage gap that the scripted demonstrator itself created; fixing its transport timing and adding 87 long-distance demonstrations gave a final dataset of 371 episodes (v9). On three held-out evaluation seeds, the final policy succeeded in all 300 trials, compared with 274 for v8; across all 650 evaluated scenes, including development seeds, it succeeded in 649 and solved 44 of v8's 45 failures without new ones. Experiments with different action execution strategies showed that frequent re-planning without temporal averaging can substantially reduce performance. The project shows how systematic evaluation and failure analysis can guide data collection and policy improvement, and where marginal initial-state coverage falls short: it does not check joint factors such as the distance between the objects.
 \end{abstract}
 
 % =====================================================================================
@@ -302,15 +302,15 @@ For v2b, success was higher within the covered pose regions than outside them (3
 Table~\ref{tab:rounds} summarises each round of the record--verify--train--rollout loop. The design responses were derived from verification results, preliminary rollouts and failure analysis; all success counts come from the common evaluation environment.
 
 \begin{table}[H]\centering\small
-\caption{Rounds of evaluation feedback. Success counts are on seed 42 with open-loop execution unless noted.}
+\caption{Rounds of evaluation feedback. Success counts are on seed 42 (50 trials) with open-loop execution (OL) and temporal ensembling (TE); -- means not evaluated.}
 \label{tab:rounds}
 \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{0.2\linewidth}c>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.22\linewidth}@{}}\toprule
-Round & Verification & Success & Diagnosis & Design response \\\midrule
-1: v1 & 5/16 blue, 4/16 pink, 2/9 light & 1/50 & distribution mismatch (9/10 on its own distribution) & align recording with evaluation \\
-2: v2b & 12/16 blue; top-up fails & 13/50 & far blue cells missing; state machine fails there & fix hover, re-record (v4) \\
-3: v4 & all met & 45/50 & failures inside coverage; lateral grasp and release errors & corrective hover data (v8) \\
-4: v8 & all met & 48/50 & failures at start distances $\geq$30\,cm (6/284 episodes there); state machine releases short & fix transport timing, long-distance top-up (v9) \\
-5: v9 & all met & 50/50 (TE) & -- & -- \\\bottomrule
+Round & Verification & OL / TE & Diagnosis & Design response \\\midrule
+1: v1 & 5/16 blue, 4/16 pink, 2/9 light & 1 / -- & distribution mismatch (9/10 on its own distribution) & align recording with evaluation \\
+2: v2b & 12/16 blue; top-up fails & 13 / -- & far blue cells missing; state machine fails there & fix hover, re-record (v4) \\
+3: v4 & all met & 45 / 41 & failures inside coverage; lateral grasp and release errors & corrective hover data (v8) \\
+4: v8 & all met & 48 / 49 & failures at start distances $\geq$30\,cm (6/284 episodes there); state machine releases short & fix transport timing, long-distance top-up (v9) \\
+5: v9 & all met & 50 / 50 & -- & -- \\\bottomrule
 \end{tabularx}
 \end{table}
 
@@ -376,15 +376,15 @@ All seeds pooled & 605 & 0 & 44 & 1 & $1.1\times10^{-13}$ \\\bottomrule
 \begin{table}[H]\centering\small
 \caption{The same weights under four inference strategies (seed 42, 50 identical scenes per cell).}
 \label{tab:inference}
-\begin{tabular}{lcc}\toprule
-Inference strategy & v4 & v8 \\\midrule
-Open-loop 100-step chunks & 45/50 & 48/50 \\
-Re-plan every 25 steps, no averaging & 14/50 & 24/50 \\
-Re-plan every step, no averaging & 1/50 & 2/50 \\
-Temporal ensembling (coefficient 0.01) & 41/50 & 49/50 \\\bottomrule
+\begin{tabular}{lccc}\toprule
+Inference strategy & v4 & v8 & v9 \\\midrule
+Open-loop 100-step chunks & 45/50 & 48/50 & 50/50 \\
+Re-plan every 25 steps, no averaging & 14/50 & 24/50 & -- \\
+Re-plan every step, no averaging & 1/50 & 2/50 & -- \\
+Temporal ensembling (coefficient 0.01) & 41/50 & 49/50 & 50/50 \\\bottomrule
 \end{tabular}
 \end{table}
-Open-loop execution and temporal ensembling both performed well; we found no clear success-rate advantage for ensembling over open loop (v4 on seeds 31, 7 and 2026: 241/300 open loop versus 235/300 ensembled, 35 versus 29 discordant trials, $p=0.53$). Re-planning without averaging substantially reduced success for both policies: re-planning every 25 steps gave 14/50 and 24/50, and re-planning every step gave 1/50 and 2/50. We kept ensembling for v8 and v9 because it was chosen in the preliminary study and v8 reached 49/50 with it, not because it was significantly better than open loop. The ablation was not repeated for v9.
+Open-loop execution and temporal ensembling both performed well; we found no clear success-rate advantage for ensembling over open loop (v4 on seeds 31, 7 and 2026: 241/300 open loop versus 235/300 ensembled, 35 versus 29 discordant trials, $p=0.53$). Re-planning without averaging substantially reduced success for both policies: re-planning every 25 steps gave 14/50 and 24/50, and re-planning every step gave 1/50 and 2/50. We kept ensembling for v8 and v9 because it was chosen in the preliminary study and v8 reached 49/50 with it, not because it was significantly better than open loop. For v9 we evaluated only open loop and ensembling; both succeeded in 50/50.
 
 \subsubsection{Failure analysis}\label{sec:failures}
 We classify each failed trial by the maximum lift of the blue cup, measured from its height logged at the start of the episode (3.3\,cm above the settled cup): \emph{not lifted} if the lift never reached 3\,cm (in every such trial the cup never rose above that start height), otherwise \emph{lifted, not placed} (the cup was carried but did not end within the success region). To measure positioning, we reran both final configurations on seed 2026 with gripper tracing and recorded (i) the lateral hand-to-blue-cup distance at the first gripper close after step 60 (grasp) and (ii) $\max(|dx|,|dy|)$ between the cups at the first gripper opening after a lift of at least 3\,cm (release). GPU simulation is not bit-exact across runs, so these reruns scored 74/100 (v4) and 89/100 (v8) instead of the formal 76 and 87; the scenes are identical.
@@ -397,13 +397,7 @@ We classify each failed trial by the maximum lift of the blue cup, measured from
 
 Figure~\ref{fig:diag} shows three findings. First, in these diagnostic reruns every scene failed by v8 was also failed by v4 (15 failures unique to v4, no failures unique to v8, and 11 shared failures); in the formal 300-trial evaluation, 4 scenes were solved by v4 but not by v8 (Table~\ref{tab:paired}). Not-lifted failures fell from 7 to 1, and lifted-not-placed failures from 19 to 10. Second, v8 grasped closer to the cup centre: the median lateral grasp distance was 0.36\,cm for successful v8 trials versus 0.81\,cm for v4, and v4's not-lifted failures had a median of 2.50\,cm, consistent with the off-centre states targeted by the corrective data. Third, the remaining lifted-not-placed failures of both policies show release offsets of comparable median size (3.85\,cm for v4, $n=18$, and 3.90\,cm for v8, $n=9$; almost all beyond the 2\,cm tolerance), while their grasp distances (0.85 and 0.58\,cm) were close to those of successful trials. Grasp offset therefore separates the not-lifted failures but not the misplaced ones; v8 reduced how often misplacement occurs; with these small samples, we did not observe a clear change in its magnitude. This refines the preliminary traces of Section~\ref{sec:prelim}, which were recorded on the earlier starter.
 
-Figure~\ref{fig:rollout} shows one such scene. v4 lifts the cup but releases it 5.3\,cm beside the pink cup, where it tips over; v8 places it on the pink cup and meets the position predicate within 10\,s.
-
-\begin{figure}[H]\centering
-\includegraphics[width=\linewidth]{report_figs/rollout_seed2026_ep6.png}
-\caption{Seed 2026, episode 6: identical scene for v4 (top, failed: released beside the pink cup) and v8 (bottom, succeeded: the position predicate was met). One frame every 2.5\,s; the v8 episode ends at success.}
-\label{fig:rollout}
-\end{figure}
+In episode 6 of seed 2026, for example, v4 lifts the cup but releases it 5.3\,cm beside the pink cup, where it tips over, while v8 stacks it within 10\,s.
 
 \textbf{Failures by start distance.} Figure~\ref{fig:distance} groups all 650 paired trials of v8 and v9 by the start distance between the cups. v8 succeeded in 539 of 543 trials below 30\,cm, but in 54/75 at 30--35\,cm and 12/32 beyond 35\,cm. Seed 2026, the hardest seed for v4 and v8, has 23 of its 100 scenes at 30\,cm or more. v9 succeeded in all 107 trials at 30\,cm or more; its only failure started 18.4\,cm apart.
 
@@ -411,6 +405,13 @@ Figure~\ref{fig:rollout} shows one such scene. v4 lifts the cup but releases it 
 \includegraphics[width=.8\linewidth]{report_figs/success_by_distance.png}
 \caption{Success by start distance between the cups, v8 versus v9 with temporal ensembling on the same 650 scenes (seeds 42, 31, 7, 2026 and 2027--2029). Labels give successes over trials per bin.}
 \label{fig:distance}
+\end{figure}
+Figure~\ref{fig:rollout9} shows a held-out scene with the cups 35.9\,cm apart. v8 carries the cup most of the way but lowers and releases it 12.4\,cm short of the pink cup, where it tips over; v9 completes the transport and meets the success predicate after 12\,s.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{report_figs/rollout_seed2029_ep4.png}
+\caption{Held-out seed 2029, episode 4, identical scene for v8 (top, failed) and v9 (bottom, succeeded), both with temporal ensembling. One frame every 2.5\,s; the v9 episode ends at success.}
+\label{fig:rollout9}
 \end{figure}
 
 \subsubsection{Preliminary study}\label{sec:prelim}
@@ -460,12 +461,13 @@ Policy v4 + TE (reference) & \url{https://huggingface.co/MintIce/act_cup_v4_te} 
 \bottomrule
 \end{tabularx}
 \end{table}
-Full 40-character revision hashes are listed in \code{README.md}. \code{cup_v2b} includes the 115 episodes of \code{cup_v2}.
+Full 40-character revision hashes are listed in \code{README.md}. Open-loop results use the same weights as the published policies with ensembling disabled (\code{n_action_steps=100}). The v1 and v2b checkpoints, evaluated only in the round comparison, are not published; they can be retrained from the listed datasets with the configuration of Section~3 (training seed 1000). \code{cup_v2b} includes the 115 episodes of \code{cup_v2}.
 
 \subsection{Reproducibility}
 The experiments used a GeForce RTX 4070 (12\,GB), an Intel Core i7-10700, 62\,GiB of memory and Ubuntu 24.04.5 LTS, with Python 3.11, Isaac Sim 5.1.0, Isaac Lab 0.54.3, LeRobot 0.4.4 and PyTorch 2.7.0+cu128. The final training run took 7\,h 25\,min for 90,000 steps. The v9 supplement used seed 1500 and the v8 supplement seed 1300; the four v4 collection batches used seeds 600, 601, 701 and 702. \code{README.md} gives the recording, merge and verification commands. To reproduce a held-out result, download the final policy and evaluate it on seed 2027 from the repository root in the simulator environment:
 \begin{lstlisting}
-hf download MintIce/act_cup_v9_te --revision 48eb68786b9de10e6cbfabfab54ac3f831e4d257 \\
+hf download MintIce/act_cup_v9_te \
+  --revision 48eb68786b9de10e6cbfabfab54ac3f831e4d257 \
   --local-dir outputs/act_cup_v9_te
 python scripts/rollout.py --task=eval/cup_stacking_eval.py --policy_type=lerobot-act \
   --policy_checkpoint_path=outputs/act_cup_v9_te --policy_action_horizon=1 \
